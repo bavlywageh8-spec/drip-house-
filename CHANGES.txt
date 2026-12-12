@@ -2,3 +2,7 @@ index.html   - grid switcher (2/3/4/5 per row) between Filter and Sort; wishlist
 profile.html - NEW customer profile (black + mint). Track order only shows when the customer has an order
 admin.html   - added "shipped" to the order status list so the tracker can reach step 3
 Unchanged: orders.html, _headers, smoke-background.svg
+payments.sql - payment columns/table/RLS (run on staging first)
+profile.html - now has Alerts, Account, Settings (password + email), Shipping rules, Orders, Favorites, Track order (only with orders), Terms, Privacy
+index.html - email code to confirm every order
+email_template_order_code.html - paste into Supabase email template
