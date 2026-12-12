@@ -337,7 +337,7 @@ html{-webkit-text-size-adjust:100%}
 @media(max-width:620px){
  .support-widget{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
  .support-panel{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;height:min(540px,calc(100dvh - 120px))}
- .support-form input,.field,.site-search input,.promo-row input,input,select,textarea{font-size:16px!important}
+ 
  .support-bubble,.support-welcome{font-size:13px}
  .auth-page .modal-card.auth-card{width:100%!important;max-width:100%;max-height:100dvh;overflow:auto;border-radius:22px}
  .modal{padding:10px}
@@ -700,7 +700,7 @@ footer .copyright{margin-top:42px;padding-top:20px;border-top:1px solid #65f2d01
  header .nav{display:grid!important;grid-template-columns:auto 32px minmax(0,1fr) 32px 32px!important;grid-template-rows:40px auto!important;align-items:center!important;column-gap:5px!important;row-gap:0!important;width:min(100% - 24px,var(--max))!important;padding:7px 0!important}
  header .nav .brand{grid-column:1!important;grid-row:1!important;width:auto!important;min-width:0!important;font-size:17px!important;letter-spacing:-1.2px!important}
  header .nav .site-search{grid-column:3!important;grid-row:1!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important}
- header .nav .site-search input{height:36px!important;padding:0 30px 0 11px!important;font-size:11px!important}
+ header .nav .site-search input{height:36px!important;padding:0 30px 0 11px!important}
  header .nav #menuBtn{grid-column:2!important;grid-row:1!important;width:32px!important;min-width:32px!important;height:34px!important;padding:0!important}
  header .nav #menuBtn svg{width:19px!important;height:19px!important}
  header .nav #accountBtn{grid-column:4!important;grid-row:1!important;width:32px!important;min-width:32px!important;height:34px!important}
@@ -1165,7 +1165,9 @@ body{font-variant-emoji:text}
 .cc-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pay-note{margin:10px 2px 0;color:#ffd37a;font-size:12.5px}
 </style>
-<style>#coWarn{margin:14px 0;padding:14px 16px;border:1px solid #ff6b6b;border-radius:14px;background:#2a0e11;color:#ffb4b4;font-size:13.5px;line-height:1.6}#coWarn b{display:block;color:#ff8a8a;margin-bottom:4px}#coWarn ul{margin:0;padding-inline-start:20px}#otpMsg{color:#ff8a8a}</style>
+<style>#coWarn{margin:14px 0;padding:14px 16px;border:1px solid #ff6b6b;border-radius:14px;background:#2a0e11;color:#ffb4b4;font-size:13.5px;line-height:1.6}#coWarn b{display:block;color:#ff8a8a;margin-bottom:4px}#coWarn ul{margin:0;padding-inline-start:20px}#otpMsg{color:#ff8a8a}/* iPhone/iPad Safari zooms the page when a focused field is under 16px. One rule for every editable control on touch screens. */
+@media (hover:none) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image]):not([type=color]):not([type=hidden]),select,textarea,[contenteditable]:not([contenteditable=false]){font-size:16px!important}}
+</style>
 </head>
 <body class="noise">
 <div class="bg-fx" aria-hidden="true"><div class="grid"></div><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="mist m1"></i><i class="mist m2"></i></div>
@@ -2312,6 +2314,8 @@ document.addEventListener('change',e=>{const f=e.target.form;if(!f||f.id!=='orde
 document.addEventListener('focusout',e=>{const f=e.target.form;if(f&&f.id==='orderForm'&&/^(city|street)$/.test(e.target.name)){clearTimeout(timer);runLoc()}});
 /* coming back from "Order again" on the orders page: open the cart */
 if(sessionStorage.getItem('dh_open_cart')==='1'){sessionStorage.removeItem('dh_open_cart');setTimeout(()=>{try{openDrawer()}catch(e){}},700)}
+/* "Order again" > same / different shipping details: go straight to the checkout form (same details = filled in, different = empty) */
+if(sessionStorage.getItem('dh_open_checkout')==='1'){sessionStorage.removeItem('dh_open_checkout');db.auth.getSession().then(()=>setTimeout(()=>{try{startCheckout()}catch(e){}},500))}
 /* ===== quick view on touch screens: finger on the image = mouse over the image ===== */
 if(matchMedia('(hover:none)').matches){
   let cur=null,timer=null;

@@ -6,3 +6,4 @@ payments.sql - payment columns/table/RLS (run on staging first)
 profile.html - now has Alerts, Account, Settings (password + email), Shipping rules, Orders, Favorites, Track order (only with orders), Terms, Privacy
 index.html - email code to confirm every order
 email_template_order_code.html - paste into Supabase email template
+admin.html/profile.html/index.html - iOS zoom fix (inputs 16px on touch); orders.html + index.html - Order again opens checkout; profile.html - phone keeps sidebar layout

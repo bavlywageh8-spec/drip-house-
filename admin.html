@@ -180,6 +180,8 @@ td small{color:var(--muted);font-size:11px}td a{text-decoration:none;color:var(-
 .product-stars-switch input:checked + .product-stars-slider{background:linear-gradient(180deg,#64f1d1,#2ecf9d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 12px 22px rgba(25,122,96,.22)}
 .product-stars-switch input:checked + .product-stars-slider:before{transform:translateX(22px)}
 @media(max-width:760px){.offer-form{grid-template-columns:1fr}.offer-form .wide{grid-column:auto}.offer-actions{flex-wrap:wrap}}
+/* iPhone/iPad Safari zooms the page when a focused field is under 16px. One rule for every editable control on touch screens. */
+@media (hover:none) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image]):not([type=color]):not([type=hidden]),select,textarea,[contenteditable]:not([contenteditable=false]){font-size:16px!important}}
 </style>
 <style>
 #anSec{margin-top:18px;display:grid;gap:16px}

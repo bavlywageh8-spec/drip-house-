@@ -38,7 +38,15 @@ ul.pol{margin:0;padding-inline-start:20px;line-height:1.8;color:#d6e4e1}
 .step+.step:before{content:"";position:absolute;top:14px;right:50%;width:100%;height:2px;background:var(--line)}
 .step.done{color:#fff}.step.done i{background:var(--m);border-color:var(--m);color:#001a15}.step.done:before{background:var(--m)}
 #msg{min-height:20px;color:var(--m);margin:10px 0 6px}
-@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr);border:0}nav{display:flex;overflow:auto}main{padding:16px}}
+@media(max-width:760px){
+header{padding:12px 10px;gap:8px}.brand{font-size:18px}header .btn{padding:8px 12px;font-size:12px}
+.app{grid-template-columns:62px minmax(0,1fr);margin:0 8px 24px;border-radius:18px}
+aside{padding:12px 6px}.av{width:44px;height:44px;margin-bottom:0;font-size:15px}#who,#mail{display:none}
+nav{margin-top:14px;gap:6px}nav button{justify-content:center;padding:11px 0}nav .lb{display:none}
+main{padding:12px}.hero{padding:16px}h1{font-size:21px}.stats{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.box{padding:14px}.acts .btn{flex:1}}
+/* iPhone/iPad Safari zooms the page when a focused field is under 16px. One rule for every editable control on touch screens. */
+@media (hover:none) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image]):not([type=color]):not([type=hidden]),select,textarea,[contenteditable]:not([contenteditable=false]){font-size:16px!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 19a2 2 0 0 0 4 0"/></symbol>
@@ -110,7 +118,7 @@ function render(){
   const m=user.user_metadata||{},name=m.full_name||user.email.split('@')[0],has=orders.length>0;
   $('#who').textContent=name;$('#mail').textContent=user.email;$('#av').textContent=name.slice(0,2).toUpperCase();$('#hi').textContent=t('hi')+', '+name;
   $('#trackBtn').hidden=!has;
-  $('#nav').innerHTML=NAV.filter(([k])=>k!=='track'||has).map(([k,i])=>`<button data-go="${k}">${ic(i)}${t(k)}</button>`).join('')+`<button id="out">${ic('out')}${t('logout')}</button>`;
+  $('#nav').innerHTML=NAV.filter(([k])=>k!=='track'||has).map(([k,i])=>`<button data-go="${k}" title="${t(k)}" aria-label="${t(k)}">${ic(i)}<span class="lb">${t(k)}</span></button>`).join('')+`<button id="out" title="${t('logout')}" aria-label="${t('logout')}">${ic('out')}<span class="lb">${t('logout')}</span></button>`;
   const saved=products.filter(p=>wishIds().includes(String(p.id)));
   $('#stats').innerHTML=`<div class="box">${t('orders')}<b>${orders.length}</b></div><div class="box">${t('wish')}<b>${saved.length}</b></div>`+(has?`<div class="box">${t('latest')}<b>${esc(num(orders[0]))}</b></div>`:'');
   $('#alerts').innerHTML=has?orders.slice(0,10).map(o=>{const k=cancelled(o)?'ac':'a'+stepOf(o);return `<div class="al">${ic('bell')}<div><b>${esc(num(o))}</b> ${t(k)}<small>${new Date(o.created_at).toLocaleDateString('en-GB')}</small></div></div>`}).join(''):`<p>${t('noal')}</p>`;
