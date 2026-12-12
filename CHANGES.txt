@@ -1,0 +1,4 @@
+index.html   - grid switcher (2/3/4/5 per row) between Filter and Sort; wishlist hearts; account icon opens profile.html; checkout prefilled from profile
+profile.html - NEW customer profile (black + mint). Track order only shows when the customer has an order
+admin.html   - added "shipped" to the order status list so the tracker can reach step 3
+Unchanged: orders.html, _headers, smoke-background.svg
