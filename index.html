@@ -1146,7 +1146,9 @@ body{font-variant-emoji:text}
 @media(min-width:1001px){#categoryPageProducts[data-cols="5"]{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 @media(max-width:1000px){.grid-cols [data-cols="5"]{display:none}}
 @media(max-width:700px){.grid-cols [data-cols="4"]{display:none}.grid-cols button{min-width:30px;padding:0 6px}.grid-cols{gap:2px}.category-page-toolbar{flex-wrap:wrap}}
-.wish{position:absolute;right:10px;bottom:10px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid #203a39;background:#000c;color:#fff;font-size:17px;cursor:pointer}.wish.on{color:#000;background:#68f2d2}
+.wish{position:absolute;top:6px;left:6px;z-index:4;width:36px;height:36px;padding:0;border:0;background:transparent!important;color:#fff;font-size:24px;line-height:36px;text-shadow:0 1px 6px #000c;cursor:pointer}.wish.on{color:#68f2d2}
+.product-image-frame .tag:not(.is-new){top:46px!important;left:8px!important}
+.product-image-frame:has(.tag.is-new) .p-badge{top:46px!important}
 </style>
 <style>
 .pay-opt .pay-main{display:flex;align-items:center;gap:10px}.pay-soon{font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid #367d72;color:#68f2d2}
@@ -1163,6 +1165,7 @@ body{font-variant-emoji:text}
 .cc-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pay-note{margin:10px 2px 0;color:#ffd37a;font-size:12.5px}
 </style>
+<style>#coWarn{margin:14px 0;padding:14px 16px;border:1px solid #ff6b6b;border-radius:14px;background:#2a0e11;color:#ffb4b4;font-size:13.5px;line-height:1.6}#coWarn b{display:block;color:#ff8a8a;margin-bottom:4px}#coWarn ul{margin:0;padding-inline-start:20px}#otpMsg{color:#ff8a8a}</style>
 </head>
 <body class="noise">
 <div class="bg-fx" aria-hidden="true"><div class="grid"></div><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="mist m1"></i><i class="mist m2"></i></div>
@@ -2562,8 +2565,8 @@ document.getElementById('accountBtn').onclick=()=>loggedIn()?location.href='prof
 /* wishlist hearts (saved on the customer's account) */
 const wished=()=>loggedIn()&&Array.isArray(user.user_metadata?.wishlist)?user.user_metadata.wishlist.map(String):[];
 const card=productCard;
-productCard=function(p,x){const on=wished().includes(String(p.id));return card(p,x).replace('<div class="product-image-frame">',`<div class="product-image-frame"><button type="button" class="wish${on?' on':''}" data-wish="${safe(p.id)}" aria-label="Save to wishlist" aria-pressed="${on}">♥</button>`)};
-const paint=()=>{const w=wished();document.querySelectorAll('[data-wish]').forEach(b=>{const on=w.includes(b.dataset.wish);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})};
+productCard=function(p,x){const on=wished().includes(String(p.id));return card(p,x).replace('<div class="product-image-frame">',`<div class="product-image-frame"><button type="button" class="wish${on?' on':''}" data-wish="${safe(p.id)}" aria-label="Save to wishlist" aria-pressed="${on}">${on?'♥':'♡'}</button>`)};
+const paint=()=>{const w=wished();document.querySelectorAll('[data-wish]').forEach(b=>{const on=w.includes(b.dataset.wish);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'♥':'♡'})};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-wish]');if(!b)return;e.preventDefault();e.stopPropagation();
  if(!loggedIn()){authMode='in';openAuth();return}
  const id=b.dataset.wish,w=wished(),next=w.includes(id)?w.filter(x=>x!==id):[...w,id];
@@ -2599,7 +2602,7 @@ digits(document.getElementById('ccExp'),v=>v.length>2?v.slice(0,2)+' / '+v.slice
 digits(document.getElementById('ccCvc'),v=>v.slice(0,4));
 const method=()=>form.querySelector('[name=payment_method]:checked')?.value||'cash';
 form.addEventListener('change',e=>{if(e.target.name==='payment_method')note.hidden=PAYMENTS_LIVE||method()==='cash'});
-form.addEventListener('submit',e=>{if(method()!=='cash'&&!PAYMENTS_LIVE){e.preventDefault();e.stopImmediatePropagation();note.hidden=false;window.resetSlide&&window.resetSlide()}},true);
+form.addEventListener('submit',e=>{if(method()!=='cash'&&!PAYMENTS_LIVE){e.preventDefault();e.stopImmediatePropagation();window.dhWarn&&window.dhWarn([t('pay_blocked')]);window.resetSlide&&window.resetSlide()}},true);
 applyLang();
 })();
 Object.assign(I,{otp_t:['Confirm your order','أكّد طلبك'],otp_ok:['Confirm order','تأكيد الطلب'],otp_resend:['Resend code','إعادة إرسال الرمز'],otp_cancel:['Cancel','إلغاء'],otp_sent:['We sent a code to','أرسلنا رمزاً إلى'],otp_bad:['That code is wrong or expired.','الرمز خاطئ أو منتهي.'],otp_wait:['Please wait before asking for another code.','انتظر قليلاً قبل طلب رمز آخر.'],otp_fail:['We could not send the code. Try again.','تعذّر إرسال الرمز. حاول مرة أخرى.']});
@@ -2620,7 +2623,18 @@ async function open(){
   om.classList.add('on');await send();code.focus();
 }
 form.addEventListener('submit',e=>{
-  if(!loggedIn()||!cart.length||Date.now()<otp.until)return;
+  if(!loggedIn())return;
+  if(!cart.length){e.preventDefault();e.stopImmediatePropagation();window.resetSlide&&window.resetSlide();window.dhWarn&&window.dhWarn([t('cart_empty_t')]);return}
+  /* check the details first, so the code is only sent once everything else is right */
+  {const f=new FormData(form),errs=[],phone=normPhone(f.get('phone'));
+   if(String(f.get('customer_name')||'').trim().length<3)errs.push(['customer_name',t('err_name')]);
+   if(!validPhone(phone))errs.push(['phone',t('co_badphone')]);
+   if(!GOVS.includes(String(f.get('governorate'))))errs.push(['governorate',t('err_gov')]);
+   if(String(f.get('city')||'').trim().length<2)errs.push(['city',t('err_city')]);
+   if(String(f.get('street')||'').trim().length<5)errs.push(['street',t('err_street')]);
+   if(errs.length){e.preventDefault();e.stopImmediatePropagation();window.resetSlide&&window.resetSlide();showErrors(form,errs);return}}
+  window.dhWarnClear&&window.dhWarnClear();
+  if(Date.now()<otp.until)return;
   e.preventDefault();e.stopImmediatePropagation();window.resetSlide&&window.resetSlide();open();
 },true);
 document.getElementById('otpOk').onclick=async()=>{
@@ -2632,6 +2646,26 @@ document.getElementById('otpOk').onclick=async()=>{
 rs.onclick=send;
 document.getElementById('otpCancel').onclick=()=>om.classList.remove('on');
 code.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('otpOk').click()});
+})();
+
+Object.assign(I,{w_title:['Please fix this before placing your order:','من فضلك صحّح التالي قبل تأكيد الطلب:'],w_req:['is required','مطلوب']});
+(function(){
+const form=document.getElementById('orderForm'),slide=form.querySelector('.cobtn'),om=document.getElementById('orderMsg');
+const warn=document.createElement('div');warn.id='coWarn';warn.setAttribute('role','alert');warn.hidden=true;slide.parentNode.insertBefore(warn,slide);
+window.dhWarn=items=>{warn.innerHTML='<b>'+safe(t('w_title'))+'</b><ul>'+items.map(i=>'<li>'+safe(i)+'</li>').join('')+'</ul>';warn.hidden=false;warn.scrollIntoView({block:'center',behavior:'smooth'})};
+window.dhWarnClear=()=>{warn.hidden=true;warn.innerHTML=''};
+/* required fields left empty: the browser's own bubble is replaced by one clear list */
+let batch=[];
+form.addEventListener('invalid',e=>{e.preventDefault();batch.push(e.target);if(batch.length>1)return;
+ queueMicrotask(()=>{const els=[...new Set(batch)];batch=[];
+  els.forEach(el=>{const l=el.closest('label');l&&l.classList.add('invalid')});
+  dhWarn(els.map(el=>((el.closest('label')?.querySelector('.lbl')?.textContent||el.name||'').trim())+' '+t('w_req')));
+  try{els[0].focus({preventScroll:true})}catch(x){}})},true);
+/* wrong values (phone, address...) found by the shop's own checks */
+const se=window.showErrors;window.showErrors=function(f,errs){se.apply(this,arguments);errs.length?dhWarn(errs.map(x=>x[1])):dhWarnClear()};
+/* server problems (out of stock, network...) */
+new MutationObserver(()=>{const m=om.textContent.trim();if(m&&!om.classList.contains('ok'))dhWarn([m]);else if(om.classList.contains('ok'))dhWarnClear()}).observe(om,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class']});
+form.addEventListener('input',dhWarnClear);form.addEventListener('change',dhWarnClear);
 })();
 applyLang();
 </script>
