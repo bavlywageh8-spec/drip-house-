@@ -327,7 +327,7 @@ document.addEventListener('click',e=>{
     const p=PRODUCTS[String(it.product_id)];
     if(!p||Number(p.stock)<=0){skipped++;continue}
     const id=String(it.product_id),nm=String(it.name||'');let v='';
-    for(const vr of variantsOf(p)){if(nm.endsWith(' — '+vr.name)){v=vr.name;break}}
+    {const cut=nm.indexOf(' — ');if(cut>=0){const tail=nm.slice(cut+3),vl=variantsOf(p);if(!vl.length||vl.some(vr=>vr.name===tail.split(' / ')[0]))v=tail}}
     const qty=Math.max(1,Math.min(Number(it.qty)||1,Number(p.stock)));
     const line=cart.find(c=>String(c.id)===id&&(c.v||'')===v);
     if(line)line.qty=Math.min(line.qty+qty,Number(p.stock));else{const r={id,qty};if(v)r.v=v;cart.push(r)}
