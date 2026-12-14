@@ -20,7 +20,8 @@ header{border-bottom:1px solid var(--line);position:relative;background:var(--bg
 .hr{display:flex;align-items:center;gap:6px}
 .ib{display:flex;align-items:center;gap:7px;background:none;border:0;padding:0 10px;height:44px;border-radius:10px;position:relative}.ib:hover{color:var(--m)}
 .cnt{font-style:normal;background:var(--m);color:#02221b;border-radius:99px;min-width:18px;height:18px;padding:0 5px;font:700 11px/18px "DM Sans";text-align:center}
-.mbtn,.sbtn{display:none}
+.mbtn,.sbtn{display:none}.cv{font-style:normal;font-size:10px;opacity:.7}#lang b{color:var(--m)}
+@media(min-width:821px){.cnt{background:none;color:inherit;font-weight:400;padding:0;min-width:0;height:auto;font-size:14px;line-height:inherit}.cnt:before{content:"("}.cnt:after{content:")"}}
 .msr{display:none;padding:0 18px 12px}.msr form{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:0 12px;height:46px;background:var(--panel)}
 .mmenu{display:none;position:absolute;inset-inline:0;top:100%;background:#071010;border-bottom:1px solid var(--line);z-index:30;padding:6px 18px 14px}
 .mmenu a,.mmenu button{display:block;width:100%;text-align:start;background:none;border:0;padding:13px 0;border-bottom:1px solid var(--line);min-height:48px}
@@ -38,16 +39,17 @@ header{border-bottom:1px solid var(--line);position:relative;background:var(--bg
 .kick{color:var(--mut);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 h1{font:700 clamp(26px,4vw,38px)/1.15 "Space Grotesk",Cairo;margin:6px 0 10px;overflow-wrap:anywhere}
 .rt{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}.rt b{color:#fff}.stars{color:#f5c542;letter-spacing:2px}
-.price{font:700 clamp(24px,3.4vw,30px) "Space Grotesk";color:var(--m);margin:22px 0 8px}.price del{color:var(--mut);font-size:17px;margin-inline-end:10px}.price small{font:500 13px "DM Sans";color:var(--m)}
-.stock{color:var(--mut);font-size:13px;margin-bottom:22px}.stock.in{color:var(--m)}.stock.out{color:#ff8a8a}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.chips span{border:1px solid var(--line);border-radius:99px;padding:6px 13px;background:var(--panel);font-size:12px;color:#cfe0dd}
+.price{font:700 clamp(24px,3.4vw,30px) "Space Grotesk";color:var(--m);margin:0}
+.pr2{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 4px}.sp{border:1px solid #1d5a4e;background:#0a2a25;color:var(--m);border-radius:99px;padding:5px 13px;font-size:12.5px}.sp.out{color:#ff8a8a;border-color:#6a2a2a;background:#2a0e11}.price del{color:var(--mut);font-size:17px;margin-inline-end:10px}.price small{font:500 13px "DM Sans";color:var(--m)}
+.info div+div{margin-top:2px}.stock.in{color:var(--m)}.stock.out{color:#ff8a8a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}.chips span{border:1px solid var(--line);border-radius:99px;padding:6px 13px;background:var(--panel);font-size:12px;color:#cfe0dd}
 .sep{border:0;border-top:1px solid var(--line);margin:18px 0}
 .lab{color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}.lab b{color:#fff;letter-spacing:0;text-transform:none;font-weight:600}
 .sw{display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:18px}
 .sw button{background:none;border:0;display:grid;justify-items:center;gap:6px;color:var(--mut);font-size:11px;padding:4px;min-width:44px}
 .sw i{width:36px;height:36px;border-radius:50%;border:2px solid #fff3;background:#2a3a3b center/cover}.sw button.on i{border-color:var(--m);box-shadow:0 0 0 3px #04110e,0 0 0 5px var(--m)}.sw button.on{color:#fff}
 .chp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.chp button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:#d6e4e1}.chp button.on{border-color:var(--m);color:var(--m);background:#0c2622}
+.chp button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:#d6e4e1}.chp button.on{border-color:var(--m);color:var(--m);background:#0c2622}
 .warn{color:#ff8a8a;min-height:0;font-size:13px;margin:-6px 0 8px}.warn:empty{display:none}
 .buy{display:flex;gap:10px;align-items:stretch;margin-top:22px}
 .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.qty button{background:none;border:0;width:44px;height:48px;font-size:20px}.qty b{min-width:26px;text-align:center}
@@ -55,14 +57,14 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "Space Grotesk",Cairo;margin:6px 0 10px;ov
 .heart{flex:none;width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:grid;place-items:center}.heart.on{color:var(--m);border-color:var(--m)}.heart.on svg{fill:var(--m)}
 .info{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel);line-height:1.9;color:#d6e4e1;margin-top:16px;font-size:13px}
 /* tabs */
-.tabs{display:flex;justify-content:center;gap:6px;border-bottom:1px solid var(--line);margin-top:34px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs{display:flex;justify-content:flex-start;gap:6px;border-bottom:1px solid var(--line);margin-top:34px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 .tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:0 18px;min-height:48px;color:var(--mut);white-space:nowrap}.tabs button[aria-selected=true]{color:#fff;border-color:var(--m)}
-.tp{padding:20px 0 8px;line-height:1.8;color:#d6e4e1;max-width:860px;margin:auto}.tp ul{padding-inline-start:20px;margin:0}.tp p{margin:0}
+.tp{padding:20px 0 8px;line-height:1.8;color:#d6e4e1}.tp .feat{display:flex;flex-wrap:wrap;gap:6px 22px;padding:0;margin:14px 0 0;list-style:none;color:var(--mut);font-size:13px}.tp .feat li:before{content:"• ";color:var(--m)}.tp ul{padding-inline-start:20px;margin:0}.tp p{margin:0}
 .tp table{width:100%;border-collapse:collapse}.tp td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}.tp td:first-child{color:var(--mut);width:38%;padding-inline-end:12px}
 .rv{padding:14px 0;border-bottom:1px solid var(--line)}
 /* you may also like */
-.rh{margin:46px 0 6px}.rh h2{font:700 24px "Space Grotesk",Cairo;margin:0;display:inline-block}.rh h2:after{content:"";display:block;width:44px;height:3px;background:var(--m);border-radius:3px;margin-top:8px}
-.hint{color:var(--mut);margin:8px 0 18px;font-size:13px}
+.rh{margin:46px 0 6px;text-align:center}.rh h2{font:700 24px "Space Grotesk",Cairo;margin:0;display:inline-block}.rh h2:after{content:"";display:block;width:44px;height:3px;background:var(--m);border-radius:3px;margin:8px auto 0}
+.hint{color:var(--mut);margin:8px 0 18px;font-size:13px;text-align:center}
 .rec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:56px}
 .rc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;min-width:0}
 .ri{display:block;aspect-ratio:1/1;background:radial-gradient(circle at 50% 40%,#16221f,#080d0c 75%);display:grid;place-items:center;overflow:hidden}.ri img{width:100%;height:100%;object-fit:contain}
@@ -123,7 +125,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "Space Grotesk",Cairo;margin:6px 0 10px;ov
 <header><div class="wrap hd">
 <a class="brand" href="index.html"><span class="bt">DRIP<span>HOUSE</span></span></a>
 <form class="sb sf" role="search"><svg class="i"><use href="#s"/></svg><input type="search" autocomplete="off" aria-label="Search" data-ph></form>
-<nav class="nv"><a href="index.html#home" data-t="home"></a><a href="index.html#categories" data-t="cats"></a><a href="index.html#shop" data-t="shop"></a><a href="index.html#contact" data-t="contact"></a></nav>
+<nav class="nv"><a href="index.html#home" data-t="home"></a><a href="index.html#categories"><span data-t="cats"></span> <i class="cv">▾</i></a><a href="index.html#shop"><span data-t="shop"></span> <i class="cv">▾</i></a><a href="index.html#contact" data-t="contact"></a></nav>
 <div class="hr"><button class="ib tx" id="lang"></button>
 <button class="ib sbtn" id="sbtn" aria-label="Search"><svg class="i"><use href="#s"/></svg></button>
 <a class="ib" id="acct" href="index.html#login" aria-label="Account"><svg class="i"><use href="#u"/></svg><span class="txl" data-t="acct"></span></a>
@@ -139,7 +141,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "Space Grotesk",Cairo;margin:6px 0 10px;ov
 <script>
 const db=window.supabase?.createClient('https://lmjiujxxzgctlstfbupg.supabase.co','sb_publishable_wDrf2l81_YbJRa7YYLIzZA_-yvIuOVw');
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const T={ann:['Complimentary delivery on selected orders · Alexandria & across Egypt','توصيل مجاني على طلبات مختارة · الإسكندرية وجميع أنحاء مصر'],cart:['Cart','السلة'],acct:['Account','حسابي'],search:['Search products...','ابحث عن منتج...'],home:['Home','الرئيسية'],cats:['Categories','الأقسام'],shop:['Shop','المتجر'],contact:['Contact','تواصل'],loading:['Loading...','جارٍ التحميل...'],nf:['Product not found.','المنتج غير موجود.'],also:['You may also like','قد يعجبك أيضاً'],hint:['Picked from what you searched for:','مختار مما بحثت عنه:'],because:['You searched','بحثت عن'],desc:['Description','الوصف'],specs:['Specifications','المواصفات'],reviews:['Reviews','التقييمات'],noreview:['No reviews yet.','لا توجد تقييمات بعد.'],nodesc:['Details coming soon.','التفاصيل قريباً.'],add:['Add to cart','أضف إلى السلة'],out:['Out of stock','غير متوفر'],instock:['In stock','متوفر'],color:['Select color','اختر اللون'],edition:['Select edition','اختر الإصدار'],pickc:['Please choose a color first.','اختر اللون أولاً.'],picko:['Please choose:','من فضلك اختر:'],added:['Added to cart','تمت الإضافة للسلة'],added_s:['Added ✓','تمت الإضافة ✓'],view:['View cart','عرض السلة'],off:['% off','% خصم'],cur:['L.E','ج.م'],ship:['Delivery across Egypt: Alexandria and all governorates, 3 to 5 days','التوصيل داخل مصر: الإسكندرية وجميع المحافظات، من 3 إلى 5 أيام'],cod:['Cash on delivery · Orders are for adults 18+','الدفع عند الاستلام · الطلبات للبالغين 18+'],qs:['Quick Shop','شراء سريع'],qv:['Quick View','نظرة سريعة'],full:['View full details','عرض التفاصيل كاملة'],close:['Close','إغلاق'],wish:['Save to favorites','أضف للمفضلة']};
+const T={ann:['Complimentary delivery on selected orders · Alexandria & across Egypt','توصيل مجاني على طلبات مختارة · الإسكندرية وجميع أنحاء مصر'],cart:['Cart','السلة'],acct:['Account','حسابي'],search:['Search products...','ابحث عن منتج...'],home:['Home','الرئيسية'],cats:['Categories','الأقسام'],shop:['Shop','المتجر'],contact:['Contact','تواصل'],loading:['Loading...','جارٍ التحميل...'],nf:['Product not found.','المنتج غير موجود.'],also:['You may also like','قد يعجبك أيضاً'],hint:['Picked from what you searched for:','مختار مما بحثت عنه:'],because:['You searched','بحثت عن'],desc:['Description','الوصف'],specs:['Specifications','المواصفات'],reviews:['Reviews','التقييمات'],noreview:['No reviews yet.','لا توجد تقييمات بعد.'],nodesc:['Details coming soon.','التفاصيل قريباً.'],add:['Add to cart','أضف إلى السلة'],out:['Out of stock','غير متوفر'],instock:['In stock','متوفر'],color:['Select color','اختر اللون'],edition:['Select edition','اختر الإصدار'],pickc:['Please choose a color first.','اختر اللون أولاً.'],picko:['Please choose:','من فضلك اختر:'],added:['Added to cart','تمت الإضافة للسلة'],added_s:['Added ✓','تمت الإضافة ✓'],view:['View cart','عرض السلة'],off:['% off','% خصم'],cur:['L.E','ج.م'],ship:['Delivery across Egypt: Alexandria and all governorates, 3 to 5 days','التوصيل داخل مصر: الإسكندرية وجميع المحافظات، من 3 إلى 5 أيام'],cod:['Cash on delivery available','الدفع عند الاستلام متاح'],adult:['Restricted to adults 18+ only','للبالغين 18 عاماً فأكثر فقط'],qs:['Quick Shop','شراء سريع'],qv:['Quick View','نظرة سريعة'],full:['View full details','عرض التفاصيل كاملة'],close:['Close','إغلاق'],wish:['Save to favorites','أضف للمفضلة']};
 let lang=localStorage.getItem('dh_lang')==='ar'?'ar':'en';const t=k=>T[k][lang==='ar'?1:0],nf=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>nf(n)+' '+t('cur');
 const price=p=>Number(p.price)*(1-(Number(p.discount_percent)||0)/100);
 const J=(v,d)=>{if(typeof v==='string'){try{v=JSON.parse(v)}catch{return d}}return v??d};
@@ -152,7 +154,7 @@ const remember=q=>{q=String(q||'').trim().toLowerCase();if(q.length<2)return;if(
 const rememberView=id=>{if(user)db.from('user_views').insert({product_id:String(id)}).then(()=>{},()=>{});let a=[];try{a=JSON.parse(localStorage.getItem('dh_viewed')||'[]')}catch{}a=[String(id),...a.filter(x=>x!==String(id))].slice(0,12);try{localStorage.setItem('dh_viewed',JSON.stringify(a))}catch{}};
 let all=[],p=null,reviews=[],stats={},user=null,tab='desc';
 function toast(m,link){const e=$('#toast');e.innerHTML=esc(m)+(link?` <a href="index.html" id="vc">${t('view')}</a>`:'');e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),4000);const v=$('#vc');if(v)v.onclick=()=>sessionStorage.setItem('dh_open_cart','1')}
-function static_(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t('search'));$('#lang').textContent=$('#lang2').textContent=lang==='ar'?'EN':'AR'}
+function static_(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t('search'));$('#lang').innerHTML=$('#lang2').innerHTML=lang==='ar'?'AR / <b>EN</b>':'<b>AR</b> / EN'}
 const reduceMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const bump=()=>{const e=$('#cnt');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')};
 function playAdd(add,lbl,label){if(reduceMotion()){lbl.textContent=t('added_s');setTimeout(label,1500);return}add.classList.add('go');setTimeout(()=>{add.classList.remove('go');add.classList.add('done');lbl.textContent=t('added_s')},750);setTimeout(()=>{add.classList.remove('done');label()},2200)}
@@ -164,13 +166,13 @@ function mountBuy(el,p,o={}){
   const vs=variantsOf(p),og=optionsOf(p),out=Number(p.stock)<=0,word=vs[0]?.option_label==='edition'?'edition':'color';
   let vi=null,qty=1;const sel=og.map(()=>null);
   el.innerHTML=`${vs.length?`<div class="lab">${t(word)}: <b class="vn">—</b></div><div class="sw">${vs.map((v,i)=>`<button type="button" data-vi="${i}" aria-label="${esc(v.name)}" aria-pressed="false"><i style="${v.color?`background-color:${esc(v.color)}`:(v.image_url?`background-image:url('${esc(v.image_url)}')`:'')}"></i><span>${esc(v.name)}</span></button>`).join('')}</div>`:''}
-  ${og.map((g,gi)=>`<div class="lab">${esc(g.label)}: <b class="on${gi}">—</b></div><div class="chp" data-g="${gi}">${g.values.map((v,k)=>`<button type="button" data-o="${k}" aria-pressed="false">${esc(v)}</button>`).join('')}</div>`).join('')}
+  ${og.map((g,gi)=>`<div class="lab">${esc(g.label)}</div><div class="chp" data-g="${gi}">${g.values.map((v,k)=>`<button type="button" data-o="${k}" aria-pressed="false">${esc(v)}</button>`).join('')}</div>`).join('')}
   <div class="pb2"><div class="warn" role="alert"></div>${o.price?`<div class="price">${money(price(p))}</div>`:''}
   <div class="buy"><div class="qty"><button type="button" class="mn" aria-label="-">−</button><b class="qv">1</b><button type="button" class="pl" aria-label="+">+</button></div><button type="button" class="add" ${out?'disabled':''}><span class="lbl"></span>${ic('c').replace('class="i"','class="i cr"')}</button>${o.heart?`<button type="button" class="heart" aria-label="${t('wish')}" aria-pressed="false">${ic('h')}</button>`:''}</div></div>`;
   const q=s=>el.querySelector(s),add=q('.add'),warn=q('.warn');
   const lbl=add.querySelector('.lbl'),label=()=>{lbl.textContent=out?t('out'):t('add')+' · '+money(price(p)*qty)};label();
   el.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{vi=Number(b.dataset.vi);const v=vs[vi];el.querySelectorAll('[data-vi]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});q('.vn').textContent=v.name;warn.textContent='';if(v.image_url&&o.onImage)o.onImage(v.image_url)});
-  el.querySelectorAll('.chp').forEach(c=>c.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const gi=Number(c.dataset.g),k=Number(b.dataset.o);sel[gi]=og[gi].values[k];c.querySelectorAll('[data-o]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});q('.on'+gi).textContent=sel[gi];warn.textContent=''}));
+  el.querySelectorAll('.chp').forEach(c=>c.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const gi=Number(c.dataset.g),k=Number(b.dataset.o);sel[gi]=og[gi].values[k];c.querySelectorAll('[data-o]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});warn.textContent=''}));
   q('.mn').onclick=()=>{qty=Math.max(1,qty-1);q('.qv').textContent=qty;label()};
   q('.pl').onclick=()=>{qty=Math.min(Math.max(1,Number(p.stock)||1),qty+1);q('.qv').textContent=qty;label()};
   add.onclick=()=>{
@@ -195,16 +197,16 @@ function render(){
   $('#root').innerHTML=`<div class="pd">
    <div class="h"><div class="kick">${esc([p.category,p.brand].filter(Boolean).join(' · '))}</div><h1>${esc(p.name)}</h1>
     ${p.show_rating===true&&reviews.length?`<div class="rt"><span class="stars">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5-Math.round(avg))}</span><b>${avg.toFixed(1)}</b><span>(${reviews.length})</span></div>`:''}
-    <div class="price">${sale?`<del>${money(p.price)}</del>`:''}${money(price(p))}${sale?` <small>· ${p.discount_percent}${t('off')}</small>`:''}</div>
-    <div class="stock ${out?'out':'in'}">${out?t('out'):esc(p.stock_note||t('instock'))}</div></div>
+    <div class="pr2"><div class="price">${sale?`<del>${money(p.price)}</del>`:''}${money(price(p))}${sale?` <small>· ${p.discount_percent}${t('off')}</small>`:''}</div>
+    <span class="sp ${out?'out':''}">${out?t('out'):'✓ '+esc(p.stock_note||t('instock'))}</span></div></div>
    <div class="g"><div class="main"><span class="badge ${out?'out':''}">${out?t('out'):t('instock')}</span>${imgs[0]?`<img id="mi" src="${esc(imgs[0])}" alt="${esc(p.name)}">`:''}</div>
     ${imgs.length>1?`<div class="ts"><button class="ta" data-sc="-1" aria-label="Previous">${ic('l')}</button><div class="thumbs" id="th">${imgs.map((u,i)=>`<button data-img="${esc(u)}" class="${i?'':'on'}" aria-label="Image ${i+1}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div><button class="ta" data-sc="1" aria-label="Next">${ic('r')}</button></div>`:''}</div>
-   <div class="b">${specs.length?`<div class="chips">${specs.slice(0,4).map(([k,v])=>`<span>${esc(k)}: ${esc(v)}</span>`).join('')}</div><hr class="sep">`:''}<div id="buy"></div>
-    <div class="info">⚡ ${t('ship')}<br>💵 ${t('cod')}</div></div></div>
-   <div class="tabs" role="tablist"><button role="tab" data-tab="desc">${t('desc')}</button><button role="tab" data-tab="specs">${t('specs')}</button><button role="tab" data-tab="rev">${t('reviews')} (${reviews.length})</button></div><div class="tp" id="tp" role="tabpanel"></div>`;
+   <div class="b">${specs.length?`<div class="chips">${specs.slice(0,4).map(([k,v])=>`<span>${esc(k)}: ${esc(v)}</span>`).join('')}</div>`:''}<div id="buy"></div>
+    <div class="info"><div>🚚 ${t('ship')}</div><div>💵 ${t('cod')}</div><div>🔞 ${t('adult')}</div></div></div></div>
+   <div class="tabs" role="tablist"><button role="tab" data-tab="desc">${t('desc')} <i class="cv">▾</i></button><button role="tab" data-tab="specs">${t('specs')} <i class="cv">▾</i></button><button role="tab" data-tab="rev">${t('reviews')} (${reviews.length}) <i class="cv">▾</i></button></div><div class="tp" id="tp" role="tabpanel"></div>`;
   const setMain=u=>{const m=$('#mi');if(m)m.src=u;document.querySelectorAll('[data-img]').forEach(x=>x.classList.toggle('on',x.dataset.img===u))};
   const q=mountBuy($('#buy'),p,{onImage:setMain,heart:true,fly:()=>$('#mi')});
-  const panes={desc:pts.length>1?`<ul>${pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(pts[0]||t('nodesc'))}</p>`,
+  const lead=pts.length>1&&pts[0].length>70,panes={desc:lead?`<p>${esc(pts[0])}</p><ul class="feat">${pts.slice(1).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:pts.length>1?`<ul>${pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(pts[0]||t('nodesc'))}</p>`,
    specs:specs.length||extra.length?`<table>${[...extra,...specs].map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>`:`<p>${t('nodesc')}</p>`,
    rev:reviews.length?reviews.map(r=>`<div class="rv"><b>${esc(r.reviewer_name||'')}</b> <span class="stars">${'★'.repeat(Number(r.rating)||0)}</span><br>${esc(r.body||'')}</div>`).join(''):`<p>${t('noreview')}</p>`};
   const show=k=>{tab=k;$('#tp').innerHTML=panes[k];document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===k)})};show(tab);
