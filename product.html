@@ -13,7 +13,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 /* header */
 header{border-bottom:1px solid var(--line);position:relative;background:var(--bg)}
 .hd{display:flex;align-items:center;gap:18px;height:64px}
-.brand{display:flex;align-items:center;gap:8px;font:700 21px "Space Grotesk";white-space:nowrap}.brand .bt span{color:var(--m)}.brand svg{color:var(--m);width:20px;height:20px}
+.brand{display:flex;align-items:center;gap:8px;font:700 21px "Space Grotesk";white-space:nowrap}.brand .bt span{color:var(--m)}
 .sb{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:0 12px;height:40px;background:var(--panel);width:230px;color:var(--mut)}
 .sb input,.msr input{background:none;border:0;outline:0;width:100%;padding:0;color:#fff}
 .nv{display:flex;gap:26px;margin-inline-start:auto}.nv a:hover{color:var(--m)}
@@ -27,7 +27,7 @@ header{border-bottom:1px solid var(--line);position:relative;background:var(--bg
 /* page */
 .crumbs{color:var(--mut);font-size:13px;margin:20px 0}.crumbs a:hover{color:var(--m)}.crumbs b{color:#fff;font-weight:500}
 .pd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"g h" "g b";grid-template-rows:auto 1fr;column-gap:44px}
-.g{grid-area:g;min-width:0}.h{grid-area:h;min-width:0}.b{grid-area:b;min-width:0}
+.g{grid-area:g;min-width:0}.h{grid-area:h;min-width:0}.b{grid-area:b;min-width:0;padding-top:10px}
 .main{position:relative;aspect-ratio:1/1;max-height:560px;width:100%;border-radius:16px;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,#16221f,#080d0c 75%);display:grid;place-items:center;overflow:hidden}
 .main img{max-width:100%;max-height:100%;object-fit:contain}
 .badge{position:absolute;top:12px;inset-inline-end:12px;border:1px solid var(--m);color:var(--m);background:#04110e;border-radius:8px;padding:4px 10px;font:700 10.5px "DM Sans";letter-spacing:.08em}.badge.out{color:#ff8a8a;border-color:#ff8a8a}
@@ -38,8 +38,8 @@ header{border-bottom:1px solid var(--line);position:relative;background:var(--bg
 .kick{color:var(--mut);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 h1{font:700 clamp(26px,4vw,38px)/1.15 "Space Grotesk",Cairo;margin:6px 0 10px;overflow-wrap:anywhere}
 .rt{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}.rt b{color:#fff}.stars{color:#f5c542;letter-spacing:2px}
-.price{font:700 clamp(24px,3.4vw,30px) "Space Grotesk";color:var(--m);margin:12px 0 4px}.price del{color:var(--mut);font-size:17px;margin-inline-end:10px}.price small{font:500 13px "DM Sans";color:var(--m)}
-.stock{color:var(--mut);font-size:13px}.stock.in{color:var(--m)}.stock.out{color:#ff8a8a}
+.price{font:700 clamp(24px,3.4vw,30px) "Space Grotesk";color:var(--m);margin:22px 0 8px}.price del{color:var(--mut);font-size:17px;margin-inline-end:10px}.price small{font:500 13px "DM Sans";color:var(--m)}
+.stock{color:var(--mut);font-size:13px;margin-bottom:22px}.stock.in{color:var(--m)}.stock.out{color:#ff8a8a}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.chips span{border:1px solid var(--line);border-radius:99px;padding:6px 13px;background:var(--panel);font-size:12px;color:#cfe0dd}
 .sep{border:0;border-top:1px solid var(--line);margin:18px 0}
 .lab{color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}.lab b{color:#fff;letter-spacing:0;text-transform:none;font-weight:600}
@@ -49,7 +49,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "Space Grotesk",Cairo;margin:6px 0 10px;ov
 .chp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .chp button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:#d6e4e1}.chp button.on{border-color:var(--m);color:var(--m);background:#0c2622}
 .warn{color:#ff8a8a;min-height:0;font-size:13px;margin:-6px 0 8px}.warn:empty{display:none}
-.buy{display:flex;gap:10px;align-items:stretch}
+.buy{display:flex;gap:10px;align-items:stretch;margin-top:22px}
 .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.qty button{background:none;border:0;width:44px;height:48px;font-size:20px}.qty b{min-width:26px;text-align:center}
 .add{flex:1;min-width:0;border:0;border-radius:10px;background:var(--m);color:#02221b;font:700 14px "DM Sans",Cairo;letter-spacing:.04em;text-transform:uppercase;padding:0 14px;height:48px;display:flex;align-items:center;justify-content:center;gap:8px}.add:disabled{opacity:.4}
 .heart{flex:none;width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:grid;place-items:center}.heart.on{color:var(--m);border-color:var(--m)}.heart.on svg{fill:var(--m)}
@@ -76,6 +76,27 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "Space Grotesk",Cairo;margin:6px 0 10px;ov
 .qvc .x{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border:0;background:none;font-size:26px;z-index:2}
 .qvc .main{max-height:none}.qvc h3{font:700 22px "Space Grotesk",Cairo;margin:4px 0 6px;padding-inline-end:36px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:calc(100% - 24px);background:#0b1b19;border:1px solid var(--m);border-radius:99px;padding:12px 20px;display:none;gap:14px;align-items:center;z-index:60}#toast.on{display:flex}#toast a{color:var(--m);font-weight:700;white-space:nowrap}
+
+/* motion */
+.add{position:relative;overflow:hidden;transition:background .3s,color .3s,transform .15s}.add:active{transform:scale(.98)}
+.add .cr{position:absolute;left:-34px;top:50%;margin-top:-10px;opacity:0}
+.add.go .cr{animation:cartrun .75s ease-in forwards}.add.go .lbl{animation:lblout .3s forwards}
+.add.done{background:#fff;color:#02221b}.add.done .lbl{animation:lblin .3s}
+@keyframes cartrun{0%{left:-34px;opacity:1}100%{left:calc(100% + 12px);opacity:1}}
+@keyframes lblout{to{transform:translateY(-140%);opacity:0}}@keyframes lblin{from{transform:translateY(140%);opacity:0}}
+.cnt.bump{animation:bump .5s}@keyframes bump{30%{transform:scale(1.7)}60%{transform:scale(.9)}}
+.rc{animation:rise .5s both}.rc:nth-child(2){animation-delay:.06s}.rc:nth-child(3){animation-delay:.12s}.rc:nth-child(4){animation-delay:.18s}.rc:nth-child(n+5){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.ri img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.rc:hover .ri img{transform:scale(1.06)}
+.ra button{position:relative;isolation:isolate;overflow:hidden;transition:color .25s,transform .2s,box-shadow .25s}
+.ra button:before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ra .qs:before{background:#04110e}.ra .qv:before{background:var(--m)}
+.ra button:active:not(:disabled){transform:scale(.96)}
+@media (hover:hover){.ra button:hover:not(:disabled):before{transform:scaleX(1)}.ra button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 20px #68f2d230}.ra .qs:hover:not(:disabled){color:var(--m)}.ra .qv:hover:not(:disabled){color:#02221b}}
+.qvw:not([hidden]){animation:fadein .2s}.qvw:not([hidden]) .qvc{animation:pop .32s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes fadein{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94)}}
+@media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+.qvr{display:flex;flex-direction:column;min-width:0}.qvr .qvb{display:flex;flex-direction:column;flex:1}.pb2{margin-top:auto}.qvr .full{margin-top:14px;color:var(--m)}
 @media(max-width:1000px){.rec{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:820px){
  .wrap{padding:0 14px}.hd{height:58px;gap:8px}.sb,.nv,.tx,.txl{display:none}.mbtn,.sbtn{display:flex}.brand{margin-inline-end:auto}
@@ -97,11 +118,10 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "Space Grotesk",Cairo;margin:6px 0 10px;ov
 <symbol id="m" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 <symbol id="h" viewBox="0 0 24 24"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></symbol>
 <symbol id="l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
-<symbol id="d" viewBox="0 0 24 24"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></symbol>
 </defs></svg>
 <div class="ann" data-t="ann"></div>
 <header><div class="wrap hd">
-<a class="brand" href="index.html"><svg class="i"><use href="#d"/></svg><span class="bt">DRIP<span>HOUSE</span></span></a>
+<a class="brand" href="index.html"><span class="bt">DRIP<span>HOUSE</span></span></a>
 <form class="sb sf" role="search"><svg class="i"><use href="#s"/></svg><input type="search" autocomplete="off" aria-label="Search" data-ph></form>
 <nav class="nv"><a href="index.html#home" data-t="home"></a><a href="index.html#categories" data-t="cats"></a><a href="index.html#shop" data-t="shop"></a><a href="index.html#contact" data-t="contact"></a></nav>
 <div class="hr"><button class="ib tx" id="lang"></button>
@@ -119,7 +139,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "Space Grotesk",Cairo;margin:6px 0 10px;ov
 <script>
 const db=window.supabase?.createClient('https://lmjiujxxzgctlstfbupg.supabase.co','sb_publishable_wDrf2l81_YbJRa7YYLIzZA_-yvIuOVw');
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const T={ann:['Complimentary delivery on selected orders · Alexandria & across Egypt','توصيل مجاني على طلبات مختارة · الإسكندرية وجميع أنحاء مصر'],cart:['Cart','السلة'],acct:['Account','حسابي'],search:['Search products...','ابحث عن منتج...'],home:['Home','الرئيسية'],cats:['Categories','الأقسام'],shop:['Shop','المتجر'],contact:['Contact','تواصل'],loading:['Loading...','جارٍ التحميل...'],nf:['Product not found.','المنتج غير موجود.'],also:['You may also like','قد يعجبك أيضاً'],hint:['Picked from what you searched for:','مختار مما بحثت عنه:'],because:['You searched','بحثت عن'],desc:['Description','الوصف'],specs:['Specifications','المواصفات'],reviews:['Reviews','التقييمات'],noreview:['No reviews yet.','لا توجد تقييمات بعد.'],nodesc:['Details coming soon.','التفاصيل قريباً.'],add:['Add to cart','أضف إلى السلة'],out:['Out of stock','غير متوفر'],instock:['In stock','متوفر'],color:['Select color','اختر اللون'],edition:['Select edition','اختر الإصدار'],pickc:['Please choose a color first.','اختر اللون أولاً.'],picko:['Please choose:','من فضلك اختر:'],added:['Added to cart','تمت الإضافة للسلة'],view:['View cart','عرض السلة'],off:['% off','% خصم'],cur:['L.E','ج.م'],ship:['Delivery across Egypt: Alexandria and all governorates, 3 to 5 days','التوصيل داخل مصر: الإسكندرية وجميع المحافظات، من 3 إلى 5 أيام'],cod:['Cash on delivery · Orders are for adults 18+','الدفع عند الاستلام · الطلبات للبالغين 18+'],qs:['Quick Shop','شراء سريع'],qv:['Quick View','نظرة سريعة'],full:['View full details','عرض التفاصيل كاملة'],close:['Close','إغلاق'],wish:['Save to favorites','أضف للمفضلة']};
+const T={ann:['Complimentary delivery on selected orders · Alexandria & across Egypt','توصيل مجاني على طلبات مختارة · الإسكندرية وجميع أنحاء مصر'],cart:['Cart','السلة'],acct:['Account','حسابي'],search:['Search products...','ابحث عن منتج...'],home:['Home','الرئيسية'],cats:['Categories','الأقسام'],shop:['Shop','المتجر'],contact:['Contact','تواصل'],loading:['Loading...','جارٍ التحميل...'],nf:['Product not found.','المنتج غير موجود.'],also:['You may also like','قد يعجبك أيضاً'],hint:['Picked from what you searched for:','مختار مما بحثت عنه:'],because:['You searched','بحثت عن'],desc:['Description','الوصف'],specs:['Specifications','المواصفات'],reviews:['Reviews','التقييمات'],noreview:['No reviews yet.','لا توجد تقييمات بعد.'],nodesc:['Details coming soon.','التفاصيل قريباً.'],add:['Add to cart','أضف إلى السلة'],out:['Out of stock','غير متوفر'],instock:['In stock','متوفر'],color:['Select color','اختر اللون'],edition:['Select edition','اختر الإصدار'],pickc:['Please choose a color first.','اختر اللون أولاً.'],picko:['Please choose:','من فضلك اختر:'],added:['Added to cart','تمت الإضافة للسلة'],added_s:['Added ✓','تمت الإضافة ✓'],view:['View cart','عرض السلة'],off:['% off','% خصم'],cur:['L.E','ج.م'],ship:['Delivery across Egypt: Alexandria and all governorates, 3 to 5 days','التوصيل داخل مصر: الإسكندرية وجميع المحافظات، من 3 إلى 5 أيام'],cod:['Cash on delivery · Orders are for adults 18+','الدفع عند الاستلام · الطلبات للبالغين 18+'],qs:['Quick Shop','شراء سريع'],qv:['Quick View','نظرة سريعة'],full:['View full details','عرض التفاصيل كاملة'],close:['Close','إغلاق'],wish:['Save to favorites','أضف للمفضلة']};
 let lang=localStorage.getItem('dh_lang')==='ar'?'ar':'en';const t=k=>T[k][lang==='ar'?1:0],nf=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>nf(n)+' '+t('cur');
 const price=p=>Number(p.price)*(1-(Number(p.discount_percent)||0)/100);
 const J=(v,d)=>{if(typeof v==='string'){try{v=JSON.parse(v)}catch{return d}}return v??d};
@@ -128,31 +148,38 @@ const optionsOf=p=>{const o=J(p.options,[]);return Array.isArray(o)?o.map(g=>({l
 const cartLoad=()=>{try{return JSON.parse(localStorage.getItem('driphouse_cart')||'[]')}catch{return[]}};
 const count=()=>{$('#cnt').textContent=cartLoad().reduce((s,c)=>s+(Number(c.qty)||0),0)};
 const ic=n=>`<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
-const remember=q=>{q=String(q||'').trim().toLowerCase();if(q.length<2)return;let a=[];try{a=JSON.parse(localStorage.getItem('dh_searches')||'[]')}catch{}a=[q,...a.filter(x=>x!==q)].slice(0,8);try{localStorage.setItem('dh_searches',JSON.stringify(a))}catch{}};
-const rememberView=id=>{let a=[];try{a=JSON.parse(localStorage.getItem('dh_viewed')||'[]')}catch{}a=[String(id),...a.filter(x=>x!==String(id))].slice(0,12);try{localStorage.setItem('dh_viewed',JSON.stringify(a))}catch{}};
+const remember=q=>{q=String(q||'').trim().toLowerCase();if(q.length<2)return;if(user)db.from('user_searches').insert({term:q.slice(0,80)}).then(()=>{},()=>{});let a=[];try{a=JSON.parse(localStorage.getItem('dh_searches')||'[]')}catch{}a=[q,...a.filter(x=>x!==q)].slice(0,8);try{localStorage.setItem('dh_searches',JSON.stringify(a))}catch{}};
+const rememberView=id=>{if(user)db.from('user_views').insert({product_id:String(id)}).then(()=>{},()=>{});let a=[];try{a=JSON.parse(localStorage.getItem('dh_viewed')||'[]')}catch{}a=[String(id),...a.filter(x=>x!==String(id))].slice(0,12);try{localStorage.setItem('dh_viewed',JSON.stringify(a))}catch{}};
 let all=[],p=null,reviews=[],stats={},user=null,tab='desc';
 function toast(m,link){const e=$('#toast');e.innerHTML=esc(m)+(link?` <a href="index.html" id="vc">${t('view')}</a>`:'');e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),4000);const v=$('#vc');if(v)v.onclick=()=>sessionStorage.setItem('dh_open_cart','1')}
 function static_(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t('search'));$('#lang').textContent=$('#lang2').textContent=lang==='ar'?'EN':'AR'}
+const reduceMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bump=()=>{const e=$('#cnt');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')};
+function playAdd(add,lbl,label){if(reduceMotion()){lbl.textContent=t('added_s');setTimeout(label,1500);return}add.classList.add('go');setTimeout(()=>{add.classList.remove('go');add.classList.add('done');lbl.textContent=t('added_s')},750);setTimeout(()=>{add.classList.remove('done');label()},2200)}
+function fly(img){if(!img||reduceMotion()){bump();return}const a=img.getBoundingClientRect(),c=$('#cart').getBoundingClientRect();if(!a.width||!c.width){bump();return}const g=img.cloneNode();g.removeAttribute('id');g.removeAttribute('loading');
+ Object.assign(g.style,{position:'fixed',left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',objectFit:'contain',zIndex:70,pointerEvents:'none',borderRadius:'16px',transition:'all .8s cubic-bezier(.5,0,.75,.4)',opacity:'.95',margin:0,maxWidth:'none',maxHeight:'none'});document.body.appendChild(g);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>Object.assign(g.style,{left:(c.left+c.width/2-14)+'px',top:(c.top+c.height/2-14)+'px',width:'28px',height:'28px',opacity:'.15'})));setTimeout(()=>{g.remove();bump()},820)}
 /* choose colour / options / quantity, then add to cart. Used by the page and by Quick View. */
 function mountBuy(el,p,o={}){
   const vs=variantsOf(p),og=optionsOf(p),out=Number(p.stock)<=0,word=vs[0]?.option_label==='edition'?'edition':'color';
   let vi=null,qty=1;const sel=og.map(()=>null);
   el.innerHTML=`${vs.length?`<div class="lab">${t(word)}: <b class="vn">—</b></div><div class="sw">${vs.map((v,i)=>`<button type="button" data-vi="${i}" aria-label="${esc(v.name)}" aria-pressed="false"><i style="${v.color?`background-color:${esc(v.color)}`:(v.image_url?`background-image:url('${esc(v.image_url)}')`:'')}"></i><span>${esc(v.name)}</span></button>`).join('')}</div>`:''}
   ${og.map((g,gi)=>`<div class="lab">${esc(g.label)}: <b class="on${gi}">—</b></div><div class="chp" data-g="${gi}">${g.values.map((v,k)=>`<button type="button" data-o="${k}" aria-pressed="false">${esc(v)}</button>`).join('')}</div>`).join('')}
-  <div class="warn" role="alert"></div>
-  <div class="buy"><div class="qty"><button type="button" class="mn" aria-label="-">−</button><b class="qv">1</b><button type="button" class="pl" aria-label="+">+</button></div><button type="button" class="add" ${out?'disabled':''}></button>${o.heart?`<button type="button" class="heart" aria-label="${t('wish')}" aria-pressed="false">${ic('h')}</button>`:''}</div>`;
+  <div class="pb2"><div class="warn" role="alert"></div>${o.price?`<div class="price">${money(price(p))}</div>`:''}
+  <div class="buy"><div class="qty"><button type="button" class="mn" aria-label="-">−</button><b class="qv">1</b><button type="button" class="pl" aria-label="+">+</button></div><button type="button" class="add" ${out?'disabled':''}><span class="lbl"></span>${ic('c').replace('class="i"','class="i cr"')}</button>${o.heart?`<button type="button" class="heart" aria-label="${t('wish')}" aria-pressed="false">${ic('h')}</button>`:''}</div></div>`;
   const q=s=>el.querySelector(s),add=q('.add'),warn=q('.warn');
-  const label=()=>{add.textContent=out?t('out'):t('add')+' · '+money(price(p)*qty)};label();
+  const lbl=add.querySelector('.lbl'),label=()=>{lbl.textContent=out?t('out'):t('add')+' · '+money(price(p)*qty)};label();
   el.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{vi=Number(b.dataset.vi);const v=vs[vi];el.querySelectorAll('[data-vi]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});q('.vn').textContent=v.name;warn.textContent='';if(v.image_url&&o.onImage)o.onImage(v.image_url)});
   el.querySelectorAll('.chp').forEach(c=>c.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const gi=Number(c.dataset.g),k=Number(b.dataset.o);sel[gi]=og[gi].values[k];c.querySelectorAll('[data-o]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});q('.on'+gi).textContent=sel[gi];warn.textContent=''}));
   q('.mn').onclick=()=>{qty=Math.max(1,qty-1);q('.qv').textContent=qty;label()};
   q('.pl').onclick=()=>{qty=Math.min(Math.max(1,Number(p.stock)||1),qty+1);q('.qv').textContent=qty;label()};
   add.onclick=()=>{
+    if(add.classList.contains('go'))return;
     if(vs.length&&vi===null){warn.textContent=t('pickc');return}
     const miss=og.findIndex((g,i)=>!sel[i]);if(miss>=0){warn.textContent=t('picko')+' '+og[miss].label;return}
     const vn=[vi!==null?vs[vi].name:'',...sel].filter(Boolean).join(' / '),c=cartLoad(),x=c.find(l=>String(l.id)===String(p.id)&&(l.v||'')===vn),max=Math.max(1,Number(p.stock)||1);
     x?x.qty=Math.min(max,x.qty+qty):c.push(vn?{id:p.id,qty,v:vn}:{id:p.id,qty});
-    localStorage.setItem('driphouse_cart',JSON.stringify(c));count();toast(t('added'),true);o.onAdded&&o.onAdded()};
+    localStorage.setItem('driphouse_cart',JSON.stringify(c));count();toast(t('added'),true);playAdd(add,lbl,label);fly(o.fly&&o.fly());o.onAdded&&setTimeout(o.onAdded,1100)};
   return q;
 }
 function render(){
@@ -176,7 +203,7 @@ function render(){
     <div class="info">⚡ ${t('ship')}<br>💵 ${t('cod')}</div></div></div>
    <div class="tabs" role="tablist"><button role="tab" data-tab="desc">${t('desc')}</button><button role="tab" data-tab="specs">${t('specs')}</button><button role="tab" data-tab="rev">${t('reviews')} (${reviews.length})</button></div><div class="tp" id="tp" role="tabpanel"></div>`;
   const setMain=u=>{const m=$('#mi');if(m)m.src=u;document.querySelectorAll('[data-img]').forEach(x=>x.classList.toggle('on',x.dataset.img===u))};
-  const q=mountBuy($('#buy'),p,{onImage:setMain,heart:true});
+  const q=mountBuy($('#buy'),p,{onImage:setMain,heart:true,fly:()=>$('#mi')});
   const panes={desc:pts.length>1?`<ul>${pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(pts[0]||t('nodesc'))}</p>`,
    specs:specs.length||extra.length?`<table>${[...extra,...specs].map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>`:`<p>${t('nodesc')}</p>`,
    rev:reviews.length?reviews.map(r=>`<div class="rv"><b>${esc(r.reviewer_name||'')}</b> <span class="stars">${'★'.repeat(Number(r.rating)||0)}</span><br>${esc(r.body||'')}</div>`).join(''):`<p>${t('noreview')}</p>`};
@@ -188,20 +215,22 @@ function render(){
   heart.onclick=async()=>{if(!user){location.href='index.html#login';return}const w=wl(),n=w.includes(String(p.id))?w.filter(x=>x!==String(p.id)):[...w,String(p.id)],r=await db.auth.updateUser({data:{wishlist:n}});if(!r.error){user=r.data.user;paint()}};
 }
 /* "You may also like": what the customer searched for comes first, then same brand / category */
-function recommend(){
+async function recommend(){
   let terms=[];try{terms=JSON.parse(localStorage.getItem('dh_searches')||'[]')}catch{}
   const hay=x=>[x.name,x.subtitle,x.brand,x.category,x.product_type,Array.isArray(x.flavors)?x.flavors.join(' '):x.flavors,x.description,x.details].join(' ').toLowerCase();
-  const rows=all.filter(x=>String(x.id)!==String(p.id)).map(x=>{let sc=0,why='';const h=hay(x);
+  let rows=all.filter(x=>String(x.id)!==String(p.id)).map(x=>{let sc=0,why='';const h=hay(x);
     terms.forEach((q,i)=>{const w=q.split(/\s+/).filter(s=>s.length>=2),hit=h.includes(q)?2:(w.some(s=>h.includes(s))?1:0);if(hit){sc+=hit*(10-i);if(!why)why=q}});
     if(p.brand&&x.brand===p.brand)sc+=4;if(p.category&&x.category===p.category)sc+=3;if(Number(x.stock)<=0)sc-=100;return{x,sc,why}}).sort((a,b)=>b.sc-a.sc).slice(0,8);
-  $('#hint').textContent=terms.length?t('hint')+' '+terms.slice(0,3).join(', '):'';$('#hint').hidden=!terms.length;
+  /* the database ranks by THIS customer's own searches and viewed products (personalized_recommendations.sql); falls back to the local ranking above */
+  try{const r=await db.rpc('recommended_products',{p_product_id:String(p.id),p_terms:terms,p_limit:8});if(!r.error&&Array.isArray(r.data)&&r.data.length){const dr=r.data.map(d=>({x:all.find(y=>String(y.id)===String(d.product_id)),why:d.reason||''})).filter(d=>d.x);if(dr.length)rows=dr}}catch(e){}
+  const rs=[...new Set(rows.map(r=>r.why).filter(Boolean))];$('#hint').textContent=rs.length?t('hint')+' '+rs.slice(0,3).join(', '):'';$('#hint').hidden=!rs.length;
   $('#rec').innerHTML=rows.map(({x,why})=>{const s=stats[String(x.id)],out=Number(x.stock)<=0;return `<article class="rc"><a class="ri" href="product.html?id=${encodeURIComponent(x.id)}" aria-label="${esc(x.name)}">${x.image_url?`<img src="${esc(x.image_url)}" alt="" loading="lazy">`:''}</a><div class="rb"><small>${esc(x.category||'')}</small>${why?`<span class="why">${t('because')}: “${esc(why)}”</span>`:''}<b>${esc(x.name)}</b>${x.show_rating===true&&s?`<span class="st"><span class="stars">${'★'.repeat(Math.round(s.t/s.n))}</span> ${(s.t/s.n).toFixed(1)} (${s.n})</span>`:''}<span class="pr">${money(price(x))}</span><div class="ra"><button class="qs" data-qs="${esc(x.id)}" ${out?'disabled':''}>${t('qs')}</button><button class="qv" data-qv="${esc(x.id)}">${t('qv')}</button></div></div></article>`}).join('');
 }
 function quickView(id){
   const x=all.find(y=>String(y.id)===String(id));if(!x)return;
   const im=[x.image_url,...(Array.isArray(x.gallery_urls)?x.gallery_urls:[])].filter(Boolean)[0];
-  $('#qvc').innerHTML=`<button class="x" aria-label="${t('close')}" id="qx">×</button><div><div class="main">${im?`<img id="qi" src="${esc(im)}" alt="${esc(x.name)}">`:''}</div></div><div><div class="kick">${esc(x.category||'')}</div><h3>${esc(x.name)}</h3><div class="price">${money(price(x))}</div><div id="qb"></div><p><a href="product.html?id=${encodeURIComponent(x.id)}" style="color:var(--m)">${t('full')} →</a></p></div>`;
-  mountBuy($('#qb'),x,{onImage:u=>{const e=$('#qi');if(e)e.src=u},onAdded:closeQV});
+  $('#qvc').innerHTML=`<button class="x" aria-label="${t('close')}" id="qx">×</button><div><div class="main">${im?`<img id="qi" src="${esc(im)}" alt="${esc(x.name)}">`:''}</div></div><div class="qvr"><div class="kick">${esc(x.category||'')}</div><h3>${esc(x.name)}</h3><div id="qb" class="qvb"></div><a class="full" href="product.html?id=${encodeURIComponent(x.id)}">${t('full')} →</a></div>`;
+  mountBuy($('#qb'),x,{price:true,onImage:u=>{const e=$('#qi');if(e)e.src=u},fly:()=>$('#qi'),onAdded:closeQV});
   $('#qvw').hidden=false;$('#qx').focus();$('#qx').onclick=closeQV;
 }
 const closeQV=()=>{$('#qvw').hidden=true};
@@ -212,7 +241,11 @@ $('#rec').addEventListener('click',e=>{
   if(qs){const x=all.find(y=>String(y.id)===String(qs.dataset.qs));if(!x||Number(x.stock)<=0)return;
    if(variantsOf(x).length||optionsOf(x).length){quickView(x.id);return}
    const c=cartLoad(),l=c.find(z=>String(z.id)===String(x.id)&&!z.v);l?l.qty=Math.min(Math.max(1,Number(x.stock)||1),l.qty+1):c.push({id:x.id,qty:1});
-   localStorage.setItem('driphouse_cart',JSON.stringify(c));count();toast(t('added'),true)}});
+   localStorage.setItem('driphouse_cart',JSON.stringify(c));count();toast(t('added'),true);fly(qs.closest('.rc').querySelector('.ri img'))}});
+/* desktop: resting the mouse on Quick View opens the preview, like clicking it */
+{let ht;const fine=()=>matchMedia('(hover:hover) and (pointer:fine)').matches;
+$('#rec').addEventListener('mouseover',e=>{const b=e.target.closest('[data-qv]');if(!b||!fine()||b.contains(e.relatedTarget))return;clearTimeout(ht);ht=setTimeout(()=>{if($('#qvw').hidden)quickView(b.dataset.qv)},380)});
+$('#rec').addEventListener('mouseout',e=>{const b=e.target.closest('[data-qv]');if(b&&!b.contains(e.relatedTarget))clearTimeout(ht)})}
 document.querySelectorAll('.sf').forEach(f=>f.onsubmit=e=>{e.preventDefault();const q=f.querySelector('input').value.trim();remember(q);sessionStorage.setItem('dh_q',q);location.href='index.html#shop'});
 const menu=$('#mmenu');$('#mbtn').onclick=()=>{const o=menu.style.display==='block';menu.style.display=o?'none':'block';$('#mbtn').setAttribute('aria-expanded',!o)};
 $('#sbtn').onclick=()=>{const m=$('#msr');m.style.display=m.style.display==='block'?'none':'block';if(m.style.display==='block')m.querySelector('input').focus()};
@@ -224,7 +257,7 @@ $('#cart').onclick=()=>sessionStorage.setItem('dh_open_cart','1');
     const id=new URLSearchParams(location.search).get('id');
     const r=await db.from('products').select('*').order('id',{ascending:false});if(r.error)throw r.error;
     all=r.data||[];p=all.find(x=>String(x.id)===String(id))||null;
-    db.auth.getSession().then(({data})=>{user=data.session?.user||null;if(user?.email)$('#acct').href='profile.html';if(p)render()});
+    db.auth.getSession().then(({data})=>{user=data.session?.user||null;if(user?.email)$('#acct').href='profile.html';if(p){render();if(user)db.from('user_views').insert({product_id:String(p.id)}).then(()=>{},()=>{})}});
     db.from('product_reviews').select('product_id,rating').eq('status','approved').range(0,4999).then(({data})=>{(data||[]).forEach(v=>{const s=stats[String(v.product_id)]||(stats[String(v.product_id)]={t:0,n:0});s.t+=Number(v.rating)||0;s.n++});if(p)recommend()});
     if(p){rememberView(p.id);const rv=await db.from('product_reviews').select('reviewer_name,rating,body,created_at').eq('product_id',String(p.id)).eq('status','approved').order('created_at',{ascending:false});reviews=rv.data||[]}
     render();if(p)recommend();

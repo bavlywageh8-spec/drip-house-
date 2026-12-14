@@ -2678,7 +2678,7 @@ applyLang();
 openProduct=function(id){location.href='product.html?id='+encodeURIComponent(id)};
 /* remember what the customer searches for, so "You may also like" can use it */
 (function(){const el=document.getElementById('siteSearch');let tm;
-const save=()=>{const q=el.value.trim().toLowerCase();if(q.length<2)return;let a=[];try{a=JSON.parse(localStorage.getItem('dh_searches')||'[]')}catch(e){}a=[q,...a.filter(x=>x!==q)].slice(0,8);try{localStorage.setItem('dh_searches',JSON.stringify(a))}catch(e){}};
+const save=()=>{const q=el.value.trim().toLowerCase();if(q.length<2)return;try{if(loggedIn())db.from('user_searches').insert({term:q.slice(0,80)}).then(()=>{},()=>{})}catch(e){}let a=[];try{a=JSON.parse(localStorage.getItem('dh_searches')||'[]')}catch(e){}a=[q,...a.filter(x=>x!==q)].slice(0,8);try{localStorage.setItem('dh_searches',JSON.stringify(a))}catch(e){}};
 el.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(save,1200)});el.addEventListener('change',save);
 const q=sessionStorage.getItem('dh_q');if(q!==null){sessionStorage.removeItem('dh_q');el.value=q;setTimeout(()=>{renderProducts();goTo('shop')},900)}})();
 </script>
