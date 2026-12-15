@@ -1,7 +1,8 @@
-<!-- Supabase Dashboard > Authentication > Email Templates > "Magic Link"  (Subject: Your Driphouse order code) -->
+<!-- Supabase Dashboard > Authentication > Email Templates > "Magic Link"  (Subject: Your Driphouse verification code) -->
+<!-- Used for the optional "Verify my account" button in the customer's account page. -->
 <div style="font-family:Arial,sans-serif;max-width:420px;margin:auto;text-align:center">
-  <h2>Confirm your Driphouse order</h2>
-  <p>Enter this code on the website to confirm your order:</p>
+  <h2>Verify your Driphouse account</h2>
+  <p>Enter this code in your account page to verify your account:</p>
   <p style="font-size:32px;letter-spacing:8px;font-weight:bold">{{ .Token }}</p>
-  <p style="color:#777">If you did not place an order, ignore this email.</p>
+  <p style="color:#777">If you did not ask for this, ignore this email.</p>
 </div>

@@ -1146,9 +1146,6 @@ body{font-variant-emoji:text}
 @media(min-width:1001px){#categoryPageProducts[data-cols="5"]{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 @media(max-width:1000px){.grid-cols [data-cols="5"]{display:none}}
 @media(max-width:700px){.grid-cols [data-cols="4"]{display:none}.grid-cols button{min-width:30px;padding:0 6px}.grid-cols{gap:2px}.category-page-toolbar{flex-wrap:wrap}}
-.wish{position:absolute;top:6px;left:6px;z-index:4;width:36px;height:36px;padding:0;border:0;background:transparent!important;color:#fff;font-size:24px;line-height:36px;text-shadow:0 1px 6px #000c;cursor:pointer}.wish.on{color:#68f2d2}
-.product-image-frame .tag:not(.is-new){top:46px!important;left:8px!important}
-.product-image-frame:has(.tag.is-new) .p-badge{top:46px!important}
 </style>
 <style>
 .pay-opt .pay-main{display:flex;align-items:center;gap:10px}.pay-soon{font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid #367d72;color:#68f2d2}
@@ -1168,6 +1165,15 @@ body{font-variant-emoji:text}
 <style>#coWarn{margin:14px 0;padding:14px 16px;border:1px solid #ff6b6b;border-radius:14px;background:#2a0e11;color:#ffb4b4;font-size:13.5px;line-height:1.6}#coWarn b{display:block;color:#ff8a8a;margin-bottom:4px}#coWarn ul{margin:0;padding-inline-start:20px}#otpMsg{color:#ff8a8a}/* iPhone/iPad Safari zooms the page when a focused field is under 16px. One rule for every editable control on touch screens. */
 @media (hover:none) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image]):not([type=color]):not([type=hidden]),select,textarea,[contenteditable]:not([contenteditable=false]){font-size:16px!important}}
 </style>
+<style>
+/* the four category pictures already carry their own title and arrow */
+#categories .category-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#categories .category.imgonly{display:block;height:auto!important;min-height:0!important;aspect-ratio:4/3;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:16px;overflow:hidden;position:relative;grid-column:auto!important}
+#categories .category.imgonly:before,#categories .category.imgonly:after{display:none!important}
+#categories .category.imgonly img{position:static!important;display:block;width:100%!important;height:100%!important;object-fit:contain!important;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .3s}
+#categories .category.imgonly:hover img{transform:scale(1.04);filter:brightness(1.08)}
+@media(max-width:900px){#categories .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body class="noise">
 <div class="bg-fx" aria-hidden="true"><div class="grid"></div><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="mist m1"></i><i class="mist m2"></i></div>
@@ -1185,42 +1191,10 @@ body{font-variant-emoji:text}
 <section class="wrap section offer-section" id="offers" hidden aria-label="Offers"></section>
 
 <section class="wrap section" id="categories"><div class="section-head category-heading reveal"><div><div class="kicker" data-i="cat_k">SHOP BY CATEGORY</div><h2><span data-i="cat_h1">Find Your Perfect</span><br><span class="mint" data-i="cat_h">Vape Style</span></h2></div><a class="textlink browse-categories" href="#categories">Browse all categories <span class="arr" aria-hidden="true"><svg class="arr-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div><div class="category-grid">
-<a class="category art reveal" href="#shop" data-category="pods" data-img-key="pods"><svg class="tile-art" viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs>
-<linearGradient id="pA" x1="0" x2="1"><stop offset="0" stop-color="#0a1517"/><stop offset=".25" stop-color="#3b6a6d"/><stop offset=".55" stop-color="#162d30"/><stop offset="1" stop-color="#0a1517"/></linearGradient>
-<linearGradient id="pB" x1="0" x2="1"><stop offset="0" stop-color="#1a1230"/><stop offset=".3" stop-color="#6d58c9"/><stop offset=".6" stop-color="#2a2060"/><stop offset="1" stop-color="#120c26"/></linearGradient>
-<linearGradient id="pC" x1="0" x2="1"><stop offset="0" stop-color="#2a1a0c"/><stop offset=".3" stop-color="#d9a05a"/><stop offset=".6" stop-color="#6e4a22"/><stop offset="1" stop-color="#241508"/></linearGradient>
-<linearGradient id="pod" x1="0" x2="1"><stop offset="0" stop-color="#9ff3e422"/><stop offset=".5" stop-color="#e5fffb3a"/><stop offset="1" stop-color="#9ff3e41a"/></linearGradient>
-<linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#65f2d0aa"/><stop offset="1" stop-color="#19b99bdd"/></linearGradient>
-<radialGradient id="pg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#65f2d055"/><stop offset="1" stop-color="#65f2d000"/></radialGradient>
-<filter id="pb"><feGaussianBlur stdDeviation="5"/></filter>
-</defs>
-<circle cx="150" cy="104" r="95" fill="url(#pg)"/>
-<ellipse cx="140" cy="186" rx="98" ry="8" fill="#000" opacity=".5" filter="url(#pb)"/>
-<g transform="rotate(-12 60 130)"><rect x="38" y="62" width="46" height="112" rx="15" fill="url(#pC)" stroke="#ffffff22"/><rect x="45" y="38" width="32" height="40" rx="9" fill="url(#pod)" stroke="#8ff3dc66"/><rect x="50" y="52" width="22" height="20" rx="5" fill="url(#liq)"/><rect x="52" y="30" width="18" height="12" rx="4" fill="#0b1416"/><rect x="50" y="92" width="22" height="30" rx="6" fill="#050909" stroke="#65f2d055"/><circle cx="61" cy="146" r="6" fill="none" stroke="#65f2d0" stroke-width="1.6"/></g>
-<g transform="rotate(12 220 130)"><rect x="198" y="62" width="46" height="112" rx="15" fill="url(#pB)" stroke="#ffffff22"/><rect x="205" y="38" width="32" height="40" rx="9" fill="url(#pod)" stroke="#8ff3dc66"/><rect x="210" y="52" width="22" height="20" rx="5" fill="url(#liq)"/><rect x="212" y="30" width="18" height="12" rx="4" fill="#0b1416"/><rect x="210" y="92" width="22" height="30" rx="6" fill="#050909" stroke="#65f2d055"/><circle cx="221" cy="146" r="6" fill="none" stroke="#65f2d0" stroke-width="1.6"/></g>
-<g><rect x="104" y="40" width="64" height="146" rx="20" fill="url(#pA)" stroke="#65f2d044"/><rect x="113" y="12" width="46" height="56" rx="13" fill="url(#pod)" stroke="#8ff3dcaa"/><rect x="120" y="32" width="32" height="30" rx="7" fill="url(#liq)"/><rect x="122" y="2" width="28" height="16" rx="6" fill="#0b1416" stroke="#65f2d033"/><rect x="116" y="84" width="40" height="50" rx="9" fill="#030708" stroke="#65f2d066"/><text x="136" y="116" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="17" fill="#65f2d0">DH</text><circle cx="136" cy="158" r="9" fill="none" stroke="#65f2d0" stroke-width="2"/><circle cx="136" cy="158" r="3.2" fill="#65f2d0"/><path d="M110 60v110" stroke="#ffffff22" stroke-width="2" stroke-linecap="round"/></g>
-<g fill="#65f2d0"><circle cx="30" cy="36" r="2"/><circle cx="240" cy="34" r="2.4"/><circle cx="250" cy="150" r="1.6"/><circle cx="14" cy="120" r="1.6"/></g>
-</svg><small data-i="c1s">01 / HARDWARE</small><b data-i="c1">Pod systems</b><span data-i="shopnow">Shop now ↗︎</span></a>
-<a class="category reveal" href="#shop" data-category="eliquid" data-img-key="eliquid_premium"><img src="https://cdn.shopify.com/s/files/1/0745/5332/7773/files/ripe_vapes_vct_salt_a0d3c44b-07d0-48ae-83e6-ce8cee7400c0.webp?v=1777731353" alt="E-liquid category"><small data-i="c2s">02 / E-LIQUID</small><b data-i="c2">E-liquid</b><span data-i="c2t">Explore e-liquids ↗︎</span></a>
-<a class="category reveal" href="#shop" data-category="disposables" data-img-key="disposables"><img src="https://ovseg.com/cdn/shop/collections/DISPO.jpg?v=1772503773&width=800" alt="Disposable devices category"><small data-i="c3s">03 / DEVICES</small><b data-i="c3">Disposables</b><span data-i="c3t">Browse the disposable range ↗︎</span></a>
-<a class="category art reveal" href="#shop" data-category="accessories" data-img-key="accessories"><svg class="tile-art" viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs><linearGradient id="acc-metal" x1="0" x2="1"><stop stop-color="#294344"/><stop offset=".28" stop-color="#c5e1dc"/><stop offset=".52" stop-color="#557b79"/><stop offset=".78" stop-color="#d5eae6"/><stop offset="1" stop-color="#263b3d"/></linearGradient><linearGradient id="acc-glass" x1="0" x2="1"><stop stop-color="#65f2d022"/><stop offset=".5" stop-color="#a1fff044"/><stop offset="1" stop-color="#65f2d014"/></linearGradient><radialGradient id="acc-glow"><stop stop-color="#65f2d055"/><stop offset="1" stop-color="#65f2d000"/></radialGradient></defs>
-<circle cx="150" cy="104" r="92" fill="url(#acc-glow)"/>
-<g transform="translate(142 106) rotate(9)">
-<rect x="-30" y="-82" width="60" height="20" rx="6" fill="#0b1718" stroke="#65f2d066"/>
-<rect x="-20" y="-103" width="40" height="24" rx="8" fill="url(#acc-metal)"/>
-<rect x="-38" y="-62" width="76" height="90" rx="18" fill="url(#acc-glass)" stroke="#a8fff077" stroke-width="2"/>
-<path d="M-31-48h62M-31 13h62" stroke="url(#acc-metal)" stroke-width="9"/>
-<path d="M-19-40v38M19-40v38" stroke="#bafff055" stroke-width="2"/>
-<rect x="-31" y="28" width="62" height="17" rx="5" fill="url(#acc-metal)"/>
-<rect x="-24" y="45" width="48" height="18" rx="6" fill="#122222" stroke="#65f2d088"/>
-<path d="M-18 51h36M-18 57h36" stroke="#65f2d077" stroke-width="2"/>
-<rect x="-11" y="63" width="22" height="10" rx="3" fill="url(#acc-metal)"/>
-</g>
-<g transform="translate(60 144) rotate(-12)"><rect x="-17" y="-36" width="34" height="70" rx="12" fill="url(#acc-metal)"/><rect x="-12" y="-48" width="24" height="18" rx="6" fill="#112021" stroke="#65f2d066"/><path d="M-10-12h20M-10 15h20" stroke="#65f2d077" stroke-width="3"/></g>
-<g fill="#65f2d0"><circle cx="39" cy="38" r="2"/><circle cx="225" cy="32" r="2.4"/><circle cx="239" cy="151" r="1.6"/></g>
-</svg><small data-i="c4s">04 / ACCESSORIES</small><b data-i="c4">Accessories</b><span data-i="c4t">Explore accessories ↗︎</span></a>
+<a class="category imgonly reveal" href="#shop" data-category="pods" data-img-key="cat_pods" aria-label="Pod Systems"><img src="assets/cat-pods.jpg" alt="Pod Systems" loading="lazy"></a>
+<a class="category imgonly reveal" href="#shop" data-category="coils" data-img-key="cat_coils" aria-label="Coils &amp; Accessories"><img src="assets/cat-coils.jpg" alt="Coils &amp; Accessories" loading="lazy"></a>
+<a class="category imgonly reveal" href="#shop" data-category="disposables" data-img-key="cat_disposables" aria-label="Disposables"><img src="assets/cat-disposables.jpg" alt="Disposables" loading="lazy"></a>
+<a class="category imgonly reveal" href="#shop" data-category="eliquid" data-img-key="cat_liquids" aria-label="Liquids"><img src="assets/cat-liquids.jpg" alt="Liquids" loading="lazy"></a>
 </div></section>
 <section class="wrap section rows-wrap" id="rows"><div id="prowsBox"></div></section>
 <section class="wrap section" id="shop"><div class="section-head reveal"><div><div class="kicker" data-i="shop_k">The collection</div><h2 data-i="shop_h">Featured products.</h2></div><div><a class="textlink" href="#shop" id="allProducts" data-i="viewall">View all products ↗︎</a></div></div><div class="filterbar" id="filterbar"><span><span data-i="showing">Showing</span>: <b id="filterName"></b></span><button type="button" id="clearFilter" data-i="clear">Show all</button></div><div class="products" id="products"></div></section>
@@ -1307,9 +1281,9 @@ hero_p:['Discover a considered collection of modern devices and everyday essenti
 hero_cta:['Explore the collection','تسوق المجموعة'],m1:['Curated devices','أجهزة مختارة'],m2:['Easy ordering','طلب سهل'],m3:['EGP pricing','أسعار بالجنيه'],drag:['Drag to rotate','اسحب للتدوير'],
 t1:['100% authentic','أصلي 100%'],t2:['Fast shipping','شحن سريع'],t3:['Cash on delivery','الدفع عند الاستلام'],t4:['Adults 18+ only','للبالغين 18+ فقط'],
 cat_k:['SHOP BY CATEGORY','تسوق حسب الفئة'],cat_h1:['Find Your Perfect','اعثر على أسلوبك المثالي'],cat_h:['Vape Style','الفيب'],cat_sub:['Explore the collection by what you need. Product availability and prices are loaded from the shop catalogue.','استكشف المجموعة حسب احتياجك. التوفر والأسعار تُحمَّل مباشرة من كتالوج المتجر.'],
-c1s:['01 / HARDWARE','01 / الأجهزة'],c1:['Pods','البود'],c2s:['02 / E-LIQUID','02 / السوائل'],c2:['E-liquid','السوائل الإلكترونية'],c2t:['Explore e-liquids ↗︎','استكشف السوائل الإلكترونية ↗︎'],shopnow:['Shop now ↗︎','تسوق الآن ↗︎'],
+c1s:['01 / HARDWARE','01 / الأجهزة'],c1:['Pod Systems','أجهزة البود'],c2s:['02 / E-LIQUID','02 / السوائل'],c2:['Liquids','السوائل'],c2t:['Explore e-liquids ↗︎','استكشف السوائل الإلكترونية ↗︎'],shopnow:['Shop now ↗︎','تسوق الآن ↗︎'],
 c3s:['03 / DEVICES','03 / أجهزة'],c3:['Disposables','أجهزة الاستخدام الواحد'],c3t:['Browse the disposable range ↗︎','تصفح الأجهزة الجاهزة ↗︎'],
-c4s:['04 / ACCESSORIES','04 / الإكسسوارات'],c4:['Accessories','إكسسوارات'],c4t:['Explore accessories ↗︎','استكشف الإكسسوارات ↗︎'],
+c4s:['04 / ACCESSORIES','04 / الإكسسوارات'],c4:['Coils & Accessories','كويلات وإكسسوارات'],c4t:['Explore accessories ↗︎','استكشف الإكسسوارات ↗︎'],
 c5s:['05 / LOCAL PICKS','05 / اختيارات محلية'],c5:['Egyptian liquids','سوائل مصرية'],c5t:['Discover local liquid options ↗︎','اكتشف الخيارات المحلية ↗︎'],
 shop_k:['The collection','المجموعة'],shop_h:['Featured products.','منتجات مميزة'],viewall:['View all products ↗︎','عرض كل المنتجات ↗︎'],showing:['Showing','عرض'],clear:['Show all','عرض الكل'],
 st_k:['The Driphouse difference','ما يميز Driphouse'],st_h1:['Good design.','تصميم مميز'],st_h2:['Better details.','تفاصيل أفضل'],st_p:['Driphouse is built around a simple idea: a clean, confident shopping experience. Browse a curated range, see clear EGP pricing, and keep your order in one place.','فكرة Driphouse بسيطة: تجربة تسوق نظيفة وواثقة. تصفح مجموعة مختارة، شاهد الأسعار بالجنيه بوضوح، وتابع طلبك في مكان واحد.'],st_cta:['Shop the collection','تسوق المجموعة'],
@@ -1333,7 +1307,7 @@ newtag:['NEW','جديد'],quick_view:['Quick view','معاينة سريعة'],co
 shop_off:['Shop connection is unavailable. Please try again later.','الاتصال بالمتجر غير متاح. حاول لاحقاً.'],shop_err:['Could not load products. Please refresh the page.','تعذر تحميل المنتجات. حدّث الصفحة.'],
 add_cart:['Add to cart','أضف إلى السلة'],in_stock:[' in stock',' متوفر'],out_stock:['Currently out of stock','غير متوفر حالياً'],off:['% off','% خصم'],details_soon:['Product details will be updated soon.','سيتم تحديث تفاصيل المنتج قريباً.'],
 cur:['L.E','ج.م'],sold_out:['Sold out','نفد المخزون'],tab_in:['Log in','تسجيل الدخول'],tab_up:['Sign up','حساب جديد'],acct_hi:['Your account','حسابك'],acct_ok:['Email confirmed — you can check out.','تم تأكيد البريد — يمكنك إتمام الطلب.'],acct_no:['Email not confirmed yet — check your inbox.','لم يتم تأكيد البريد بعد — افحص بريدك.'],logout:['Log out','تسجيل الخروج'],logged_out:['You are logged out.','تم تسجيل الخروج.'],keep_shop:['Continue shopping','متابعة التسوق'],need_login:['Log in or sign up to place your order.','سجّل الدخول أو أنشئ حساباً لإتمام الطلب.'],art_h:['Your drip, one account.','حسابك الواحد لكل طلباتك.'],art_p:['Log in to check out, follow your orders and keep your details in one place.','سجّل الدخول لإتمام الطلب ومتابعة طلباتك وحفظ بياناتك في مكان واحد.'],ttl_in:['Log in or sign up','تسجيل الدخول / حساب جديد'],ttl_acct:['My account','حسابي'],choose_opts:['Choose colour','اختر اللون'],colour_l:['Colour','اللون'],edition_l:['Edition','الإصدار'],pick_colour:['Please choose a colour first.','اختر اللون أولاً.'],
-cat_pods:['Pod systems','أجهزة البود'],cat_devices:['Devices','أجهزة'],cat_accessories:['Accessories','إكسسوارات'],cat_coils:['Replacement coils','كويلات بديلة'],cat_disposables:['Disposables','أجهزة الاستخدام الواحد'],cat_eliquid:['E-liquids','سوائل'],
+cat_pods:['Pod Systems','أجهزة البود'],cat_coils:['Coils & Accessories','كويلات وإكسسوارات'],cat_disposables:['Disposables','أجهزة الاستخدام الواحد'],cat_eliquid:['Liquids','سوائل'],
 i_contact_k:['CONTACT','تواصل معنا'],i_contact_t:['Talk to Driphouse.','تواصل مع Driphouse'],i_contact_p:['Pick the way that suits you best.','اختر الطريقة الأنسب لك.'],i_wa:['WhatsApp channel','قناة واتساب'],i_ig:['Instagram','إنستجرام'],i_chat:['Live support chat','محادثة الدعم المباشر'],
 i_del_k:['DELIVERY','التوصيل'],i_del_t:['Delivery information.','معلومات التوصيل'],i_del_p:['How ordering and delivery work at Driphouse.','كيف يعمل الطلب والتوصيل في Driphouse.'],
 i_del_1:['Delivery inside Egypt only — Alexandria and all governorates.','التوصيل داخل مصر فقط — الإسكندرية وجميع المحافظات.'],i_del_2:['Pay cash on delivery, or choose InstaPay and contact us for the details.','ادفع عند الاستلام، أو اختر إنستاباي وتواصل معنا للتفاصيل.'],i_del_3:['Our team confirms your address and phone number before dispatch, so please enter them carefully.','يؤكد فريقنا عنوانك ورقم هاتفك قبل الشحن، لذلك أدخلهما بدقة.'],i_del_4:['Delivery time and cost for your area: contact us on WhatsApp or the support chat.','مدة التوصيل وتكلفته لمنطقتك: تواصل معنا عبر واتساب أو محادثة الدعم.'],i_del_5:['Orders are for adults 18+ only.','الطلبات للبالغين 18 عاماً فأكثر فقط.'],
@@ -1378,10 +1352,10 @@ const $=s=>document.querySelector(s);
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ================= CATEGORIES (DB may hold Arabic or English names → always show the page language) ================= */
-const CAT_ALIASES={pods:['pods','pod','pod system','pod systems','بود','أجهزة بود'],devices:['devices','device','hardware','أجهزة','جهاز'],accessories:['accessories','accessory','إكسسوارات','اكسسوارات','ملحقات'],coils:['coils','coil','replacement coils','كويلات','كويل'],disposables:['disposables','disposable','دسبوزابل','استخدام واحد'],eliquid:['e-liquid','e-liquids','eliquid','liquid','liquids','سوائل','سائل','ليكويد']};
+const CAT_ALIASES={pods:['pods','pod','pod system','pod systems','بود','أجهزة بود','devices','device','hardware','used devices','أجهزة','جهاز'],coils:['coils & accessories','coils and accessories','coils','coil','replacement coils','accessories','accessory','كويلات وإكسسوارات','كويلات','كويل','إكسسوارات','اكسسوارات','ملحقات'],disposables:['disposables','disposable','دسبوزابل','استخدام واحد'],eliquid:['liquids','liquid','e-liquid','e-liquids','eliquid','سوائل','سائل','ليكويد']};
 function catKey(raw){const v=String(raw||'').trim().toLowerCase();for(const k in CAT_ALIASES)if(CAT_ALIASES[k].includes(v))return k;return null}
 const catLabel=raw=>{const k=catKey(raw);return k?t('cat_'+k):(raw||t('collection'))};
-function catMatch(p,f){if(f==='All')return true;const k=catKey(p.category),n=String(p.name||'').toLowerCase();if(f==='pods')return k==='pods'||k==='devices';if(f==='coils')return k==='coils'||/coil|كويل/.test(n);return k===f}
+function catMatch(p,f){if(f==='All')return true;const k=catKey(p.category),n=String(p.name||'').toLowerCase();if(f==='pods')return k==='pods';if(f==='coils')return k==='coils'||/coil|كويل/.test(n);return k===f}
 
 /* ================= STATE ================= */
 let detailVar=null;
@@ -1408,7 +1382,7 @@ function productCard(p,extraClass=''){
 function renderProducts(){
   const q=($('#siteSearch')?.value||'').trim().toLowerCase();
   const list=products.filter(p=>catMatch(p,category)&&(!q||[p.name,p.category,catLabel(p.category),p.description,p.details].join(' ').toLowerCase().includes(q))).slice(0,12);
-  const fb=$('#filterbar');fb.classList.toggle('on',category!=='All');if(category!=='All')$('#filterName').textContent=t(({pods:'cat_pods',coils:'cat_coils',disposables:'cat_disposables',accessories:'cat_accessories',eliquid:'cat_eliquid'})[category]||'collection');
+  const fb=$('#filterbar');fb.classList.toggle('on',category!=='All');if(category!=='All')$('#filterName').textContent=t(({pods:'cat_pods',coils:'cat_coils',disposables:'cat_disposables',eliquid:'cat_eliquid'})[category]||'collection');
   if(!db&&!products.length){$('#products').innerHTML=`<p class="sub">${t('shop_off')}</p>`;return}
   $('#products').innerHTML=list.length?list.map(p=>productCard(p,'reveal')).join(''):`<p class="sub">${t('none_cat')}</p>`;
   updateProductReviewStats(approvedReviewsCache);observe();
@@ -1591,6 +1565,8 @@ async function loadProducts(){
 }
 
 /* ================= CART ================= */
+/* the product picture flies into the cart button */
+function flyToCart(img){if(!img||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const a=img.getBoundingClientRect(),c=$('#cartBtn').getBoundingClientRect();if(!a.width||!c.width)return;const g=img.cloneNode();g.removeAttribute('id');g.removeAttribute('loading');Object.assign(g.style,{position:'fixed',left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',objectFit:'contain',zIndex:9999,pointerEvents:'none',borderRadius:'16px',transition:'all .8s cubic-bezier(.5,0,.75,.4)',opacity:'.95',margin:0,maxWidth:'none',maxHeight:'none'});document.body.appendChild(g);requestAnimationFrame(()=>requestAnimationFrame(()=>Object.assign(g.style,{left:(c.left+c.width/2-14)+'px',top:(c.top+c.height/2-14)+'px',width:'28px',height:'28px',opacity:'.15'})));setTimeout(()=>g.remove(),840)}
 function saveCart(){localStorage.setItem('driphouse_cart',JSON.stringify(cart));renderCart();const b=$('#cartBtn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
 /* Delivery fee (EGP) is set from the admin page (Products > Delivery fee). 0 = free delivery. */
 let DELIVERY_FEE=Number(localStorage.getItem('dh_delivery_fee'))||0;
@@ -1635,7 +1611,7 @@ $('#authTitle').textContent=t(up?'a_t_up':'a_t_in');$('#authIntro').textContent=
 const renderAuthWithPendingReview=renderAuth;
 renderAuth=function(){renderAuthWithPendingReview();if(loggedIn()&&pendingReviewAction){clearTimeout(pendingReviewTimer);pendingReviewTimer=setTimeout(()=>{if(!loggedIn()||!pendingReviewAction)return;const action=pendingReviewAction;pendingReviewAction=null;$('#authModal').classList.remove('on');openCommunityReviews(action.mode,action.mode==='order'?action.products:action.productId,action.orderId)},710)}};
 function openAuth(){renderAuth();const em=localStorage.getItem('dh_email'),inp=$('#authForm [name="email"]');if(em&&inp&&!inp.value)inp.value=em;if($('#rememberMe'))$('#rememberMe').checked=localStorage.getItem('dh_remember')!=='0';$('#authModal').classList.add('on')}
-function startCheckout(){if(!cart.length)return toast(t('cart_empty_t'));if(!loggedIn()){pendingCheckout=true;closeDrawer();authMode='in';openAuth();$('#authMsg').textContent=t('need_login');return}closeDrawer();$('#checkoutEmail').value=user.email||'';prefillShip();$('#checkoutModal').classList.add('on')}
+function startCheckout(){if(!cart.length)return toast(t('cart_empty_t'));if(!loggedIn()){pendingCheckout=true;closeDrawer();authMode='in';openAuth();$('#authMsg').textContent=t('need_login');return}closeDrawer();location.href='checkout.html'}
 function prefillShip(){let d=null;try{d=JSON.parse(sessionStorage.getItem('dh_ship')||'null')}catch(e){}if(!d)return;const fm=$('#orderForm');[['customer_name',d.name],['phone',d.phone],['governorate',d.governorate],['city',d.city],['street',d.street],['unit',d.unit],['landmark',d.landmark]].forEach(([n,v])=>{if(fm.elements[n]&&v)fm.elements[n].value=v});try{sessionStorage.removeItem('dh_ship')}catch(e){}}
 function observe(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -6% 0px'});document.querySelectorAll('.reveal:not(.visible)').forEach(e=>io.observe(e))}
 
@@ -1780,7 +1756,7 @@ document.addEventListener('click',e=>{
   const fv=e.target.closest('[data-fav]');if(fv){const id=String(fv.dataset.fav),i=favs.indexOf(id);i<0?favs.push(id):favs.splice(i,1);try{localStorage.setItem('dh_favs',JSON.stringify(favs))}catch(er){}fv.classList.toggle('on',i<0);return}
   const quickView=e.target.closest('[data-quick-view]');if(quickView){openProduct(quickView.dataset.quickView);return}
   const card=e.target.closest('[data-product]');if(card&&!e.target.closest('[data-add]')){openProduct(card.dataset.product);return}
-  let b=e.target.closest('[data-add]');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');const id=b.dataset.add,p=products.find(y=>String(y.id)===String(id));if(!p||Number(p.stock)<=0)return;const vs=variantsOf(p);if(vs.length||optionsOf(p).length){openProduct(id);toast(t('pick_colour'));return}const x=findLine(id,'');x?x.qty++:cart.push({id,qty:1});saveCart();toast(t('added'));return}
+  let b=e.target.closest('[data-add]');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');const id=b.dataset.add,p=products.find(y=>String(y.id)===String(id));if(!p||Number(p.stock)<=0)return;const vs=variantsOf(p);if(vs.length||optionsOf(p).length){openProduct(id);toast(t('pick_colour'));return}const x=findLine(id,'');x?x.qty++:cart.push({id,qty:1});saveCart();toast(t('added'));flyToCart(b.closest('[data-product]')?.querySelector('img'));return}
   b=e.target.closest('[data-qty]');if(b){const x=cart.find(c=>lineKey(c.id,c.v)===b.dataset.qty);if(x){x.qty+=Number(b.dataset.step);if(x.qty<=0)cart=cart.filter(c=>c!==x);saveCart()}return}
   b=e.target.closest('[data-remove]');if(b){cart=cart.filter(c=>lineKey(c.id,c.v)!==b.dataset.remove);saveCart();return}
   b=e.target.closest('.category[data-category]');if(b){e.preventDefault();openCategoryPage(b.dataset.category);return}
@@ -2566,17 +2542,6 @@ bar.onclick=e=>{const b=e.target.closest('button');if(b)setCols(b.dataset.cols)}
 let saved='';try{saved=localStorage.getItem('dh_cols')||''}catch(e){}setCols(saved);
 /* account button opens the profile page */
 document.getElementById('accountBtn').onclick=()=>loggedIn()?location.href='profile.html':openAuth();
-/* wishlist hearts (saved on the customer's account) */
-const wished=()=>loggedIn()&&Array.isArray(user.user_metadata?.wishlist)?user.user_metadata.wishlist.map(String):[];
-const card=productCard;
-productCard=function(p,x){const on=wished().includes(String(p.id));return card(p,x).replace('<div class="product-image-frame">',`<div class="product-image-frame"><button type="button" class="wish${on?' on':''}" data-wish="${safe(p.id)}" aria-label="Save to wishlist" aria-pressed="${on}">${on?'♥':'♡'}</button>`)};
-const paint=()=>{const w=wished();document.querySelectorAll('[data-wish]').forEach(b=>{const on=w.includes(b.dataset.wish);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'♥':'♡'})};
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-wish]');if(!b)return;e.preventDefault();e.stopPropagation();
- if(!loggedIn()){authMode='in';openAuth();return}
- const id=b.dataset.wish,w=wished(),next=w.includes(id)?w.filter(x=>x!==id):[...w,id];
- const {data,error}=await db.auth.updateUser({data:{wishlist:next}});
- if(error){toast(error.message);return}user=data.user;paint()},true);
-db?.auth.onAuthStateChange(()=>setTimeout(paint,0));
 /* fill checkout from the saved profile */
 const pre=prefillShip;
 prefillShip=function(){pre();const m=user?.user_metadata||{},a=m.address||{},f=document.getElementById('orderForm');
@@ -2585,14 +2550,6 @@ if(location.hash==='#login')db?.auth.getSession().then(({data})=>{if(!data.sessi
 renderProducts();
 })();
 </script>
-<div class="modal" id="otpModal" role="dialog" aria-modal="true" aria-labelledby="otpTitle"><div class="modal-card otp-card">
-<h3 id="otpTitle" data-i="otp_t">Confirm your order</h3><p id="otpP"></p>
-<input id="otpCode" class="field" inputmode="numeric" autocomplete="one-time-code" maxlength="10" aria-label="Confirmation code" placeholder="000000">
-<div class="notice" id="otpMsg" aria-live="polite"></div>
-<button type="button" class="checkout" id="otpOk" data-i="otp_ok">Confirm order</button>
-<div class="otp-row"><button type="button" id="otpResend" data-i="otp_resend">Resend code</button><button type="button" id="otpCancel" data-i="otp_cancel">Cancel</button></div>
-</div></div>
-<style>.otp-card{width:min(420px,calc(100% - 28px));padding:28px;text-align:center}.otp-card input{text-align:center;letter-spacing:.4em;font-size:22px;margin:14px 0 8px}.otp-row{display:flex;justify-content:space-between;margin-top:14px}.otp-row button{background:none;border:0;color:#68f2d2;cursor:pointer}.otp-row button:disabled{color:#667}</style>
 <script>
 /* Set to true ONLY after a payment gateway (e.g. Paymob) is connected. Card numbers must never be read or stored by this page:
    when you go live, the gateway's own hosted card fields replace the inputs inside .cc-form. */
@@ -2609,49 +2566,6 @@ form.addEventListener('change',e=>{if(e.target.name==='payment_method')note.hidd
 form.addEventListener('submit',e=>{if(method()!=='cash'&&!PAYMENTS_LIVE){e.preventDefault();e.stopImmediatePropagation();window.dhWarn&&window.dhWarn([t('pay_blocked')]);window.resetSlide&&window.resetSlide()}},true);
 applyLang();
 })();
-Object.assign(I,{otp_t:['Confirm your order','أكّد طلبك'],otp_ok:['Confirm order','تأكيد الطلب'],otp_resend:['Resend code','إعادة إرسال الرمز'],otp_cancel:['Cancel','إلغاء'],otp_sent:['We sent a code to','أرسلنا رمزاً إلى'],otp_bad:['That code is wrong or expired.','الرمز خاطئ أو منتهي.'],otp_wait:['Please wait before asking for another code.','انتظر قليلاً قبل طلب رمز آخر.'],otp_fail:['We could not send the code. Try again.','تعذّر إرسال الرمز. حاول مرة أخرى.']});
-(function(){
-const form=document.getElementById('orderForm'),om=document.getElementById('otpModal'),msg=document.getElementById('otpMsg'),code=document.getElementById('otpCode'),rs=document.getElementById('otpResend');
-const otp={until:0,timer:0};
-/* the code is used once: after the order is saved the customer needs a new one for the next order */
-const rpc=db.rpc.bind(db);db.rpc=(n,...a)=>{const p=rpc(n,...a);return n==='create_order'?Promise.resolve(p).then(r=>{if(!r.error)otp.until=0;return r}):p};
-function cooldown(sec){clearInterval(otp.timer);rs.disabled=true;let n=sec;const tick=()=>{rs.textContent=n>0?t('otp_resend')+' ('+n+')':t('otp_resend');if(n--<=0){clearInterval(otp.timer);rs.disabled=false}};tick();otp.timer=setInterval(tick,1000)}
-async function send(){
-  msg.textContent='';
-  const {error}=await db.auth.signInWithOtp({email:user.email,options:{shouldCreateUser:false}});
-  if(error){msg.textContent=/rate|seconds|too many/i.test(error.message)?t('otp_wait'):t('otp_fail');return false}
-  cooldown(45);return true;
-}
-async function open(){
-  document.getElementById('otpP').textContent=t('otp_sent')+' '+user.email;code.value='';msg.textContent='';
-  om.classList.add('on');await send();code.focus();
-}
-form.addEventListener('submit',e=>{
-  if(!loggedIn())return;
-  if(!cart.length){e.preventDefault();e.stopImmediatePropagation();window.resetSlide&&window.resetSlide();window.dhWarn&&window.dhWarn([t('cart_empty_t')]);return}
-  /* check the details first, so the code is only sent once everything else is right */
-  {const f=new FormData(form),errs=[],phone=normPhone(f.get('phone'));
-   if(String(f.get('customer_name')||'').trim().length<3)errs.push(['customer_name',t('err_name')]);
-   if(!validPhone(phone))errs.push(['phone',t('co_badphone')]);
-   if(!GOVS.includes(String(f.get('governorate'))))errs.push(['governorate',t('err_gov')]);
-   if(String(f.get('city')||'').trim().length<2)errs.push(['city',t('err_city')]);
-   if(String(f.get('street')||'').trim().length<5)errs.push(['street',t('err_street')]);
-   if(errs.length){e.preventDefault();e.stopImmediatePropagation();window.resetSlide&&window.resetSlide();showErrors(form,errs);return}}
-  window.dhWarnClear&&window.dhWarnClear();
-  if(Date.now()<otp.until)return;
-  e.preventDefault();e.stopImmediatePropagation();window.resetSlide&&window.resetSlide();open();
-},true);
-document.getElementById('otpOk').onclick=async()=>{
-  const token=code.value.replace(/\D/g,'');if(token.length<6){msg.textContent=t('otp_bad');return}
-  const {error}=await db.auth.verifyOtp({email:user.email,token,type:'email'});
-  if(error){msg.textContent=t('otp_bad');return}
-  otp.until=Date.now()+10*60*1000;om.classList.remove('on');form.requestSubmit();
-};
-rs.onclick=send;
-document.getElementById('otpCancel').onclick=()=>om.classList.remove('on');
-code.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('otpOk').click()});
-})();
-
 Object.assign(I,{w_title:['Please fix this before placing your order:','من فضلك صحّح التالي قبل تأكيد الطلب:'],w_req:['is required','مطلوب']});
 (function(){
 const form=document.getElementById('orderForm'),slide=form.querySelector('.cobtn'),om=document.getElementById('orderMsg');

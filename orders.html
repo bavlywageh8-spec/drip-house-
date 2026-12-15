@@ -116,6 +116,7 @@ h1{font:700 34px/1.1 "Space Grotesk",sans-serif;margin:6px 0 8px}
   <a class="back" href="index.html" id="backLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-i="back">Back to shop</span></a>
   <a class="brand" href="index.html">DRIPHOUSE</a>
   <button class="lang" id="langBtn" type="button">AR / EN</button>
+<button class="lang" type="button" data-cart-open style="margin-inline-start:8px">Cart (<span data-cart-count>0</span>)</button>
 </div></header>
 
 <main>
@@ -137,6 +138,7 @@ h1{font:700 34px/1.1 "Space Grotesk",sans-serif;margin:6px 0 8px}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="shared.js"></script>
 <script>
 const SUPABASE_URL='https://lmjiujxxzgctlstfbupg.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_wDrf2l81_YbJRa7YYLIzZA_-yvIuOVw';
@@ -343,9 +345,8 @@ document.addEventListener('click',e=>{
     }else sessionStorage.removeItem('dh_ship');
   }catch{}
   localStorage.setItem('driphouse_cart',JSON.stringify(cart));
-  sessionStorage.setItem('dh_open_checkout','1');
   toast(t('added')+(skipped?` · ${skipped} ${t('unavail')}`:''));
-  setTimeout(()=>{location.href='index.html'},skipped?1300:500);
+  setTimeout(()=>{location.href='checkout.html'},skipped?1300:500);
 });
 
 applyStatic();load();

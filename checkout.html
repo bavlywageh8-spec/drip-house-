@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https://lmjiujxxzgctlstfbupg.supabase.co wss://lmjiujxxzgctlstfbupg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>DRIPHOUSE — Checkout</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--m:#68f2d2;--line:#1b2f2d;--mut:#8fa5a1;--panel:#0a1110}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#040707;color:#f4fbf9;font:14px/1.5 "DM Sans",Cairo,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.brand{font:700 21px "Space Grotesk";margin-inline-end:auto}.brand span{color:var(--m)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:0 16px;min-height:42px;background:var(--panel)}.pill:hover{border-color:var(--m);color:var(--m)}
+h1{font:700 clamp(24px,4vw,32px) "Space Grotesk",Cairo;margin:26px 0 4px}.sub{color:var(--mut);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:start;margin-bottom:50px}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:20px;margin-bottom:16px}
+.card h2{font:700 17px "Space Grotesk",Cairo;margin:0 0 14px;color:var(--m)}
+label{display:block;color:var(--mut);font-size:12px;margin-bottom:12px}
+.f{display:flex;align-items:center;margin-top:6px;border:1px solid var(--line);border-radius:12px;background:#070d0d}.f:focus-within{border-color:var(--m)}
+label.invalid .f{border-color:#ff6b6b}
+input,select{width:100%;min-width:0;background:none;border:0;outline:0;padding:0 14px;min-height:48px}option{background:#0b1414}input:read-only{color:var(--mut)}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #070d0d inset;-webkit-text-fill-color:#f4fbf9}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pay{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.po{display:block;margin:0;padding:14px 16px;border-bottom:1px solid var(--line);color:#f4fbf9;font-size:14px;cursor:pointer}.po:last-child{border-bottom:0}.po.on{background:#0a2420}
+.po input{position:absolute;opacity:0;pointer-events:none;width:1px;min-height:0;padding:0}
+.po .h{display:flex;align-items:center;gap:10px}.po .r{width:18px;height:18px;border-radius:50%;border:2px solid #4a6360;flex:none}.po.on .r{border-color:var(--m);box-shadow:inset 0 0 0 4px #0a2420,inset 0 0 0 9px var(--m)}
+.soon{font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid #367d72;color:var(--m)}
+.cc{display:none;margin-top:14px;padding-top:4px;border-top:1px solid var(--line)}.po.on .cc{display:block}.cc .f{margin-top:6px}.cc .l{display:block;margin:12px 0 0;color:#e9f5f2;font-size:12px}
+.cc input{min-height:44px}
+.logos{margin-inline-start:auto;display:flex;gap:6px}.logos b{display:grid;place-items:center;height:24px;min-width:42px;border-radius:6px;font-size:11px}.mc{background:#111;display:flex!important;align-items:center;justify-content:center}.mc i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#eb001b}.mc i+i{background:#f79e1b;margin-inline-start:-5px}.visa{background:#2a1fd6;color:#fff;font:italic 800 12px Arial}
+.sum{position:sticky;top:12px}
+.line{display:grid;grid-template-columns:56px 1fr auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.th{width:56px;height:56px;border-radius:10px;background:radial-gradient(circle,#16221f,#080d0c);display:grid;place-items:center;overflow:hidden}.th img{width:100%;height:100%;object-fit:contain}
+.line small{display:block;color:var(--mut)}
+.sr{display:flex;justify-content:space-between;gap:10px;padding:5px 0;color:var(--mut)}.sr b{color:#fff;font-weight:600}.sr.t{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-size:16px;color:#fff}.sr.t b{color:var(--m);font:700 22px "Space Grotesk"}
+.promo{display:flex;gap:8px;margin:14px 0 6px}.promo .f{flex:1;margin:0}
+.btn{border:1px solid var(--m);border-radius:12px;min-height:48px;padding:0 20px;background:none;color:var(--m);font-weight:700}.btn.fill{background:var(--m);color:#02221b}.btn:disabled{opacity:.5}
+.pm{font-size:12.5px;min-height:18px;margin:2px 0 6px}.pm.bad{color:#ff8a8a}.pm.ok{color:var(--m)}
+#warn{margin:0 0 16px;padding:14px 16px;border:1px solid #ff6b6b;border-radius:14px;background:#2a0e11;color:#ffb4b4;line-height:1.6}#warn b{display:block;color:#ff8a8a;margin-bottom:4px}#warn ul{margin:0;padding-inline-start:20px}
+.place{position:relative;overflow:hidden;width:100%;min-height:54px;margin-top:14px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.place .tr{position:absolute;left:-40px;top:50%;margin-top:-11px;font-size:22px;opacity:0}.place.go .tr{animation:drive 1s linear infinite}.place.go .lb{opacity:.35}
+@keyframes drive{from{left:-40px;opacity:1}to{left:calc(100% + 10px);opacity:1}}
+.note{color:var(--mut);font-size:12px;margin:10px 0 0;text-align:center}
+.done{text-align:center;padding:50px 18px}.done .ck{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:var(--m);color:#02221b;display:grid;place-items:center;font-size:38px;animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}@keyframes pop{from{transform:scale(0)}}
+.done .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}.done .btn{display:inline-flex;align-items:center}
+.link{color:var(--m);background:none;border:0;padding:0;text-decoration:underline}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.sum{position:static;order:-1}.two{grid-template-columns:minmax(0,1fr)}}
+@media (hover:none) and (pointer:coarse){input,select{font-size:16px!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="index.html">DRIP<span>HOUSE</span></a><button class="pill" id="lang"></button><button class="pill" data-cart-open><span><span data-t="cart"></span> (<span data-cart-count>0</span>)</span></button></div></header>
+<main class="wrap" id="app">
+<h1 data-t="title"></h1><p class="sub" data-t="sub"></p>
+<div id="login" hidden class="card" style="max-width:460px"><h2 data-t="needlogin"></h2><form id="lf" novalidate><label><span data-t="email"></span><span class="f"><input name="email" type="email" autocomplete="email" required></span></label><label><span data-t="password"></span><span class="f"><input name="password" type="password" autocomplete="current-password" required></span></label><div class="pm bad" id="lmsg" role="alert"></div><button class="btn fill" style="width:100%" data-t="login"></button><p class="note"><a class="link" href="index.html#login" data-t="create"></a></p></form></div>
+<div id="main" hidden><div class="grid"><form id="of" novalidate><div id="warn" role="alert" hidden></div>
+<div class="card"><h2 data-t="delivery"></h2>
+<label><span data-t="name"></span><span class="f"><input name="customer_name" autocomplete="name" required></span></label>
+<label><span data-t="email"></span><span class="f"><input id="em" readonly></span></label>
+<label><span data-t="phone"></span><span class="f"><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01012345678" required></span></label>
+<div class="two"><label><span data-t="gov"></span><span class="f"><select name="governorate" id="gov" required></select></span></label><label><span data-t="city"></span><span class="f"><input name="city" autocomplete="address-level2" required></span></label></div>
+<label><span data-t="street"></span><span class="f"><input name="street" autocomplete="street-address" required></span></label>
+<div class="two"><label><span data-t="unit"></span><span class="f"><input name="unit"></span></label><label><span data-t="land"></span><span class="f"><input name="landmark"></span></label></div></div>
+<div class="card"><h2 data-t="payment"></h2><div class="pay" id="pay">
+<label class="po"><input type="radio" name="payment_method" value="card"><div class="h"><i class="r"></i><b data-t="card"></b><span class="soon" data-t="soon"></span><span class="logos" aria-hidden="true"><b class="mc"><i></i><i></i></b><b class="visa">VISA</b></span></div>
+<div class="cc"><span class="l" data-t="ccnum"></span><span class="f"><input inputmode="numeric" autocomplete="cc-number" maxlength="23" id="ccn"></span><div class="two"><div><span class="l" data-t="ccexp"></span><span class="f"><input inputmode="numeric" autocomplete="cc-exp" maxlength="7" id="cce"></span></div><div><span class="l" data-t="cccvc"></span><span class="f"><input inputmode="numeric" autocomplete="cc-csc" maxlength="4" id="ccc"></span></div></div><span class="l" data-t="ccname"></span><span class="f"><input autocomplete="cc-name"></span></div></label>
+<label class="po"><input type="radio" name="payment_method" value="apple_pay"><div class="h"><i class="r"></i><b>Apple Pay</b><span class="soon" data-t="soon"></span></div></label>
+<label class="po on"><input type="radio" name="payment_method" value="cash" checked><div class="h"><i class="r"></i><b data-t="cod"></b></div></label></div></div>
+<p class="note" data-t="terms"></p></form>
+<aside class="sum"><div class="card"><h2 data-t="summary"></h2><div id="lines"></div>
+<div class="promo"><span class="f"><input id="pc" data-ph="promo" autocomplete="off"></span><button type="button" class="btn" id="pa" data-t="apply"></button></div><div class="pm" id="pmsg"></div>
+<div class="sr"><span data-t="subtotal"></span><b id="s1"></b></div><div class="sr" id="dr" hidden><span data-t="discount"></span><b id="s2"></b></div><div class="sr"><span><span data-t="deliveryfee"></span> <small id="gn"></small></span><b id="s3"></b></div><div class="sr t"><span data-t="total"></span><b id="s4"></b></div>
+<button class="btn fill place" id="place" form="of"><span class="tr" aria-hidden="true">🚚</span><span class="lb" data-t="place"></span></button><p class="note" data-t="cashnote"></p></div></aside></div></div>
+<div id="empty" hidden class="card done"><h2 data-t="emptyh"></h2><div class="acts"><a class="btn fill" href="index.html#shop" data-t="shopnow"></a></div></div>
+<div id="success" hidden class="card done"><div class="ck">✓</div><h2 data-t="okh"></h2><p id="okp"></p><div class="acts"><a class="btn fill" href="profile.html" data-t="track"></a><a class="btn" href="index.html#shop" data-t="more"></a></div></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="shared.js"></script>
+<script>
+const db=window.supabase.createClient('https://lmjiujxxzgctlstfbupg.supabase.co','sb_publishable_wDrf2l81_YbJRa7YYLIzZA_-yvIuOVw');
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const PAYMENTS_LIVE=false; /* true only after a payment gateway is connected; card numbers are never read or stored here */
+const T={cart:['Cart','السلة'],title:['Checkout','إتمام الطلب'],sub:['Cash on delivery · Egypt only · Use a reachable mobile number and a complete address.','الدفع عند الاستلام · داخل مصر فقط · استخدم رقم موبايل متاح وعنواناً كاملاً.'],needlogin:['Log in to place your order','سجّل الدخول لإتمام طلبك'],email:['Email','البريد الإلكتروني'],password:['Password','كلمة المرور'],login:['Log in','تسجيل الدخول'],create:['Create an account','إنشاء حساب'],delivery:['Delivery details','بيانات التوصيل'],name:['Full name','الاسم بالكامل'],phone:['Egyptian mobile number','رقم الموبايل المصري'],gov:['Governorate','المحافظة'],city:['City / District','المدينة / الحي'],street:['Street and building','الشارع والمبنى'],unit:['Apartment / Floor (optional)','الشقة / الدور (اختياري)'],land:['Nearby landmark (optional)','علامة قريبة (اختياري)'],payment:['Payment method','طريقة الدفع'],card:['Credit card','بطاقة ائتمان'],soon:['Soon','قريباً'],ccnum:['Card number','رقم البطاقة'],ccexp:['Expiration date (MM / YY)','تاريخ الانتهاء (شهر / سنة)'],cccvc:['Security code','رمز الأمان'],ccname:['Name on card','الاسم على البطاقة'],cod:['Cash on Delivery (COD)','الدفع عند الاستلام'],terms:['By placing your order you agree to our terms and privacy policy.','بإتمام الطلب فإنك توافق على الشروط وسياسة الخصوصية.'],summary:['Order summary','ملخص الطلب'],apply:['Apply','تطبيق'],promo:['Promo code','كود الخصم'],subtotal:['Subtotal','المجموع'],discount:['Discount','الخصم'],deliveryfee:['Delivery','التوصيل'],total:['Total','الإجمالي'],place:['Place order','تأكيد الطلب'],cashnote:['You pay in cash when the order arrives.','تدفع نقداً عند وصول الطلب.'],emptyh:['Your cart is empty','سلتك فارغة'],shopnow:['Shop now','تسوق الآن'],okh:['Order placed — thank you!','تم الطلب — شكراً لك!'],okp:['Order {n} is confirmed. We will confirm your address and phone before dispatch.','تم تأكيد الطلب {n}. سنؤكد عنوانك ورقم هاتفك قبل الشحن.'],track:['Track my order','تتبع طلبي'],more:['Continue shopping','متابعة التسوق'],free:['Free','مجاني'],choose:['Choose governorate','اختر المحافظة'],wtitle:['Please fix this before placing your order:','من فضلك صحّح التالي قبل تأكيد الطلب:'],req:['is required','مطلوب'],ename:['Enter your full name.','أدخل اسمك بالكامل.'],ephone:['Enter a valid Egyptian mobile number (010, 011, 012, or 015 + 8 digits).','أدخل رقم موبايل مصري صحيحاً (010 أو 011 أو 012 أو 015 + 8 أرقام).'],egov:['Choose your governorate.','اختر المحافظة.'],ecity:['Enter your city or district.','أدخل المدينة أو الحي.'],estreet:['Please enter your street and building number.','أدخل الشارع ورقم المبنى.'],epay:['Card and Apple Pay are not available yet. Please choose Cash on Delivery.','البطاقة وApple Pay غير متاحة بعد. اختر الدفع عند الاستلام.'],promoOk:['Promo code applied.','تم تطبيق الكود.'],promoBad:['This code is not valid for your order.','هذا الكود غير صالح لطلبك.'],badlogin:['Wrong email or password.','البريد أو كلمة المرور غير صحيحة.'],unconf:['Please confirm your email address first.','من فضلك أكّد بريدك الإلكتروني أولاً.'],oos:['Sorry, an item just ran out of stock: ','عذراً، نفد أحد المنتجات: '],many:['Too many orders, please try again shortly.','طلبات كثيرة، حاول بعد قليل.'],fail:['We could not place your order. Please try again.','تعذر إتمام الطلب، حاول مرة أخرى.'],cur:['L.E','ج.م'],placing:['Placing your order…','جارٍ إرسال طلبك…']};
+let lang=localStorage.getItem('dh_lang')==='ar'?'ar':'en';const t=k=>T[k][lang==='ar'?1:0];
+const GOVS='Alexandria,Aswan,Asyut,Beheira,Beni Suef,Cairo,Dakahlia,Damietta,Faiyum,Gharbia,Giza,Ismailia,Kafr El Sheikh,Luxor,Matrouh,Minya,Monufia,New Valley,North Sinai,Port Said,Qalyubia,Qena,Red Sea,Sharqia,Sohag,South Sinai,Suez'.split(',');
+const GOV_AR={Alexandria:'الإسكندرية',Aswan:'أسوان',Asyut:'أسيوط',Beheira:'البحيرة','Beni Suef':'بني سويف',Cairo:'القاهرة',Dakahlia:'الدقهلية',Damietta:'دمياط',Faiyum:'الفيوم',Gharbia:'الغربية',Giza:'الجيزة',Ismailia:'الإسماعيلية','Kafr El Sheikh':'كفر الشيخ',Luxor:'الأقصر',Matrouh:'مطروح',Minya:'المنيا',Monufia:'المنوفية','New Valley':'الوادي الجديد','North Sinai':'شمال سيناء','Port Said':'بورسعيد',Qalyubia:'القليوبية',Qena:'قنا','Red Sea':'البحر الأحمر',Sharqia:'الشرقية',Sohag:'سوهاج','South Sinai':'جنوب سيناء',Suez:'السويس'};
+const normPhone=raw=>{let n=String(raw||'').replace(/[\s()-]/g,'');if(n.startsWith('+20'))n='0'+n.slice(3);else if(n.startsWith('0020'))n='0'+n.slice(4);return n};
+const validPhone=raw=>{const n=normPhone(raw);if(!/^01[0125][0-9]{8}$/.test(n))return false;const d=n.slice(3);if(/^(\d)\1{7}$/.test(d))return false;if(/(\d)\1{4}/.test(n))return false;if(new Set(n.slice(3)).size<=3)return false;let up=1,dn=1;for(let i=1;i<n.length;i++){const p=+n[i-1],c=+n[i];up=c===p+1?up+1:1;dn=c===p-1?dn+1:1;if(up>=5||dn>=5)return false}if(/^(\d\d)\1{3}$/.test(d)||/^(\d{4})\1$/.test(d))return false;return true};
+const nf=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>nf(n)+' '+t('cur');
+const price=p=>Number(p.price)*(1-(Number(p.discount_percent)||0)/100);
+const cartLoad=()=>{try{const c=JSON.parse(localStorage.getItem('driphouse_cart')||'[]');return Array.isArray(c)?c:[]}catch{return[]}};
+let user=null,products=[],promo=null,DELIVERY_FEE=Number(localStorage.getItem('dh_delivery_fee'))||0,GOV_FEES={},placing=false;
+try{GOV_FEES=JSON.parse(localStorage.getItem('dh_delivery_fees')||'{}')||{}}catch{}
+const feeFor=g=>g?(GOV_FEES[g]!=null&&GOV_FEES[g]!==''?Math.max(0,Number(GOV_FEES[g])||0):DELIVERY_FEE):0;
+const form=()=>$('#of'),gov=()=>form().elements.governorate.value;
+function statics(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#pc').placeholder=t('promo');$('#lang').innerHTML=lang==='ar'?'AR / <b>EN</b>'.replace('AR / <b>EN</b>','EN'):'AR';
+ const g=$('#gov'),cur=g.value;g.innerHTML=`<option value="">${t('choose')}</option>`+GOVS.map(x=>`<option value="${x}">${lang==='ar'?GOV_AR[x]:x}</option>`).join('');g.value=cur}
+function summary(){
+  const c=cartLoad(),sub=c.reduce((s,l)=>{const p=products.find(x=>String(x.id)===String(l.id));return s+(p?price(p)*l.qty:0)},0);
+  $('#lines').innerHTML=c.map(l=>{const p=products.find(x=>String(x.id)===String(l.id));if(!p)return'';let vs=p.variants;if(typeof vs==='string'){try{vs=JSON.parse(vs)}catch{vs=[]}}const vr=l.v&&Array.isArray(vs)?vs.find(z=>z&&z.name===String(l.v).split(' / ')[0]):null,im=(vr&&vr.image_url)||p.image_url;
+    return `<div class="line"><div class="th">${im?`<img src="${esc(im)}" alt="">`:''}</div><div><b>${esc(p.name)}</b>${l.v?`<small>${esc(l.v)}</small>`:''}<small>× ${l.qty}</small></div><b>${money(price(p)*l.qty)}</b></div>`}).join('');
+  const disc=promo?Math.min(promo.discount,sub):0,g=gov(),del=c.length&&g?feeFor(g):0;
+  $('#s1').textContent=money(sub);$('#dr').hidden=!(disc>0);$('#s2').textContent='− '+money(disc);
+  $('#s3').textContent=!g?'—':del?money(del):t('free');$('#gn').textContent=g?'· '+(lang==='ar'?GOV_AR[g]:g):'';$('#s4').textContent=money(Math.max(0,sub-disc)+del);
+  return sub;
+}
+async function checkPromo(code,sub){try{const {data,error}=await db.rpc('apply_promo',{p_code:code,p_subtotal:sub});if(error)throw error;return data||{valid:false}}catch(e){return{valid:false}}}
+async function refresh(){
+  const c=cartLoad();$('#empty').hidden=c.length>0||!$('#success').hidden;$('#main').hidden=!c.length||!user;
+  if(!c.length){promo=null;return}
+  const sub=summary();if(promo&&promo.sub!==sub){promo.sub=sub;const r=await checkPromo(promo.code,sub);if(r.valid)promo.discount=Number(r.discount);else{promo=null;$('#pmsg').className='pm bad';$('#pmsg').textContent=t('promoBad')}summary()}
+}
+function warn(items){const w=$('#warn');w.innerHTML=`<b>${esc(t('wtitle'))}</b><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;w.hidden=false;w.scrollIntoView({block:'center',behavior:'smooth'})}
+const clearWarn=()=>{$('#warn').hidden=true;form().querySelectorAll('label.invalid').forEach(l=>l.classList.remove('invalid'))};
+function mark(names){names.forEach(n=>{const e=form().elements[n];e&&e.closest('label')&&e.closest('label').classList.add('invalid')})}
+function prefill(){
+  const f=form(),m=user.user_metadata||{},a=m.address||{};let d=null;try{d=JSON.parse(sessionStorage.getItem('dh_ship')||'null')}catch{}
+  const v=d||{name:m.full_name,phone:m.phone,governorate:a.governorate,city:a.city,street:a.street};
+  [['customer_name',v.name],['phone',v.phone],['governorate',v.governorate],['city',v.city],['street',v.street],['unit',v.unit],['landmark',v.landmark]].forEach(([n,x])=>{if(x&&!f.elements[n].value)f.elements[n].value=x});
+  try{sessionStorage.removeItem('dh_ship')}catch{}$('#em').value=user.email||'';summary();
+}
+async function place(e){
+  e.preventDefault();if(placing)return;clearWarn();
+  const f=form(),d=new FormData(f),phone=normPhone(d.get('phone')),g=String(d.get('governorate')),city=String(d.get('city')).trim(),street=String(d.get('street')).trim(),cname=String(d.get('customer_name')||'').trim(),errs=[],bad=[];
+  if(cname.length<3){errs.push(t('ename'));bad.push('customer_name')}
+  if(!validPhone(phone)){errs.push(t('ephone'));bad.push('phone')}
+  if(!GOVS.includes(g)){errs.push(t('egov'));bad.push('governorate')}
+  if(city.length<2){errs.push(t('ecity'));bad.push('city')}
+  if(street.length<5){errs.push(t('estreet'));bad.push('street')}
+  if((d.get('payment_method')||'cash')!=='cash'&&!PAYMENTS_LIVE)errs.push(t('epay'));
+  if(!cartLoad().length)return;
+  if(errs.length){mark(bad);warn(errs);return}
+  const address=[g,city,street,String(d.get('unit')||'').trim(),String(d.get('landmark')||'').trim()].filter(Boolean).join(', '),c=cartLoad();
+  placing=true;const b=$('#place');b.classList.add('go');b.disabled=true;
+  const payload=c.map(x=>({id:String(x.id),qty:Math.max(1,Math.floor(Number(x.qty)||1)),v:x.v||''}));
+  const {data:res,error}=await db.rpc('create_order',{p_items:payload,p_name:cname,p_phone:phone,p_governorate:g,p_city:city,p_address:address,p_promo:promo?promo.code:null});
+  placing=false;b.classList.remove('go');b.disabled=false;
+  if(error||!res){
+    const m=String((error&&error.message)||'');
+    if(m.includes('OUT_OF_STOCK')){const r=await db.from('products').select('*');products=r.data||products;summary();return warn([t('oos')+m.split('OUT_OF_STOCK:')[1]])}
+    if(m.includes('BAD_PROMO')){promo=null;summary();return warn([t('promoBad')])}
+    if(m.includes('EMAIL_NOT_CONFIRMED'))return warn([t('unconf')]);
+    if(m.includes('TOO_MANY_ORDERS'))return warn([t('many')]);
+    const map={BAD_PHONE:'ephone',BAD_NAME:'ename',BAD_GOV:'egov',BAD_CITY:'ecity',BAD_ADDRESS:'estreet'},k=Object.keys(map).find(x=>m.includes(x));
+    console.error('create_order failed:',error);return warn([k?t(map[k]):t('fail')]);
+  }
+  localStorage.setItem('driphouse_cart','[]');window.dispatchEvent(new CustomEvent('dh-cart'));promo=null;
+  const id=String(res.id),n='#'+(id.length>10?id.replace(/-/g,'').slice(0,8).toUpperCase():id);
+  $('#main').hidden=true;$('#empty').hidden=true;$('#success').hidden=false;$('#okp').textContent=t('okp').replace('{n}',n);window.scrollTo({top:0,behavior:'smooth'});
+}
+async function init(){
+  statics();
+  const {data:{session}}=await db.auth.getSession();user=session?.user&&!session.user.is_anonymous&&session.user.email?session.user:null;
+  try{const s=await db.from('site_settings').select('key,value').in('key',['delivery_fee','delivery_fees']);(s.data||[]).forEach(r=>{if(r.key==='delivery_fee'){DELIVERY_FEE=Math.max(0,Number(r.value)||0);localStorage.setItem('dh_delivery_fee',String(DELIVERY_FEE))}else{try{GOV_FEES=JSON.parse(r.value)||{}}catch{GOV_FEES={}}localStorage.setItem('dh_delivery_fees',JSON.stringify(GOV_FEES))}})}catch{}
+  const r=await db.from('products').select('*');products=r.data||[];
+  $('#login').hidden=!!user;if(user)prefill();await refresh();
+}
+$('#lf').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),{error}=await db.auth.signInWithPassword({email:String(d.get('email')).trim(),password:String(d.get('password'))});if(error){$('#lmsg').textContent=/confirm/i.test(error.message)?t('unconf'):t('badlogin');return}init()};
+form().addEventListener('submit',place);
+form().addEventListener('input',clearWarn);
+form().addEventListener('change',e=>{if(e.target.name==='governorate')summary();if(e.target.name==='payment_method'){document.querySelectorAll('.po').forEach(p=>p.classList.toggle('on',p.querySelector('input').checked))}});
+const dg=(el,fn)=>el.addEventListener('input',()=>{el.value=fn(el.value.replace(/\D/g,''))});
+dg($('#ccn'),v=>v.slice(0,19).replace(/(.{4})/g,'$1 ').trim());dg($('#cce'),v=>v.length>2?v.slice(0,2)+' / '+v.slice(2,4):v);dg($('#ccc'),v=>v.slice(0,4));
+$('#pa').onclick=async()=>{const code=$('#pc').value.trim(),m=$('#pmsg'),sub=summary();if(!code){promo=null;m.textContent='';summary();return}const r=await checkPromo(code,sub);if(r.valid){promo={code:r.code,discount:Number(r.discount),sub};m.className='pm ok';m.textContent=t('promoOk')}else{promo=null;m.className='pm bad';m.textContent=t('promoBad')}summary()};
+$('#pc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#pa').click()}});
+$('#lang').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('dh_lang',lang);statics();if(user)summary()};
+window.addEventListener('dh-cart',refresh);
+init();
+</script></body></html>

@@ -138,6 +138,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "Space Grotesk",Cairo;margin:6px 0 10px;ov
 <div class="qvw" id="qvw" hidden role="dialog" aria-modal="true"><div class="qvc" id="qvc"></div></div>
 <div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="shared.js"></script>
 <script>
 const db=window.supabase?.createClient('https://lmjiujxxzgctlstfbupg.supabase.co','sb_publishable_wDrf2l81_YbJRa7YYLIzZA_-yvIuOVw');
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -153,7 +154,7 @@ const ic=n=>`<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
 const remember=q=>{q=String(q||'').trim().toLowerCase();if(q.length<2)return;if(user)db.from('user_searches').insert({term:q.slice(0,80)}).then(()=>{},()=>{});let a=[];try{a=JSON.parse(localStorage.getItem('dh_searches')||'[]')}catch{}a=[q,...a.filter(x=>x!==q)].slice(0,8);try{localStorage.setItem('dh_searches',JSON.stringify(a))}catch{}};
 const rememberView=id=>{if(user)db.from('user_views').insert({product_id:String(id)}).then(()=>{},()=>{});let a=[];try{a=JSON.parse(localStorage.getItem('dh_viewed')||'[]')}catch{}a=[String(id),...a.filter(x=>x!==String(id))].slice(0,12);try{localStorage.setItem('dh_viewed',JSON.stringify(a))}catch{}};
 let all=[],p=null,reviews=[],stats={},user=null,tab='desc';
-function toast(m,link){const e=$('#toast');e.innerHTML=esc(m)+(link?` <a href="index.html" id="vc">${t('view')}</a>`:'');e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),4000);const v=$('#vc');if(v)v.onclick=()=>sessionStorage.setItem('dh_open_cart','1')}
+function toast(m,link){const e=$('#toast');e.innerHTML=esc(m)+(link?` <a href="index.html" id="vc">${t('view')}</a>`:'');e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),4000);const v=$('#vc');if(v)v.onclick=e=>{e.preventDefault();DHCart.open()}}
 function static_(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t('search'));$('#lang').innerHTML=$('#lang2').innerHTML=lang==='ar'?'AR / <b>EN</b>':'<b>AR</b> / EN'}
 const reduceMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const bump=()=>{const e=$('#cnt');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')};
@@ -252,7 +253,7 @@ document.querySelectorAll('.sf').forEach(f=>f.onsubmit=e=>{e.preventDefault();co
 const menu=$('#mmenu');$('#mbtn').onclick=()=>{const o=menu.style.display==='block';menu.style.display=o?'none':'block';$('#mbtn').setAttribute('aria-expanded',!o)};
 $('#sbtn').onclick=()=>{const m=$('#msr');m.style.display=m.style.display==='block'?'none':'block';if(m.style.display==='block')m.querySelector('input').focus()};
 const flip=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('dh_lang',lang);static_();render();if(p)recommend()};$('#lang').onclick=flip;$('#lang2').onclick=flip;
-$('#cart').onclick=()=>sessionStorage.setItem('dh_open_cart','1');
+$('#cart').onclick=e=>{e.preventDefault();DHCart.open()};window.addEventListener('dh-cart',count);
 (async()=>{
   static_();count();
   try{
