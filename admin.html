@@ -15,7 +15,7 @@ body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse
 .ri{position:relative;width:46px;height:46px;border-radius:50%;border:0;background:transparent;color:#7f9b96;display:grid;place-items:center;transition:.2s;text-decoration:none}
 .ri svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ri:hover{background:#65f2d012;color:var(--mint)}.ri.active{background:var(--mint);color:#04231c;box-shadow:0 8px 24px #65f2d033}
-.ri[data-tip]:hover:after{content:attr(data-tip);position:absolute;left:58px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#10201e;border:1px solid var(--line);color:var(--white);padding:6px 10px;border-radius:9px;font-size:11px;z-index:30}
+#railTip{position:fixed;z-index:9999;pointer-events:none;background:#10201e;border:1px solid var(--line);color:var(--white);padding:7px 12px;border-radius:9px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .12s;box-shadow:0 10px 26px #000a}#railTip.on{opacity:1}
 .ri .dot{position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
 .wrapm{min-width:0;padding:0 30px 60px}
 .topbar{display:flex;align-items:center;gap:18px;padding:18px 0;position:sticky;top:0;z-index:10;background:linear-gradient(var(--bg) 60%,transparent)}
@@ -63,6 +63,8 @@ td small{color:var(--muted);font-size:11px}td a{text-decoration:none;color:var(-
 .status[data-s=pending]{color:var(--gold)}.status[data-s=paid]{color:var(--mint)}.status[data-s=shipped]{color:#7db8ff}.status[data-s=cancelled]{color:var(--red)}
 /* login */
 .login{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(410px,100%);padding:34px;background:#0c1514;border:1px solid #65f2d044;border-radius:26px;box-shadow:0 30px 90px #000a}.login-card h1{font:600 29px "Space Grotesk";margin:20px 0 7px;letter-spacing:-1px}.login-card p{color:var(--muted);font-size:12px;line-height:1.6}.login-card form{display:grid;gap:11px;margin-top:20px}.login-card .field,.login-card .btn{width:100%;padding:13px}
+.pw{position:relative}.pw .field{padding-right:50px!important}.eyeb{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:#9bb2ad;cursor:pointer}.eyeb:hover,.eyeb[aria-pressed=true]{color:var(--mint)}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted)}.rem{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:36px}.rem input{width:18px;height:18px;accent-color:#65f2d0}.linkb{background:none;border:0;color:var(--mint);cursor:pointer;font-size:12px;min-height:36px;text-decoration:underline}
 .msg{font-size:11px;color:var(--mint);min-height:17px}.msg.error{color:var(--red)}
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,25px);opacity:0;transition:.25s;background:var(--mint);color:#04231c;padding:12px 17px;border-radius:99px;font-size:11px;font-weight:700;z-index:99}.toast.on{opacity:1;transform:translate(-50%,0)}
 /* chat */
@@ -334,10 +336,13 @@ body:before,.smoke{display:none!important}
   table td.addr:before{display:block;max-width:none;margin-bottom:6px}
   table select,table .btn,table button{max-width:100%}
 }
+/* messages: the reply bar is pinned to the bottom of the conversation card */
+.chat2{align-content:start;min-height:0}.conv2{min-height:460px}.messages2{flex:1 1 auto;max-height:none;min-height:280px}.reply2{margin-top:auto}
+a,button,input,select,textarea,label,[role=button],summary{touch-action:manipulation}
 </style>
 </head><body>
 <div class="smoke" aria-hidden="true"></div>
-<div id="login" class="login"><div class="login-card"><div class="brand" style="font-size:23px">DRIP<span>HOUSE</span></div><h1>Admin studio.</h1><p>Sign in with an authorised Driphouse administrator account to manage the store.</p><form id="loginForm"><input class="field" type="email" name="email" placeholder="Admin email" required><input class="field" type="password" name="password" placeholder="Password" required><button class="btn">Sign in securely</button><div id="loginMsg" class="msg"></div></form></div></div>
+<div id="login" class="login"><div class="login-card"><div class="brand" style="font-size:23px">DRIP<span>HOUSE</span></div><h1>Admin studio.</h1><p>Sign in with an authorised Driphouse administrator account to manage the store.</p><form id="loginForm"><input class="field" type="email" name="email" placeholder="Admin email" required><div class="pw"><input class="field" id="adminPw" type="password" name="password" placeholder="Password" autocomplete="current-password" required><button type="button" class="eyeb" id="pwEye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="lrow"><label class="rem"><input type="checkbox" name="remember" checked> Remember me</label><button type="button" class="linkb" id="forgotBtn">Forgot password?</button></div><button class="btn">Sign in securely</button><div id="loginMsg" class="msg" role="status"></div></form><form id="resetForm" class="hidden"><h1 style="font-size:20px;margin:0">Choose a new password</h1><div class="pw"><input class="field" id="newPw" type="password" placeholder="New password (8+ characters)" autocomplete="new-password" required minlength="8"><button type="button" class="eyeb" data-eye="newPw" aria-label="Show password"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><input class="field" id="newPw2" type="password" placeholder="Repeat the new password" autocomplete="new-password" required minlength="8"><button class="btn">Save new password</button><div id="resetMsg" class="msg" role="status"></div></form></div></div>
 <div id="app" class="shell hidden">
 <aside class="rail"><div class="mark">D</div>
 <nav id="nav">
@@ -752,7 +757,24 @@ $('#reviewsContent').addEventListener('click',async e=>{
   toast('Review deleted');await (activeReviewProduct==='*'?openAllReviews():openProductReviews(activeReviewProduct));
  }
 });
-$('#loginForm').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target);msg('#loginMsg','Checking account…');let {data,error}=await db.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error){msg('#loginMsg',error.message,true);return}if(!await checkAdmin(data.user)){await db.auth.signOut();msg('#loginMsg','This account does not have administrator access.',true);return}showApp()};
+$('#loginForm').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target);msg('#loginMsg','Checking account…');let {data,error}=await db.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error){msg('#loginMsg',error.message,true);return}if(!await checkAdmin(data.user)){await db.auth.signOut();msg('#loginMsg','This account does not have administrator access.',true);return}
+ /* remember me: unticked = signed out when the browser is closed */
+ try{localStorage.setItem('dh_admin_remember',f.get('remember')?'1':'0');sessionStorage.setItem('dh_admin_alive','1')}catch(x){}
+ showApp()};
+$('#pwEye').onclick=()=>{const i=$('#adminPw'),on=i.type==='password';i.type=on?'text':'password';$('#pwEye').setAttribute('aria-pressed',on);$('#pwEye').setAttribute('aria-label',on?'Hide password':'Show password')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-eye]');if(b){const i=document.getElementById(b.dataset.eye);i.type=i.type==='password'?'text':'password';b.setAttribute('aria-pressed',i.type==='text')}});
+/* forgot password: a reset link goes to the email; the message is the same for any address */
+$('#forgotBtn').onclick=async()=>{const email=String(new FormData($('#loginForm')).get('email')||'').trim();if(!email){msg('#loginMsg','Type your admin email above first, then tap "Forgot password?".',true);return}msg('#loginMsg','Sending…');const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});msg('#loginMsg',error&&/rate|seconds/i.test(error.message)?'Please wait a minute before asking again.':'If this email belongs to an administrator, a reset link has been sent. Check your inbox.',!!(error&&/rate|seconds/i.test(error.message)))};
+/* coming back from the reset link */
+const RECOVERING=/type=recovery/.test(location.hash);
+db.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'||RECOVERING){$('#loginForm').classList.add('hidden');$('#resetForm').classList.remove('hidden')}});
+$('#resetForm').onsubmit=async e=>{e.preventDefault();const p1=$('#newPw').value;if(p1.length<8)return msg('#resetMsg','Use at least 8 characters.',true);if(p1!==$('#newPw2').value)return msg('#resetMsg','The two passwords do not match.',true);const {error}=await db.auth.updateUser({password:p1});if(error)return msg('#resetMsg',error.message,true);await db.auth.signOut();history.replaceState(null,'',location.pathname);$('#resetForm').classList.add('hidden');$('#loginForm').classList.remove('hidden');msg('#loginMsg','Password changed. Sign in with the new password.')};
+(function(){const tip=document.createElement('div');tip.id='railTip';document.body.appendChild(tip);
+ const show=el=>{tip.textContent=el.dataset.tip;tip.classList.add('on');const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,rail=document.querySelector('.rail'),bottom=rail&&getComputedStyle(rail).flexDirection==='row';
+  if(bottom){tip.style.left=Math.min(innerWidth-w-8,Math.max(8,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-10)+'px'}else{tip.style.left=(r.right+10)+'px';tip.style.top=Math.max(8,r.top+r.height/2-h/2)+'px'}};
+ const hide=()=>tip.classList.remove('on');
+ document.addEventListener('mouseover',e=>{const el=e.target.closest('.ri[data-tip]');if(el)show(el)});document.addEventListener('mouseout',e=>{if(e.target.closest('.ri[data-tip]'))hide()});
+ document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('.ri[data-tip]');if(el)show(el)});document.addEventListener('focusout',hide);document.addEventListener('scroll',hide,true);document.addEventListener('click',hide)})();
 $('#logoutBtn').onclick=async()=>{await db.auth.signOut();me=null;$('#app').classList.add('hidden');$('#login').classList.remove('hidden')};
 $('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-view]');if(b){setView(b.dataset.view);setTimeout(refreshReviewBadge,800)}});
 $('#content').addEventListener('click',async e=>{
@@ -828,7 +850,7 @@ $('#content').addEventListener('submit',async e=>{
  toast('Offer saved');await loadAll();render();
 });
 
-db.auth.getSession().then(async({data})=>{if(data.session?.user&&await checkAdmin(data.session.user))showApp()});
+db.auth.getSession().then(async({data})=>{if(/type=recovery/.test(location.hash))return;if(data.session&&localStorage.getItem('dh_admin_remember')==='0'&&!sessionStorage.getItem('dh_admin_alive')){await db.auth.signOut();return}if(data.session?.user&&await checkAdmin(data.session.user))showApp()});
 </script><script>
 /* number fields: custom up/down buttons (native spinners are hidden in the Add Product form) */
 document.addEventListener('click',function(e){

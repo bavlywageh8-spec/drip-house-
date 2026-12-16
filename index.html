@@ -28,7 +28,7 @@ header{height:82px;position:sticky;top:0;z-index:20;background:#070b0cbd;backdro
 .community-review-card{width:min(720px,100%);max-height:90vh;overflow:auto;background:#0c1514;border:1px solid #65f2d044;border-radius:24px;padding:24px;box-shadow:0 30px 90px #000a}.community-review-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}.community-review-head h3{margin:0;color:var(--white);font:600 24px "Space Grotesk"}.community-review-head p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.5}.community-review-list{display:grid;gap:10px;margin:16px 0 20px}.community-review-actions{display:flex;justify-content:flex-end;gap:10px;margin:10px 0}.community-review-actions button{border:1px solid #65f2d044;border-radius:999px;background:#101d1c;color:var(--mint);padding:10px 15px;font-weight:700;cursor:pointer}.community-review-actions button.primary{background:var(--mint);color:#06221b}.community-review-form{margin-top:16px}.community-review-form select{width:100%;background:#08100f;color:var(--white);border:1px solid #65f2d02b;border-radius:10px;padding:11px 12px;font:inherit}.community-review-form[hidden]{display:none}
 @media(max-width:760px){.featured-review-grid{grid-template-columns:1fr}}
 @media(min-width:621px) and (max-width:900px){.featured-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.review-band{align-items:flex-start;flex-direction:column;padding:17px}.review-band-rating{flex-wrap:wrap;gap:8px}.review-band-actions{width:100%;flex-direction:column}.review-band-actions button{width:100%}.community-review-card{padding:18px}.footer-legal{align-items:flex-start;flex-direction:column}}
+@media(max-width:620px){.review-band{align-items:flex-start;flex-direction:column;padding:17px}.review-band-rating{flex-wrap:wrap;gap:8px}.review-band-actions{width:100%;flex-direction:column}.review-band-actions button{width:100%}.community-review-card{padding:18px}.footer-legal{align-items:center;flex-direction:column;text-align:center}.footer-legal .review-legal{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:0 auto}.footer-legal .review-legal button{min-height:44px}}
 footer{border-top:1px solid var(--line);padding:55px 0 28px}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}.footer-grid p,.footer-grid a{color:var(--muted);font-size:12px;line-height:2}.footer-grid h4{font:600 14px "Space Grotesk"}.copyright{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;color:#637472;font-size:10px;display:flex;justify-content:space-between}
 .drawer-backdrop{position:fixed;inset:0;background:#0009;opacity:0;pointer-events:none;transition:.3s;z-index:50}.drawer-backdrop.on{opacity:1;pointer-events:auto}.drawer{position:fixed;right:0;top:0;height:100dvh;width:min(440px,100%);background:#0c1415;border-left:1px solid var(--line);z-index:51;transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);padding:25px;display:flex;flex-direction:column}.drawer.on{transform:none}.drawer-head{display:flex;justify-content:space-between;align-items:center}.drawer-head h3{font:600 23px "Space Grotesk"}.close{background:none;border:0;color:white;font-size:26px}.cart-items{overflow:auto;flex:1;margin:15px 0}.cart-row{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}.cart-thumb{width:65px;height:70px;border-radius:12px;background:#152122;display:grid;place-items:center;color:var(--mint)}.cart-row h4{margin:3px 0 7px;font-size:13px}.cart-row small{color:var(--muted)}.qty{display:flex;align-items:center;gap:10px;margin-top:8px}.qty button{border:1px solid var(--line);background:#111d1e;color:white;border-radius:50%;width:25px;height:25px}.cart-total{border-top:1px solid var(--line);padding-top:18px}.cart-total div{display:flex;justify-content:space-between;margin-bottom:14px}.checkout{width:100%;border:0;border-radius:99px;background:var(--mint);color:#06221b;padding:15px;font-weight:700}
 .modal{position:fixed;inset:0;background:#000b;z-index:70;display:none;place-items:center;padding:20px}.modal.on{display:grid}.modal-card{width:min(430px,100%);background:#10191a;border:1px solid var(--line);border-radius:22px;padding:26px}.modal-card h3{font:600 24px "Space Grotesk"}.modal-card p{color:var(--muted);font-size:13px;line-height:1.7}.field{width:100%;padding:13px 14px;margin:7px 0;border:1px solid var(--line);border-radius:12px;background:#091011;color:white}.field:focus{outline:1px solid var(--mint);border-color:var(--mint)}.notice{font-size:12px;color:var(--mint);min-height:18px;margin-top:10px}
@@ -1168,11 +1168,26 @@ body{font-variant-emoji:text}
 <style>
 /* the four category pictures already carry their own title and arrow */
 #categories .category-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-#categories .category.imgonly{display:block;height:auto!important;min-height:0!important;aspect-ratio:4/3;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:16px;overflow:hidden;position:relative;grid-column:auto!important}
+#categories .category.imgonly{display:block;height:auto!important;min-height:0!important;aspect-ratio:3/2;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:16px;overflow:hidden;position:relative;grid-column:auto!important}
 #categories .category.imgonly:before,#categories .category.imgonly:after{display:none!important}
-#categories .category.imgonly img{position:static!important;display:block;width:100%!important;height:100%!important;object-fit:contain!important;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .3s}
+#categories .category.imgonly img{position:static!important;display:block;width:100%!important;height:100%!important;object-fit:cover!important;pointer-events:none;-webkit-user-drag:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .3s}
 #categories .category.imgonly:hover img{transform:scale(1.04);filter:brightness(1.08)}
 @media(max-width:900px){#categories .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.site-search{position:relative}
+#searchSuggest{position:absolute;top:calc(100% + 8px);inset-inline:0;min-width:300px;background:#071110;border:1px solid #1b3a37;border-radius:14px;padding:6px;z-index:60;box-shadow:0 18px 40px #000a}
+#searchSuggest[hidden]{display:none}
+#searchSuggest a{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:8px;border-radius:10px;color:#f4fbf9;min-height:52px}
+#searchSuggest a:hover,#searchSuggest a:focus{background:#0c2420}
+#searchSuggest .si{width:44px;height:44px;border-radius:8px;background:#0a1110;display:grid;place-items:center;overflow:hidden}#searchSuggest .si img{width:100%;height:100%;object-fit:contain}
+#searchSuggest .sn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}#searchSuggest b{color:#68f2d2;font-size:13px;white-space:nowrap}
+@media(max-width:620px){#searchSuggest{position:fixed;top:70px;inset-inline:10px;min-width:0}}
+.product .btn-add.added,.product [data-add].added{background:#68f2d2!important;color:#02221b!important;border-color:#68f2d2!important;transition:background .25s,color .25s}
+footer .footer-legal{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center}
+footer .footer-legal .review-legal{display:flex!important;justify-content:center!important;gap:24px;flex-wrap:wrap;width:100%;margin:6px auto 0}
+a,button,input,select,textarea,label,[role=button],summary{touch-action:manipulation}
+html{-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body class="noise">
@@ -1377,7 +1392,7 @@ const findLine=(id,v)=>cart.find(c=>lineKey(c.id,c.v)===lineKey(id,v));
 /* ================= PRODUCTS ================= */
 function productCard(p,extraClass=''){
   const img=p.image_url||fallbackProductImage(p),out=Number(p.stock)<=0,dc=Number(p.discount_percent)||0;
-  return `<article class="product ${extraClass} ${out?'soldout':''}" data-product="${safe(p.id)}" tabindex="0" aria-label="${safe(p.name)}"><div class="product-img"><div class="product-image-frame"><span class="tag${isNewItem(p)?' is-new':''}">${isNewItem(p)?t('newtag'):safe(catLabel(p.category))}</span>${out?`<span class="p-badge sold">${t('sold_out')}</span>`:dc>0?`<span class="p-badge off">-${dc}%</span>`:''}${img?`<img src="${safe(img)}" alt="${safe(p.name)}" loading="lazy" onerror="this.remove()">`:device()}<button type="button" class="product-quick-view" data-quick-view="${safe(p.id)}">${t('quick_view')}</button></div><div class="product-rating" data-product-rating="${safe(p.id)}"></div></div><div class="product-info"><small>${safe(catLabel(p.category))}</small><h3>${safe(p.name)}</h3><div class="product-bottom"><span class="price ${dc>0&&!out?'sale':''}">${dc>0?`<del>${money(p.price)}</del>`:''}<span class="now">${money(price(p))}</span></span></div><div class="product-actions"><button type="button" class="product-add-cart" data-add="${safe(p.id)}" ${out?'disabled':''}><span>${t('add_cart')}</span></button></div></div></article>`;
+  return `<article class="product ${extraClass} ${out?'soldout':''}" data-product="${safe(p.id)}" tabindex="0" aria-label="${safe(p.name)}"><div class="product-img"><div class="product-image-frame">${isNewItem(p)?`<span class="tag is-new">${t('newtag')}</span>`:''}${out?`<span class="p-badge sold">${t('sold_out')}</span>`:dc>0?`<span class="p-badge off">-${dc}%</span>`:''}${img?`<img src="${safe(img)}" alt="${safe(p.name)}" loading="lazy" onerror="this.remove()">`:device()}<button type="button" class="product-quick-view" data-quick-view="${safe(p.id)}">${t('quick_view')}</button></div><div class="product-rating" data-product-rating="${safe(p.id)}"></div></div><div class="product-info"><small>${safe(catLabel(p.category))}</small><h3>${safe(p.name)}</h3><div class="product-bottom"><span class="price ${dc>0&&!out?'sale':''}">${dc>0?`<del>${money(p.price)}</del>`:''}<span class="now">${money(price(p))}</span></span></div><div class="product-actions"><button type="button" class="product-add-cart" data-add="${safe(p.id)}" ${out?'disabled':''}><span>${t('add_cart')}</span></button></div></div></article>`;
 }
 function renderProducts(){
   const q=($('#siteSearch')?.value||'').trim().toLowerCase();
@@ -1565,8 +1580,6 @@ async function loadProducts(){
 }
 
 /* ================= CART ================= */
-/* the product picture flies into the cart button */
-function flyToCart(img){if(!img||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const a=img.getBoundingClientRect(),c=$('#cartBtn').getBoundingClientRect();if(!a.width||!c.width)return;const g=img.cloneNode();g.removeAttribute('id');g.removeAttribute('loading');Object.assign(g.style,{position:'fixed',left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',objectFit:'contain',zIndex:9999,pointerEvents:'none',borderRadius:'16px',transition:'all .8s cubic-bezier(.5,0,.75,.4)',opacity:'.95',margin:0,maxWidth:'none',maxHeight:'none'});document.body.appendChild(g);requestAnimationFrame(()=>requestAnimationFrame(()=>Object.assign(g.style,{left:(c.left+c.width/2-14)+'px',top:(c.top+c.height/2-14)+'px',width:'28px',height:'28px',opacity:'.15'})));setTimeout(()=>g.remove(),840)}
 function saveCart(){localStorage.setItem('driphouse_cart',JSON.stringify(cart));renderCart();const b=$('#cartBtn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
 /* Delivery fee (EGP) is set from the admin page (Products > Delivery fee). 0 = free delivery. */
 let DELIVERY_FEE=Number(localStorage.getItem('dh_delivery_fee'))||0;
@@ -1651,7 +1664,7 @@ Object.assign(I,{
 Object.assign(I,{
   cp_back:['Back to categories','العودة إلى الأقسام'],cp_filter:['Filter','تصفية'],cp_stock:['In stock','متوفر'],cp_sale:['On sale','عليه خصم'],cp_clear:['Clear filters','مسح التصفية'],cp_all_brands:['All brands','كل العلامات التجارية'],
   cp_featured:['Featured','مميز'],cp_relevant:['Most relevant','الأكثر صلة'],cp_best:['Best selling','الأكثر مبيعاً'],cp_low:['Price, low to high','السعر من الأقل للأعلى'],cp_high:['Price, high to low','السعر من الأعلى للأقل'],cp_old:['Date, old to new','من الأقدم للأحدث'],cp_new:['Date, new to old','من الأحدث للأقدم'],
-  cp_title_pods:['Pod Systems in Egypt — Refillable Pod Vape Devices','أجهزة البود في مصر — أجهزة فيب بود قابلة لإعادة التعبئة'],cp_title_eliquid:['E-liquids in Egypt — Explore the Collection','السوائل الإلكترونية في مصر — اكتشف المجموعة'],cp_title_disposables:['Disposable Vapes in Egypt — Explore the Collection','الفيب للاستخدام الواحد في مصر — اكتشف المجموعة'],cp_title_accessories:['Vape Accessories in Egypt — Explore the Collection','إكسسوارات الفيب في مصر — اكتشف المجموعة']
+  cp_title_pods:['Pod Systems in Egypt — Refillable Pod Vape Devices','أجهزة البود في مصر — أجهزة فيب بود قابلة لإعادة التعبئة'],cp_title_eliquid:['E-liquids in Egypt — Explore the Collection','السوائل الإلكترونية في مصر — اكتشف المجموعة'],cp_title_disposables:['Disposable Vapes in Egypt — Explore the Collection','الفيب للاستخدام الواحد في مصر — اكتشف المجموعة'],cp_title_accessories:['Vape Accessories in Egypt — Explore the Collection','إكسسوارات الفيب في مصر — اكتشف المجموعة'],cp_title_coils:['Coils & Accessories in Egypt — Explore the Collection','الكويلات والإكسسوارات في مصر — اكتشف المجموعة']
 });
 let activeCategoryPage=null,categoryPageBrand='',categoryPageSort='relevant';
 let categoryPageFilters={availability:[],product_type:[],brand:[],flavors:[],ice_level:[],nicotine_strength:[],draw_type:[],minPrice:'',maxPrice:''};
@@ -1727,7 +1740,7 @@ function renderCategoryPage(){
   updateProductReviewStats(approvedReviewsCache);
 }
 function openCategoryPage(key,push=true){
-  if(!['pods','eliquid','disposables','accessories'].includes(key))return;
+  if(!['pods','eliquid','disposables','coils'].includes(key))return;
   activeCategoryPage=key;categoryPageBrand='';categoryPageSort='relevant';
   categoryPageFilters={availability:[],product_type:[],brand:[],flavors:[],ice_level:[],nicotine_strength:[],draw_type:[],minPrice:'',maxPrice:''};
   $('#categoryPageFilters').classList.remove('open');$('#categoryPageFilter').setAttribute('aria-expanded','false');
@@ -1756,7 +1769,7 @@ document.addEventListener('click',e=>{
   const fv=e.target.closest('[data-fav]');if(fv){const id=String(fv.dataset.fav),i=favs.indexOf(id);i<0?favs.push(id):favs.splice(i,1);try{localStorage.setItem('dh_favs',JSON.stringify(favs))}catch(er){}fv.classList.toggle('on',i<0);return}
   const quickView=e.target.closest('[data-quick-view]');if(quickView){openProduct(quickView.dataset.quickView);return}
   const card=e.target.closest('[data-product]');if(card&&!e.target.closest('[data-add]')){openProduct(card.dataset.product);return}
-  let b=e.target.closest('[data-add]');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');const id=b.dataset.add,p=products.find(y=>String(y.id)===String(id));if(!p||Number(p.stock)<=0)return;const vs=variantsOf(p);if(vs.length||optionsOf(p).length){openProduct(id);toast(t('pick_colour'));return}const x=findLine(id,'');x?x.qty++:cart.push({id,qty:1});saveCart();toast(t('added'));flyToCart(b.closest('[data-product]')?.querySelector('img'));return}
+  let b=e.target.closest('[data-add]');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');const id=b.dataset.add,p=products.find(y=>String(y.id)===String(id));if(!p||Number(p.stock)<=0)return;const vs=variantsOf(p);if(vs.length||optionsOf(p).length){openProduct(id);toast(t('pick_colour'));return}const x=findLine(id,'');x?x.qty++:cart.push({id,qty:1});saveCart();{const sp=b.querySelector('span');if(sp&&!b.dataset.busy){b.dataset.busy='1';const old=sp.textContent;sp.textContent='✓ '+t('added');b.classList.add('added');setTimeout(()=>{sp.textContent=old;b.classList.remove('added');delete b.dataset.busy},1300)}}return}
   b=e.target.closest('[data-qty]');if(b){const x=cart.find(c=>lineKey(c.id,c.v)===b.dataset.qty);if(x){x.qty+=Number(b.dataset.step);if(x.qty<=0)cart=cart.filter(c=>c!==x);saveCart()}return}
   b=e.target.closest('[data-remove]');if(b){cart=cart.filter(c=>lineKey(c.id,c.v)!==b.dataset.remove);saveCart();return}
   b=e.target.closest('.category[data-category]');if(b){e.preventDefault();openCategoryPage(b.dataset.category);return}
@@ -2590,11 +2603,18 @@ applyLang();
 <script>
 /* product cards open the product page (product.html) instead of the pop-up */
 openProduct=function(id){location.href='product.html?id='+encodeURIComponent(id)};
-/* remember what the customer searches for, so "You may also like" can use it */
-(function(){const el=document.getElementById('siteSearch');let tm;
-const save=()=>{const q=el.value.trim().toLowerCase();if(q.length<2)return;try{if(loggedIn())db.from('user_searches').insert({term:q.slice(0,80)}).then(()=>{},()=>{})}catch(e){}let a=[];try{a=JSON.parse(localStorage.getItem('dh_searches')||'[]')}catch(e){}a=[q,...a.filter(x=>x!==q)].slice(0,8);try{localStorage.setItem('dh_searches',JSON.stringify(a))}catch(e){}};
-el.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(save,1200)});el.addEventListener('change',save);
-const q=sessionStorage.getItem('dh_q');if(q!==null){sessionStorage.removeItem('dh_q');el.value=q;setTimeout(()=>{renderProducts();goTo('shop')},900)}})();
+/* search bar: suggestions while typing, Enter or a tap opens the product; only real searches are remembered */
+(function(){const el=document.getElementById('siteSearch'),wrap=el.closest('.site-search'),box=document.createElement('div');box.id='searchSuggest';box.hidden=true;wrap.appendChild(box);
+const norm=x=>String(x||'').toLowerCase().trim();
+const matches=q=>{q=norm(q);if(q.length<2)return[];return products.map(p=>{const n=norm(p.name);let sc=0;if(n===q)sc=5;else if(n.startsWith(q))sc=4;else if(n.includes(q))sc=3;else if(norm([p.brand,p.category,catLabel(p.category),p.product_type].join(' ')).includes(q))sc=1;else if(norm(p.description).includes(q))sc=.5;return{p,sc}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc||(Number(b.p.stock)>0)-(Number(a.p.stock)>0)).map(x=>x.p)};
+const remember=q=>{q=norm(q);if(q.length<3)return;try{if(loggedIn())db.from('user_searches').insert({term:q.slice(0,80)}).then(()=>{},()=>{})}catch(e){}let a=[];try{a=JSON.parse(localStorage.getItem('dh_searches')||'[]')}catch(e){}a=[q,...a.filter(x=>x!==q)].slice(0,8);try{localStorage.setItem('dh_searches',JSON.stringify(a))}catch(e){}};
+const open=p=>{remember(el.value);location.href='product.html?id='+encodeURIComponent(p.id)};
+const fp=p=>Number(p.price)*(1-(Number(p.discount_percent)||0)/100);
+el.addEventListener('input',()=>{const m=matches(el.value).slice(0,6);if(!m.length){box.hidden=true;return}box.innerHTML=m.map(p=>`<a href="product.html?id=${encodeURIComponent(p.id)}" data-sid="${safe(p.id)}"><span class="si">${p.image_url?`<img src="${safe(p.image_url)}" alt="" loading="lazy">`:''}</span><span class="sn">${safe(p.name)}</span><b>L.E ${Number(fp(p).toFixed(2))}</b></a>`).join('');box.hidden=false});
+el.addEventListener('keydown',e=>{if(e.key==='Enter'){const m=matches(el.value);if(m.length){e.preventDefault();open(m[0])}}else if(e.key==='Escape')box.hidden=true});
+box.addEventListener('click',e=>{const a=e.target.closest('[data-sid]');if(a){e.preventDefault();open({id:a.dataset.sid})}});
+document.addEventListener('click',e=>{if(!wrap.contains(e.target))box.hidden=true});
+const q=sessionStorage.getItem('dh_q');if(q!==null){sessionStorage.removeItem('dh_q');el.value=q;setTimeout(()=>{const m=matches(q);if(m.length)open(m[0]);else{renderProducts();goTo('shop')}},900)}})();
 </script>
 <script>
 /* extra choices set in the admin page (e.g. pod resistance): {label, values[]} */
