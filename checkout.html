@@ -47,7 +47,6 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #070d0d inset;-webkit-text
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.sum{position:static;order:-1}.two{grid-template-columns:minmax(0,1fr)}}
 @media (hover:none) and (pointer:coarse){input,select{font-size:16px!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-a,button,input,select,textarea,label,[role=button],summary{touch-action:manipulation}
 </style></head><body>
 <header><div class="wrap"><a class="brand" href="index.html">DRIP<span>HOUSE</span></a><button class="pill" id="lang"></button><button class="pill" data-cart-open><span><span data-t="cart"></span> (<span data-cart-count>0</span>)</span></button></div></header>
 <main class="wrap" id="app">
@@ -69,12 +68,13 @@ a,button,input,select,textarea,label,[role=button],summary{touch-action:manipula
 <p class="note" data-t="terms"></p></form>
 <aside class="sum"><div class="card"><h2 data-t="summary"></h2><div id="lines"></div>
 <div class="promo"><span class="f"><input id="pc" data-ph="promo" autocomplete="off"></span><button type="button" class="btn" id="pa" data-t="apply"></button></div><div class="pm" id="pmsg"></div>
-<div class="sr"><span data-t="subtotal"></span><b id="s1"></b></div><div class="sr" id="dr" hidden><span data-t="discount"></span><b id="s2"></b></div><div class="sr"><span><span data-t="deliveryfee"></span> <small id="gn"></small></span><b id="s3"></b></div><div class="sr t"><span data-t="total"></span><b id="s4"></b></div>
+<div class="sr"><span data-t="subtotal"></span><b id="s1"></b></div><div class="sr" id="wr" style="display:none"><span></span><b id="wra"></b></div><div class="sr" id="dr" hidden><span data-t="discount"></span><b id="s2"></b></div><div class="sr"><span><span data-t="deliveryfee"></span> <small id="gn"></small></span><b id="s3"></b></div><div class="sr t"><span data-t="total"></span><b id="s4"></b></div>
 <button class="btn fill place" id="place" form="of"><span class="tr" aria-hidden="true">🚚</span><span class="lb" data-t="place"></span></button><p class="note" data-t="cashnote"></p></div></aside></div></div>
 <div id="empty" hidden class="card done"><h2 data-t="emptyh"></h2><div class="acts"><a class="btn fill" href="index.html#shop" data-t="shopnow"></a></div></div>
 <div id="success" hidden class="card done"><div class="ck">✓</div><h2 data-t="okh"></h2><p id="okp"></p><div class="acts"><a class="btn fill" href="profile.html" data-t="track"></a><a class="btn" href="index.html#shop" data-t="more"></a></div></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="driphouse-welcome.js"></script>
 <script src="shared.js"></script>
 <script>
 const db=window.supabase.createClient('https://lmjiujxxzgctlstfbupg.supabase.co','sb_publishable_wDrf2l81_YbJRa7YYLIzZA_-yvIuOVw');
@@ -99,12 +99,13 @@ function summary(){
   const c=cartLoad(),sub=c.reduce((s,l)=>{const p=products.find(x=>String(x.id)===String(l.id));return s+(p?price(p)*l.qty:0)},0);
   $('#lines').innerHTML=c.map(l=>{const p=products.find(x=>String(x.id)===String(l.id));if(!p)return'';let vs=p.variants;if(typeof vs==='string'){try{vs=JSON.parse(vs)}catch{vs=[]}}const vr=l.v&&Array.isArray(vs)?vs.find(z=>z&&z.name===String(l.v).split(' / ')[0]):null,im=(vr&&vr.image_url)||p.image_url;
     return `<div class="line"><div class="th">${im?`<img src="${esc(im)}" alt="">`:''}</div><div><b>${esc(p.name)}</b>${l.v?`<small>${esc(l.v)}</small>`:''}<small>× ${l.qty}</small></div><b>${money(price(p)*l.qty)}</b></div>`}).join('');
-  const disc=promo?Math.min(promo.discount,sub):0,g=gov(),del=c.length&&g?feeFor(g):0;
+  const disc=promo?Math.min(promo.discount,sub):0,wd=(!promo&&window.DHWelcome)?DHWelcome.discountFor(sub):0,g=gov(),del=c.length&&g?feeFor(g):0;
   $('#s1').textContent=money(sub);$('#dr').hidden=!(disc>0);$('#s2').textContent='− '+money(disc);
-  $('#s3').textContent=!g?'—':del?money(del):t('free');$('#gn').textContent=g?'· '+(lang==='ar'?GOV_AR[g]:g):'';$('#s4').textContent=money(Math.max(0,sub-disc)+del);
+  $('#s3').textContent=!g?'—':del?money(del):t('free');$('#gn').textContent=g?'· '+(lang==='ar'?GOV_AR[g]:g):'';$('#s4').textContent=money(Math.max(0,sub-disc-wd)+del);window.DHWelcome&&DHWelcome.paintRow('wr','wra',wd,money);
   return sub;
 }
 async function checkPromo(code,sub){try{const {data,error}=await db.rpc('apply_promo',{p_code:code,p_subtotal:sub});if(error)throw error;return data||{valid:false}}catch(e){return{valid:false}}}
+window.addEventListener('dh-welcome',()=>summary());
 async function refresh(){
   const c=cartLoad();$('#empty').hidden=c.length>0||!$('#success').hidden;$('#main').hidden=!c.length||!user;
   if(!c.length){promo=null;return}
@@ -144,7 +145,7 @@ async function place(e){
     const map={BAD_PHONE:'ephone',BAD_NAME:'ename',BAD_GOV:'egov',BAD_CITY:'ecity',BAD_ADDRESS:'estreet'},k=Object.keys(map).find(x=>m.includes(x));
     console.error('create_order failed:',error);return warn([k?t(map[k]):t('fail')]);
   }
-  localStorage.setItem('driphouse_cart','[]');window.dispatchEvent(new CustomEvent('dh-cart'));promo=null;
+  localStorage.setItem('driphouse_cart','[]');window.dispatchEvent(new CustomEvent('dh-cart'));promo=null;window.DHWelcome&&setTimeout(()=>DHWelcome.refresh(),700);
   const id=String(res.id),n='#'+(id.length>10?id.replace(/-/g,'').slice(0,8).toUpperCase():id);
   $('#main').hidden=true;$('#empty').hidden=true;$('#success').hidden=false;$('#okp').textContent=t('okp').replace('{n}',n);window.scrollTo({top:0,behavior:'smooth'});
 }

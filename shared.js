@@ -34,11 +34,12 @@ const back=document.createElement('div');back.id='dhc-back';
 const box=document.createElement('aside');box.id='dhc';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
 document.body.append(back,box);
 async function render(){
-  const c=load(),ps=await ensure();let sub=0,n=0;
+  const c=load(),ps=await ensure();let sub=0,n=0;let wd=0;
   const rows=c.map(l=>{const p=ps.find(x=>String(x.id)===String(l.id));if(!p)return'';let vs=p.variants;if(typeof vs==='string'){try{vs=JSON.parse(vs)}catch{vs=[]}}
     const vr=l.v&&Array.isArray(vs)?vs.find(z=>z&&z.name===String(l.v).split(' / ')[0]):null,im=(vr&&vr.image_url)||p.image_url,line=unit(p)*l.qty;sub+=line;n+=l.qty;
     return `<div class="row"><div class="th">${im?`<img src="${esc(im)}" alt="">`:''}</div><div><b>${esc(p.name)}</b>${l.v?`<small>${esc(l.v)}</small>`:''}<small>${money(unit(p))}</small><div class="q"><button data-q="${esc(key(l))}" data-s="-1" aria-label="-">−</button><span>${l.qty}</span><button data-q="${esc(key(l))}" data-s="1" aria-label="+">+</button></div></div><div class="side"><b>${money(line)}</b><button class="rm" data-rm="${esc(key(l))}">${t('rm')}</button></div></div>`}).join('');
-  box.innerHTML=`<header><h3>${t('cart')} (${n})</h3><button class="x" data-close aria-label="${t('close')}">×</button></header><div class="body">${rows||`<div class="none">${t('empty')}</div>`}</div><footer>${rows?`<div class="tot"><span>${t('sub')}</span><b>${money(sub)}</b></div><small style="color:#8fa5a1">${t('note')}</small><a class="go" href="checkout.html">${t('go')}</a>`:''}<button class="more" data-close>${t('more')}</button></footer>`;
+  wd=window.DHWelcome?DHWelcome.discountFor(sub):0;
+  box.innerHTML=`<header><h3>${t('cart')} (${n})</h3><button class="x" data-close aria-label="${t('close')}">×</button></header><div class="body">${rows||`<div class="none">${t('empty')}</div>`}</div><footer>${rows?`<div class="tot"><span>${t('sub')}</span><b>${money(sub)}</b></div>${wd>0?`<div class="tot" style="font-size:14px;color:#68f2d2"><span>${DHWelcome.label()}</span><span>− ${money(wd)}</span></div><div class="tot"><span>${lang()==='ar'?'بعد الخصم':'After discount'}</span><b>${money(sub-wd)}</b></div>`:''}<small style="color:#8fa5a1">${t('note')}</small><a class="go" href="checkout.html">${t('go')}</a>`:''}<button class="more" data-close>${t('more')}</button></footer>`;
 }
 function open(){document.documentElement.dir=document.documentElement.dir||'ltr';back.classList.add('on');box.classList.add('on');render()}
 function close(){back.classList.remove('on');box.classList.remove('on')}
@@ -50,6 +51,7 @@ box.addEventListener('click',e=>{
   if(r){save(load().filter(x=>key(x)!==r.dataset.rm));render()}
 });
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cart-open]');if(b){e.preventDefault();open()}});
+window.addEventListener('dh-welcome',()=>{if(box.classList.contains('on'))render()});
 window.addEventListener('dh-cart',()=>{syncCount();if(box.classList.contains('on'))render()});
 window.addEventListener('storage',e=>{if(e.key==='driphouse_cart'){syncCount();if(box.classList.contains('on'))render()}});
 window.DHCart={open,close,refresh:()=>{syncCount();render()},count,save,load};
