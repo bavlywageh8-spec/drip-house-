@@ -1,0 +1,2 @@
+{"name":"driphouse-browser-tests","private":true,"type":"module","scripts":{"test":"node login.test.mjs"},
+ "devDependencies":{"@sparticuz/chromium":"^158.0.1","puppeteer-core":"^24.0.0","@supabase/supabase-js":"^2.45.0"}}

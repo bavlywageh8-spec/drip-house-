@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://lmjiujxxzgctlstfbupg.supabase.co wss://lmjiujxxzgctlstfbupg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#050a0a">
+<title>DRIPHOUSE · Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="session-guard.js"></script>
+<style>
+:root{--bg:#050a0a;--card:#0a1211;--card2:#0d1716;--line:#1b2f2d;--m:#68f2d2;--m2:#35d9b4;--tx:#f4fbf9;--mut:#8fa5a1;--bad:#ff6b5e;--field:#141e24}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;min-height:100%}
+body{background:radial-gradient(1200px 700px at 20% -10%,#0b2a25 0,transparent 60%),var(--bg);color:var(--tx);font:15px/1.5 "DM Sans",Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+[dir=rtl] body{font-family:Cairo,"DM Sans",system-ui,sans-serif}
+.shell{width:min(1080px,100%);display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--card);box-shadow:0 30px 90px #000a}
+.hero{position:relative;padding:28px 30px 30px;background:radial-gradient(520px 420px at 50% 38%,#0f4a40 0,#0a2622 45%,#07100f 80%);display:flex;flex-direction:column;min-height:620px;border-inline-end:1px solid var(--line);overflow:hidden}
+.brand{font:700 26px "Space Grotesk",sans-serif;letter-spacing:-.01em;text-decoration:none;color:var(--tx)}.brand span{color:var(--m)}
+.close{position:absolute;inset-block-start:22px;inset-inline-end:22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#07100fcc;color:var(--tx);font-size:22px;cursor:pointer;display:grid;place-items:center;text-decoration:none;z-index:6}
+.close:hover{border-color:var(--m);color:var(--m)}
+.stage{position:relative;flex:1;display:grid;place-items:center;margin:8px 0}
+.pedestal{position:absolute;bottom:2%;width:62%;height:26%;background:linear-gradient(180deg,#0b1615,#050909);border-radius:10px;box-shadow:0 -1px 0 #1f3a36 inset,0 24px 50px #000c;transform:perspective(500px) rotateX(18deg)}
+.robot{position:relative;width:min(300px,62%);aspect-ratio:var(--ar);margin-bottom:6%;--ex:0;--ey:0;--lid:0;z-index:2}
+.rbody{position:absolute;inset:0;z-index:1;animation:breathe 3.6s ease-in-out infinite;transform-origin:50% 100%;will-change:transform}
+.robot::before{content:"";position:absolute;inset:-14% -34%;z-index:0;background:radial-gradient(closest-side,var(--glow,transparent),transparent 72%);opacity:0;transition:opacity .25s;pointer-events:none}
+.robot::after{content:"";position:absolute;left:10%;right:10%;bottom:-2%;height:9%;z-index:0;background:radial-gradient(closest-side,#000d,transparent 72%);pointer-events:none}
+.robot[data-state=error]{--glow:#ff5a2a8c}.robot[data-state=success],.robot[data-state=register]{--glow:#68f2d28c}.robot[data-state=error]::before,.robot[data-state=success]::before,.robot[data-state=register]::before{opacity:1}
+.pose,.layer{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.pose{opacity:0;transition:opacity .2s}.pose.on{opacity:1;transition:none;z-index:2}
+.sock{position:absolute;overflow:hidden;clip-path:ellipse(49% 49% at 50% 50%)}
+.pup{position:absolute;max-width:none;transform:translate(calc(var(--ex)*var(--kx)*1%),calc(var(--ey)*var(--ky)*1%))}
+.lid{position:absolute;z-index:4;border-radius:50%;background:rgb(61,70,74);box-shadow:0 0 7px 5px rgb(61,70,74);transform-origin:50% 0;transform:scaleY(0);opacity:0;transition:transform .18s ease-in,opacity .18s}
+.lid svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;transition:opacity .18s .06s}
+.robot[data-state=password] .lid,.robot.blink .lid{transform:scaleY(1);opacity:1}
+.robot[data-state=password] .lid svg{opacity:1}
+.angry{opacity:0;z-index:5;transition:opacity .16s}.robot[data-state=error] .angry{opacity:1}
+.robot[data-state=error] .lid{opacity:0}
+.smoke{position:absolute;z-index:1;left:44%;top:-10%;width:32%;opacity:0;pointer-events:none}.smoke img{width:100%;display:block}
+.robot[data-state=error] .smoke{animation:smoke 2.4s ease-out infinite}
+.robot[data-state=error] .rbody{animation:shake .5s 1}
+.robot[data-state=success] .rbody,.robot[data-state=register] .rbody{animation:hop .8s ease-in-out infinite}
+.robot[data-state=loading] .rbody{animation:sway 1.8s ease-in-out infinite}
+.robot[data-state=helpful] .rbody{animation:tilt 2.4s ease-in-out infinite}
+.robot[data-wave] .arm{animation:wave .62s ease-in-out infinite alternate}
+@keyframes breathe{50%{transform:translateY(-5px)}}@keyframes hop{50%{transform:translateY(-16px)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}@keyframes tilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(-7.5deg) translateY(-3px)}}
+@keyframes wave{from{transform:rotate(-15deg)}to{transform:rotate(13deg)}}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+@keyframes smoke{0%{opacity:0;transform:translateY(14px) scale(.8)}25%{opacity:.85}100%{opacity:0;transform:translateY(-34px) scale(1.15)}}
+.bubble{position:absolute;z-index:7;inset-inline-end:-4%;top:2%;max-width:62%;padding:9px 14px;border-radius:16px;background:#0b1a18ee;border:1px solid #2a5a52;color:var(--tx);font:600 14px/1.35 "DM Sans",Cairo,sans-serif;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:0 8px 24px #0008}
+.bubble.on{opacity:1;transform:none}.bubble::after{content:"";position:absolute;bottom:-7px;inset-inline-start:22px;width:12px;height:12px;background:inherit;border:inherit;border-top:0;border-inline-start:0;transform:rotate(45deg)}
+.robot[data-state=error]~.bubble,.bubble.bad{border-color:#7a2f27;background:#240f0dee}
+.copy h1{margin:0 0 6px;font:700 clamp(26px,3.4vw,38px)/1.1 "Space Grotesk",Cairo,sans-serif;letter-spacing:-.02em}.copy p{margin:0;color:var(--mut);max-width:44ch}
+.chip{display:inline-flex;gap:8px;align-items:center;margin-top:14px;padding:7px 12px;border-radius:999px;border:1px solid #2a5a52;background:#0b2a25;color:var(--m);font-weight:600;font-size:13px}
+.panel{padding:34px 38px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.eyebrow{color:var(--m);font:600 12px "DM Sans",Cairo;letter-spacing:.14em;text-transform:uppercase}
+.lang{border:1px solid var(--line);background:none;color:var(--tx);border-radius:999px;padding:7px 14px;cursor:pointer;font-family:inherit;font-weight:600;font-size:13px;min-height:36px}.lang:hover{border-color:var(--m)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid var(--line);border-radius:999px;background:#07100f;margin-bottom:18px}
+.tabs button{border:0;border-radius:999px;min-height:44px;background:none;color:var(--mut);font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,var(--m),var(--m2));color:#03241d}
+h2{margin:0 0 4px;font:700 28px/1.15 "Space Grotesk",Cairo,sans-serif;letter-spacing:-.01em}.sub{color:var(--mut);margin:0 0 16px}
+form{display:grid;gap:14px}label.fld{display:grid;gap:6px;font-weight:600;font-size:14px}
+.in{position:relative}.in input{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--tx);padding:0 16px;font-family:inherit;font-size:16px;outline:0;transition:border-color .2s,box-shadow .2s}
+.in input::placeholder{color:#5d7370}.in input:focus{border-color:var(--m);box-shadow:0 0 0 3px #68f2d233}
+.in.bad input{border-color:var(--bad);box-shadow:0 0 0 3px #ff6b5e22}.in .eye{position:absolute;inset-inline-end:6px;top:50%;margin-top:-20px;width:40px;height:40px;border:0;background:none;color:var(--mut);cursor:pointer;border-radius:10px}.in .eye:hover{color:var(--m)}.in.pw input{padding-inline-end:48px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chk{display:flex;align-items:center;gap:9px;color:var(--mut);cursor:pointer;min-height:36px}.chk input{width:18px;height:18px;accent-color:var(--m)}
+.lnk{background:none;border:0;color:var(--m);cursor:pointer;font-family:inherit;font-weight:600;font-size:14px;padding:6px 0;text-decoration:none}.lnk:hover{text-decoration:underline}
+.btn{min-height:54px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--m),var(--m2));color:#03241d;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,filter .2s,opacity .2s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.985)}.btn[disabled]{opacity:.65;cursor:progress}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--tx)}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid #03241d55;border-top-color:#03241d;animation:rot .7s linear infinite;display:none}.btn.busy .spin{display:block}@keyframes rot{to{transform:rotate(360deg)}}
+.msg{min-height:0;border-radius:14px;padding:0;font-size:14px;line-height:1.5}.msg:not(:empty){padding:11px 14px}.msg.bad{background:#2a0e11;border:1px solid #6e2b27;color:#ffb4ad}.msg.ok{background:#0b2a25;border:1px solid #2a5a52;color:#9ff3e1}
+.fe{color:#ff9d94;font-size:13px;margin-top:-2px}
+.meter{height:5px;border-radius:5px;background:#16262a;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--bad);transition:width .25s,background .25s}
+.hint{color:var(--mut);font-size:13px;margin:0}.alt{color:var(--mut);margin-top:6px}
+.view[hidden]{display:none}.cartnote{margin-top:10px;font-size:13px;color:var(--mut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:900px){body{place-items:start center;padding:0}.shell{grid-template-columns:1fr;max-width:520px;overflow:visible;border-radius:0;border-inline:0;border-top:0;min-height:100vh}
+.hero{position:sticky;top:0;z-index:20;min-height:0;border-inline-end:0;border-bottom:1px solid var(--line);padding:max(12px,env(safe-area-inset-top)) 18px 10px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 8px;background:radial-gradient(420px 260px at 50% 60%,#0f4a40 0,#0a2622 50%,#07100f 90%)}
+.brand{font-size:20px}.close{inset-block-start:max(10px,env(safe-area-inset-top));inset-inline-end:14px;width:38px;height:38px;font-size:20px}
+.stage{flex:1 1 100%;min-height:0;height:min(31vh,230px);margin:4px 0 0}.robot{height:100%;width:auto;aspect-ratio:var(--ar);margin-bottom:3%}.pedestal{width:56%;height:22%}
+.bubble{inset-inline-end:2%;top:0;font-size:12.5px;max-width:52%;padding:7px 11px}.copy{display:none}
+.panel{padding:20px 20px 32px}}
+@media(max-height:560px) and (max-width:900px){.stage{height:150px}}
+@media (prefers-reduced-motion:reduce){.robot *,.robot{animation:none!important;transition-duration:0s!important}.btn,.in input{transition:none}}
+</style></head><body>
+<main class="shell" id="shell">
+  <section class="hero" aria-label="DRIPHOUSE">
+    <a class="brand" href="index.html" aria-label="DRIPHOUSE">DRIP<span>HOUSE</span></a>
+    <a class="close" id="closeBtn" href="index.html" data-aria="close" aria-label="Close">×</a>
+    <div class="stage">
+      <div class="pedestal"></div>
+      <div class="robot" id="robot" data-state="idle" role="img" data-aria="robotAlt" aria-label="DRIPHOUSE mascot"></div>
+      <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
+    </div>
+    <div class="copy"><h1 id="heroH"></h1><p id="heroP"></p><div class="chip" id="chip"></div></div>
+  </section>
+  <section class="panel">
+    <div class="top"><span class="eyebrow" id="eyebrow"></span><button class="lang" id="langBtn" type="button"></button></div>
+
+    <div class="view" id="vIn" hidden>
+      <h2 id="inH"></h2><p class="sub" id="inP"></p>
+      <div class="row" style="gap:12px"><a class="btn" id="goOn" href="index.html" style="flex:1;text-decoration:none"></a><button class="btn ghost" id="outBtn" type="button" style="flex:1"></button></div>
+    </div>
+
+    <div class="view" id="vAuth">
+      <div class="tabs" role="tablist"><button type="button" role="tab" id="tabIn" aria-selected="true"></button><button type="button" role="tab" id="tabUp" aria-selected="false"></button></div>
+
+      <form class="view" id="fIn" novalidate autocomplete="on">
+        <div><h2 id="loginH"></h2><p class="sub" id="loginP"></p></div>
+        <label class="fld"><span id="lEmail"></span><span class="in"><input id="inEmail" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" required></span></label>
+        <label class="fld"><span id="lPass"></span><span class="in pw"><input id="inPass" name="password" type="password" autocomplete="current-password" required><button type="button" class="eye" data-eye="inPass" aria-pressed="false">&#128065;</button></span></label>
+        <div class="row"><label class="chk"><input type="checkbox" id="remember" checked><span id="lRem"></span></label><button type="button" class="lnk" id="forgotBtn"></button></div>
+        <div class="msg" id="mIn" role="alert" aria-live="assertive"></div>
+        <button class="btn" id="bIn" type="submit"><span class="spin"></span><span id="bInT"></span></button>
+        <div class="alt"><span id="newHere"></span> <button type="button" class="lnk" id="toUp"></button></div>
+      </form>
+
+      <form class="view" id="fUp" novalidate hidden autocomplete="on">
+        <div><h2 id="upH"></h2><p class="sub" id="upP"></p></div>
+        <label class="fld"><span id="lName"></span><span class="in"><input id="upName" name="name" autocomplete="name" maxlength="80" required></span></label>
+        <label class="fld"><span id="lEmail2"></span><span class="in"><input id="upEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></span></label>
+        <label class="fld"><span id="lPass2"></span><span class="in pw"><input id="upPass" name="password" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" data-eye="upPass" aria-pressed="false">&#128065;</button></span><span class="meter" aria-hidden="true"><i id="meter"></i></span><span class="hint" id="pwHint"></span></label>
+        <label class="fld"><span id="lConf"></span><span class="in pw"><input id="upConf" name="confirm" type="password" autocomplete="new-password" required><button type="button" class="eye" data-eye="upConf" aria-pressed="false">&#128065;</button></span></label>
+        <div class="msg" id="mUp" role="alert" aria-live="assertive"></div>
+        <button class="btn" id="bUp" type="submit"><span class="spin"></span><span id="bUpT"></span></button>
+        <div class="alt"><span id="haveAcc"></span> <button type="button" class="lnk" id="toIn"></button></div>
+      </form>
+    </div>
+
+    <form class="view" id="fForgot" novalidate hidden>
+      <div><h2 id="fgH"></h2><p class="sub" id="fgP"></p></div>
+      <label class="fld"><span id="lEmail3"></span><span class="in"><input id="fgEmail" name="email" type="email" inputmode="email" autocomplete="email" required></span></label>
+      <div class="msg" id="mFg" role="alert" aria-live="assertive"></div>
+      <button class="btn" id="bFg" type="submit"><span class="spin"></span><span id="bFgT"></span></button>
+      <button type="button" class="lnk" id="fgBack" style="justify-self:start"></button>
+    </form>
+
+    <form class="view" id="fReset" novalidate hidden>
+      <div><h2 id="rsH"></h2><p class="sub" id="rsP"></p></div>
+      <label class="fld"><span id="lNew"></span><span class="in pw"><input id="rsPass" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" data-eye="rsPass" aria-pressed="false">&#128065;</button></span></label>
+      <label class="fld"><span id="lConf2"></span><span class="in pw"><input id="rsConf" type="password" autocomplete="new-password" required></span></label>
+      <div class="msg" id="mRs" role="alert" aria-live="assertive"></div>
+      <button class="btn" id="bRs" type="submit"><span class="spin"></span><span id="bRsT"></span></button>
+    </form>
+    <div class="cartnote" id="cartNote"></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){'use strict';
+const CFG={"w":494,"h":573,"shoulder":[380,345],"eyes":{"idle":{"L":{"pupil":[169,281,72,84],"sock":[183,295,44,56]},"R":{"pupil":[273,272,70,83],"sock":[287,286,42,55]}},"wave":{"L":{"pupil":[169,281,72,84],"sock":[183,295,44,56]},"R":{"pupil":[273,272,70,83],"sock":[287,286,42,55]}}},"lid":{"L":[159,278,77,90],"R":[277,270,72,88]},"screen":[61,70,74]};
+const SB_URL='https://lmjiujxxzgctlstfbupg.supabase.co',SB_KEY='sb_publishable_wDrf2l81_YbJRa7YYLIzZA_-yvIuOVw';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- i18n ---------------- */
+const L={en:{
+ eyebrow:'DRIPHOUSE ACCOUNT',heroH:'Elevate Your Drip!',heroP:"Join Egypt's vape community: exclusive drops, member rewards and fast delivery on your favourites.",chip:'5% welcome discount on your first order',
+ tabIn:'Log in',tabUp:'Sign up',loginH:'Welcome back, Legend!',loginP:'Sign in to track orders and unlock member deals.',lEmail:'Email address',lPass:'Password',lRem:'Remember me',forgot:'Forgot password?',bIn:'Sign In & Explore',newHere:'New here?',toUp:'Create account',
+ upH:'Join the club',upP:'Create your account and get 5% off your first order.',lName:'Full name',lPass2:'Password',lConf:'Confirm password',pwHint:'At least 8 characters, with letters and numbers.',bUp:'Create account',haveAcc:'Already a member?',toIn:'Log in',
+ fgH:'Reset your password',fgP:"Enter your email and we'll send you a reset link.",bFg:'Send reset link',back:'Back to log in',
+ rsH:'Choose a new password',rsP:'Pick a strong password you have not used before.',lNew:'New password',bRs:'Save new password',
+ inH:"You're signed in",inP:'Signed in as {e}.',goOn:'Continue',out:'Sign out',closeA:'Close',robotAlt:'The DRIPHOUSE vape-pod mascot',show:'Show password',hide:'Hide password',
+ cart:'Your cart is saved ({n} items). Sign in to continue to checkout.',
+ bub:{greet:'Hi!',register:"Let's get you started!",loading:'Just a second...',helpful:"Don't worry, I'll help you!",error:"Oops! That's not right. Try again!",password:"I'm not looking!",successIn:"You're in! Welcome back!",successUp:'Welcome aboard! Check your email to verify.',successRs:'All set! Password updated.',mailSent:'Check your inbox!'},
+ e:{email:'Enter a valid email address.',pass:'Enter your password.',name:'Enter your full name (at least 3 letters).',weak:'Use at least 8 characters with letters and numbers.',match:'The two passwords do not match.',
+  creds:'Incorrect email or password. Please try again.',unconf:'Please verify your email first. We can send the link again.',resend:'Resend verification email',dup:'This email is already registered. Try logging in, or reset your password.',
+  rate:'Too many attempts. Please wait a minute and try again.',net:'Network problem. Check your connection and try again.',generic:'Something went wrong. Please try again.',weakSrv:'That password is too weak or was found in a data breach. Choose a stronger one.'},
+ m:{verify:'Account created! We sent a verification link to {e}. Open it to activate your account.',reset:'If an account exists for that email, a reset link is on its way. Check your inbox.',resent:'Verification email sent again.',verified:'Email verified. Welcome to DRIPHOUSE!',rsok:'Password updated. Redirecting...'}
+},ar:{
+ eyebrow:'حساب DRIPHOUSE',heroH:'ارفع مستوى الدريب!',heroP:'انضم لأكبر مجتمع فيب في مصر: عروض حصرية ومكافآت للأعضاء وتوصيل سريع لمنتجاتك المفضلة.',chip:'خصم ترحيب 5% على أول طلب',
+ tabIn:'تسجيل الدخول',tabUp:'حساب جديد',loginH:'نورتنا يا بطل!',loginP:'سجّل دخولك لتتابع طلباتك وتستفيد من عروض الأعضاء.',lEmail:'البريد الإلكتروني',lPass:'كلمة المرور',lRem:'تذكرني',forgot:'نسيت كلمة المرور؟',bIn:'دخول واستكشاف',newHere:'جديد هنا؟',toUp:'إنشاء حساب',
+ upH:'انضم للنادي',upP:'أنشئ حسابك واحصل على خصم 5% على أول طلب.',lName:'الاسم بالكامل',lPass2:'كلمة المرور',lConf:'تأكيد كلمة المرور',pwHint:'8 أحرف على الأقل بحروف وأرقام.',bUp:'إنشاء الحساب',haveAcc:'عضو بالفعل؟',toIn:'تسجيل الدخول',
+ fgH:'استعادة كلمة المرور',fgP:'اكتب بريدك الإلكتروني وهنبعتلك رابط إعادة التعيين.',bFg:'إرسال الرابط',back:'الرجوع لتسجيل الدخول',
+ rsH:'اختر كلمة مرور جديدة',rsP:'اختر كلمة مرور قوية لم تستخدمها من قبل.',lNew:'كلمة المرور الجديدة',bRs:'حفظ كلمة المرور',
+ inH:'أنت مسجّل دخولك',inP:'مسجّل بالبريد {e}.',goOn:'متابعة',out:'تسجيل الخروج',closeA:'إغلاق',robotAlt:'تميمة DRIPHOUSE',show:'إظهار كلمة المرور',hide:'إخفاء كلمة المرور',
+ cart:'سلتك محفوظة ({n} منتجات). سجّل دخولك لإكمال الطلب.',
+ bub:{greet:'مرحبا',register:'يلا نعملك حساب!',loading:'ثانية واحدة...',helpful:'متقلقش، هساعدك!',error:'أوبس! البيانات مش صحيحة، جرب تاني!',password:'أنا مش باصص!',successIn:'نورتنا! سعيد برجوعك!',successUp:'أهلاً بيك! شوف إيميلك لتفعيل الحساب.',successRs:'تمام! اتغيرت كلمة المرور.',mailSent:'شوف الإيميل!'},
+ e:{email:'اكتب بريداً إلكترونياً صحيحاً.',pass:'اكتب كلمة المرور.',name:'اكتب اسمك بالكامل (3 أحرف على الأقل).',weak:'استخدم 8 أحرف على الأقل بحروف وأرقام.',match:'كلمتا المرور غير متطابقتين.',
+  creds:'البريد أو كلمة المرور غير صحيحة. حاول مرة أخرى.',unconf:'فعّل بريدك الإلكتروني أولاً. نقدر نبعت الرابط تاني.',resend:'إعادة إرسال رسالة التفعيل',dup:'هذا البريد مسجّل بالفعل. جرّب تسجيل الدخول أو استعد كلمة المرور.',
+  rate:'محاولات كثيرة. انتظر دقيقة وحاول تاني.',net:'مشكلة في الاتصال. تأكد من الإنترنت وحاول تاني.',generic:'حصل خطأ ما. حاول مرة أخرى.',weakSrv:'كلمة المرور ضعيفة أو مسرّبة سابقاً. اختر كلمة أقوى.'},
+ m:{verify:'تم إنشاء الحساب! بعتنا رابط التفعيل على {e}. افتحه لتفعيل حسابك.',reset:'لو فيه حساب بهذا البريد هيوصلك رابط إعادة التعيين. شوف الإيميل.',resent:'تم إرسال رسالة التفعيل مرة أخرى.',verified:'تم تفعيل البريد. أهلاً بيك في DRIPHOUSE!',rsok:'تم تحديث كلمة المرور. جاري التحويل...'}
+}};
+let lang=localStorage.getItem('dh_lang')==='ar'?'ar':'en';
+const t=k=>k.split('.').reduce((o,p)=>o&&o[p],L[lang]);
+const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+
+/* ---------------- safe redirect target ---------------- */
+function nextUrl(){const n=new URLSearchParams(location.search).get('next')||'';
+  return /^[A-Za-z0-9_\-]+\.html(\?[A-Za-z0-9_=&%\-.]*)?(#[A-Za-z0-9_\-]*)?$/.test(n)?n:'index.html'}
+const NEXT=nextUrl();
+
+/* ---------------- Supabase client with Remember-me storage ---------------- */
+const remembered=()=>localStorage.getItem('dh_tmp_session')!=='1';
+const db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+
+/* ---------------- Robot ---------------- */
+const robotEl=$('#robot');
+const pc=(v,t)=>(v/t*100).toFixed(3)+'%';
+(function build(){
+  const {w,h}=CFG;robotEl.style.setProperty('--ar',w+'/'+h);
+  let html='<div class="smoke"><img src="robot/smoke.png" alt=""></div><div class="rbody">';
+  for(const pose of ['idle','wave']){
+    html+=`<div class="pose ${pose}${pose==='idle'?' on':''}">`;
+    html+=pose==='idle'?'<img class="layer" src="robot/idle-base.png" alt="">':`<img class="layer" src="robot/wave-body.png" alt=""><img class="layer arm" src="robot/wave-arm.png" alt="" style="transform-origin:${pc(CFG.shoulder[0],w)} ${pc(CFG.shoulder[1],h)}">`;
+    for(const s of 'LR'){const e=CFG.eyes[pose][s],k=e.sock,p=e.pupil;
+      html+=`<div class="sock" style="left:${pc(k[0],w)};top:${pc(k[1],h)};width:${pc(k[2],w)};height:${pc(k[3],h)}"><img class="pup" alt="" src="robot/${pose}-pupil-${s}.png" style="left:${((p[0]-k[0])/k[2]*100).toFixed(3)}%;top:${((p[1]-k[1])/k[3]*100).toFixed(3)}%;width:${(p[2]/k[2]*100).toFixed(3)}%;height:${(p[3]/k[3]*100).toFixed(3)}%;--kx:${(3.6/p[2]*100).toFixed(3)};--ky:${(3.6/p[3]*100).toFixed(3)}"></div>`}
+    html+='</div>'}
+  html+='<img class="layer angry" src="robot/angry-face.png" alt="">';
+  for(const s of 'LR'){const l=CFG.lid[s],ex=l[2]*0.14,ey=l[3]*0.14;
+    html+=`<div class="lid" style="left:${pc(l[0]-ex,w)};top:${pc(l[1]-ey,h)};width:${pc(l[2]+2*ex,w)};height:${pc(l[3]+2*ey,h)}"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M16 46 Q50 86 84 46" fill="none" stroke="#9af2e6" stroke-width="7" stroke-linecap="round" style="filter:drop-shadow(0 0 4px #68f2d2)"/></svg></div>`}
+  html+='</div>';robotEl.innerHTML=html;
+})();
+const POSE={idle:$('.pose.idle'),wave:$('.pose.wave')};
+const bubble=$('#bubble');
+
+/* animation state manager: ONE resolver, strict priority, no overlapping animations */
+const F={success:null,error:false,loading:false,password:false,helpful:false,transient:null};
+let tTimer=0,current='';
+const WAVES=new Set(['greet','register','success']);
+function resolve(){
+  let st='idle',txt='';
+  if(F.success){st='success';txt=t('bub.'+F.success)}
+  else if(F.error){st='error';txt=t('bub.error')}
+  else if(F.loading){st='loading';txt=t('bub.loading')}
+  else if(F.password){st='password';txt=t('bub.password')}
+  else if(F.helpful){st='helpful';txt=t('bub.helpful')}
+  else if(F.transient){st=F.transient;txt=t('bub.'+F.transient)}
+  robotEl.dataset.state=st;
+  const wave=WAVES.has(st);
+  POSE.idle.classList.toggle('on',!wave);POSE.wave.classList.toggle('on',wave);
+  if(wave)robotEl.setAttribute('data-wave','');else robotEl.removeAttribute('data-wave');
+  bubble.textContent=txt;bubble.classList.toggle('on',!!txt);bubble.classList.toggle('bad',st==='error');
+  current=st;
+}
+const robot={
+  greet(ms=3600){if(F.success)return;F.transient='greet';clearTimeout(tTimer);tTimer=setTimeout(()=>{if(F.transient==='greet'){F.transient=null;resolve()}},ms);resolve()},
+  register(ms=3200){if(F.success)return;F.transient='register';clearTimeout(tTimer);tTimer=setTimeout(()=>{if(F.transient==='register'){F.transient=null;resolve()}},ms);resolve()},
+  helpful(on){F.helpful=!!on;resolve()},loading(on){if(F.success)return;F.loading=!!on;resolve()},
+  error(on){if(F.success)return;F.error=!!on;if(on){F.loading=false}resolve()},
+  password(on){F.password=!!on;resolve()},success(k){F.error=false;F.loading=false;F.transient=null;F.success=k;resolve()},reset(){Object.assign(F,{success:null,error:false,loading:false,password:false,helpful:false,transient:null});resolve()}
+};
+window.__robot=robot;window.__robotFlags=F;   // read by tests only
+
+/* eyes: pointer / field-caret / loading orbit */
+const gaze={x:0,y:0,tx:0,ty:0};let ptr=null,field=null;
+function eyeCentre(){const r=robotEl.getBoundingClientRect();return{x:r.left+r.width*(256.5/CFG.w),y:r.top+r.height*(318/CFG.h)}}
+function aim(cx,cy){const c=eyeCentre(),dx=cx-c.x,dy=cy-c.y,d=Math.hypot(dx,dy)||1,a=Math.min(1,d/220);return{x:dx/d*a,y:dy/d*a}}
+addEventListener('pointermove',e=>{ptr={x:e.clientX,y:e.clientY}},{passive:true});
+addEventListener('touchmove',e=>{const t0=e.touches[0];if(t0)ptr={x:t0.clientX,y:t0.clientY}},{passive:true});
+function fieldPoint(el){const r=el.getBoundingClientRect(),len=Math.min((el.value||'').length,28);return{x:r.left+Math.min(r.width-12,16+len*(r.width-28)/28),y:r.top+r.height/2}}
+let t0=performance.now();
+function tick(now){
+  let g={x:0,y:0};
+  if(current==='loading'){const a=(now-t0)/520;g={x:Math.cos(a)*.85,y:Math.sin(a)*.6}}
+  else if(current==='helpful'){g={x:0,y:-.7}}
+  else if(current==='password'){g={x:0,y:0}}
+  else if(field){const p=fieldPoint(field);g=aim(p.x,p.y)}
+  else if(ptr){g=aim(ptr.x,ptr.y)}
+  gaze.tx=g.x;gaze.ty=g.y;const k=REDUCED?1:.2;
+  gaze.x+=(gaze.tx-gaze.x)*k;gaze.y+=(gaze.ty-gaze.y)*k;
+  robotEl.style.setProperty('--ex',gaze.x.toFixed(3));robotEl.style.setProperty('--ey',gaze.y.toFixed(3));
+  requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+/* natural blink (never while another expression is active) */
+(function blink(){setTimeout(()=>{if(current==='idle'||current==='greet'){robotEl.classList.add('blink');setTimeout(()=>robotEl.classList.remove('blink'),150)}blink()},2600+Math.random()*3200)})();
+
+/* ---------------- UI helpers ---------------- */
+const views={in:$('#fIn'),up:$('#fUp'),fg:$('#fForgot'),rs:$('#fReset')};
+let mode='in';
+function show(m){mode=m;for(const k in views)views[k].hidden=k!==m;
+  $('.tabs').hidden=!(m==='in'||m==='up');
+  $('#tabIn').setAttribute('aria-selected',m==='in');$('#tabUp').setAttribute('aria-selected',m==='up');
+  robot.helpful(m==='fg');clearMsgs();F.error=false;
+  if(m==='up')robot.register();else if(m==='in')robot.greet(2600);else resolve();
+  const first=views[m].querySelector('input');if(first&&!matchMedia('(pointer:coarse)').matches)setTimeout(()=>first.focus(),50)}
+const msg=(el,txt,kind)=>{el.textContent=txt||'';el.className='msg'+(txt?' '+kind:'')};
+function clearMsgs(){$$('.msg').forEach(m=>msg(m,''));$$('.in.bad').forEach(x=>x.classList.remove('bad'));$$('.fe').forEach(x=>x.remove())}
+function fieldErr(input,txt){const w=input.closest('.in');w.classList.add('bad');}
+function setBusy(btn,on){btn.disabled=on;btn.classList.toggle('busy',on)}
+const normEmail=v=>String(v||'').trim().toLowerCase();
+const validEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)&&v.length<=254;
+const strong=p=>p.length>=8&&/[A-Za-z\u0600-\u06FF]/.test(p)&&/\d/.test(p);
+function friendly(err){const m=String(err&&(err.message||err.code)||'').toLowerCase(),c=String(err&&err.code||'').toLowerCase(),s=err&&err.status;
+  if(/invalid login|invalid_credentials/.test(m+c))return'creds';
+  if(/not confirmed|email_not_confirmed/.test(m+c))return'unconf';
+  if(/already registered|user_already_exists|already been registered/.test(m+c))return'dup';
+  if(/weak_password|password.*(weak|breach|pwned|should)/.test(m+c))return'weakSrv';
+  if(s===429||/rate|too many|over_.*_rate_limit/.test(m+c))return'rate';
+  if(/fetch|network|failed to/.test(m))return'net';return'generic'}
+async function claimWelcome(){try{await db.rpc('claim_welcome_discount')}catch(e){}}
+function go(ms){setTimeout(()=>{location.href=NEXT},REDUCED?400:ms)}
+
+/* ---------------- static text ---------------- */
+function paint(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  const set=(id,k)=>{const el=$('#'+id);if(el)el.textContent=t(k)};
+  [['eyebrow','eyebrow'],['heroH','heroH'],['heroP','heroP'],['chip','chip'],['tabIn','tabIn'],['tabUp','tabUp'],['loginH','loginH'],['loginP','loginP'],['lEmail','lEmail'],['lPass','lPass'],['lRem','lRem'],['forgotBtn','forgot'],['bInT','bIn'],['newHere','newHere'],['toUp','toUp'],
+   ['upH','upH'],['upP','upP'],['lName','lName'],['lEmail2','lEmail'],['lPass2','lPass2'],['lConf','lConf'],['pwHint','pwHint'],['bUpT','bUp'],['haveAcc','haveAcc'],['toIn','toIn'],['fgH','fgH'],['fgP','fgP'],['lEmail3','lEmail'],['bFgT','bFg'],['fgBack','back'],
+   ['rsH','rsH'],['rsP','rsP'],['lNew','lNew'],['lConf2','lConf'],['bRsT','bRs'],['goOn','goOn'],['outBtn','out']].forEach(a=>set(...a));
+  $('#langBtn').textContent=lang==='ar'?'EN':'العربية';$('#closeBtn').setAttribute('aria-label',t('closeA'));robotEl.setAttribute('aria-label',t('robotAlt'));
+  $$('[data-eye]').forEach(b=>b.setAttribute('aria-label',t($('#'+b.dataset.eye).type==='password'?'show':'hide')));
+  document.title='DRIPHOUSE · '+(lang==='ar'?'حسابي':'Account');
+  const n=cartCount();$('#cartNote').textContent=n&&NEXT.startsWith('checkout')?fmt(t('cart'),{n}):'';
+  resolve()}
+function cartCount(){try{return JSON.parse(localStorage.getItem('driphouse_cart')||'[]').reduce((s,l)=>s+(Number(l.qty)||0),0)}catch{return 0}}
+$('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('dh_lang',lang);paint();if(!$('#vIn').hidden)setSigned(window.__email)};
+
+/* ---------------- events ---------------- */
+$('#tabIn').onclick=$('#toIn').onclick=$('#fgBack').onclick=()=>show('in');
+$('#tabUp').onclick=$('#toUp').onclick=()=>show('up');
+$('#forgotBtn').onclick=()=>{show('fg');$('#fgEmail').value=$('#inEmail').value}
+$$('[data-eye]').forEach(b=>b.onclick=()=>{const i=$('#'+b.dataset.eye),show_=i.type==='password';i.type=show_?'text':'password';b.setAttribute('aria-pressed',show_);b.setAttribute('aria-label',t(show_?'hide':'show'))});
+/* password focus => close eyes. Every password-type OR revealed password field counts. */
+const PWF=['inPass','upPass','upConf','rsPass','rsConf'].map(id=>$('#'+id));
+PWF.forEach(i=>{i.addEventListener('focus',()=>{field=null;robot.password(true)});i.addEventListener('blur',()=>setTimeout(()=>{if(!PWF.includes(document.activeElement))robot.password(false)},30))});
+['inEmail','upEmail','upName','fgEmail'].forEach(id=>{const i=$('#'+id);i.addEventListener('focus',()=>{field=i});i.addEventListener('blur',()=>{if(field===i)field=null});i.addEventListener('input',()=>{field=i})});
+/* correcting the input calms the robot down */
+$$('form input').forEach(i=>i.addEventListener('input',()=>{if(F.error){robot.error(false);clearMsgs()}i.closest('.in')&&i.closest('.in').classList.remove('bad')}));
+$('#upPass').addEventListener('input',e=>{const p=e.target.value;let sc=0;if(p.length>=8)sc++;if(p.length>=12)sc++;if(/[A-Za-z\u0600-\u06FF]/.test(p)&&/\d/.test(p))sc++;if(/[^A-Za-z0-9]/.test(p))sc++;
+  const m=$('#meter');m.style.width=(sc*25)+'%';m.style.background=sc<2?'#ff6b5e':sc<3?'#ffc857':'#68f2d2'});
+
+function fail(el,key,input){msg(el,t('e.'+key),'bad');if(input)fieldErr(input);robot.error(true)}
+
+/* LOGIN */
+views.in.onsubmit=async e=>{e.preventDefault();clearMsgs();const em=normEmail($('#inEmail').value),pw=$('#inPass').value,el=$('#mIn');
+  if(!validEmail(em))return fail(el,'email',$('#inEmail'));
+  if(!pw)return fail(el,'pass',$('#inPass'));
+  if($('#remember').checked)localStorage.removeItem('dh_tmp_session');else localStorage.setItem('dh_tmp_session','1');
+  setBusy($('#bIn'),true);robot.loading(true);
+  let r;try{r=await db.auth.signInWithPassword({email:em,password:pw})}catch(x){r={error:{message:'network'}}}
+  setBusy($('#bIn'),false);robot.loading(false);
+  if(r.error){const k=friendly(r.error);msg(el,t('e.'+k),'bad');if(k==='unconf'){const b=document.createElement('button');b.type='button';b.className='lnk';b.textContent=' '+t('e.resend');b.onclick=()=>resend(em,el);el.appendChild(b)}
+    if(k==='creds'){fieldErr($('#inPass'))}robot.error(true);return}
+  await claimWelcome();robot.success('successIn');go(1900)};
+async function resend(em,el){try{await db.auth.resend({type:'signup',email:em,options:{emailRedirectTo:location.origin+location.pathname+'?verified=1&next='+encodeURIComponent(NEXT)}});msg(el,t('m.resent'),'ok');robot.error(false)}catch(x){msg(el,t('e.generic'),'bad')}}
+
+/* REGISTER */
+views.up.onsubmit=async e=>{e.preventDefault();clearMsgs();const nm=$('#upName').value.trim().replace(/\s+/g,' '),em=normEmail($('#upEmail').value),pw=$('#upPass').value,cf=$('#upConf').value,el=$('#mUp');
+  if(nm.length<3)return fail(el,'name',$('#upName'));
+  if(!validEmail(em))return fail(el,'email',$('#upEmail'));
+  if(!strong(pw))return fail(el,'weak',$('#upPass'));
+  if(pw!==cf)return fail(el,'match',$('#upConf'));
+  localStorage.removeItem('dh_tmp_session');
+  setBusy($('#bUp'),true);robot.loading(true);
+  let r;try{r=await db.auth.signUp({email:em,password:pw,options:{data:{full_name:nm},emailRedirectTo:location.origin+location.pathname+'?verified=1&next='+encodeURIComponent(NEXT)}})}catch(x){r={error:{message:'network'}}}
+  setBusy($('#bUp'),false);robot.loading(false);
+  if(r.error){const k=friendly(r.error);msg(el,t('e.'+k),'bad');robot.error(true);return}
+  const u=r.data&&r.data.user;
+  if(u&&Array.isArray(u.identities)&&u.identities.length===0){msg(el,t('e.dup'),'bad');fieldErr($('#upEmail'));robot.error(true);return}   // Supabase hides duplicates behind an empty identities list
+  if(r.data.session){await claimWelcome();robot.success('successUp');go(2200);return}
+  msg(el,fmt(t('m.verify'),{e:em}),'ok');robot.success('successUp');$('#upPass').value=$('#upConf').value=''};
+
+/* FORGOT */
+views.fg.onsubmit=async e=>{e.preventDefault();clearMsgs();const em=normEmail($('#fgEmail').value),el=$('#mFg');
+  if(!validEmail(em)){msg(el,t('e.email'),'bad');fieldErr($('#fgEmail'));F.helpful=false;robot.error(true);return}
+  setBusy($('#bFg'),true);robot.loading(true);
+  try{await db.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname})}catch(x){}
+  setBusy($('#bFg'),false);robot.loading(false);msg(el,t('m.reset'),'ok');robot.helpful(true)};   // neutral message: never reveals whether the account exists
+
+/* RECOVERY (link from e-mail) */
+views.rs.onsubmit=async e=>{e.preventDefault();clearMsgs();const p=$('#rsPass').value,c=$('#rsConf').value,el=$('#mRs');
+  if(!strong(p))return fail(el,'weak',$('#rsPass'));if(p!==c)return fail(el,'match',$('#rsConf'));
+  setBusy($('#bRs'),true);robot.loading(true);let r;try{r=await db.auth.updateUser({password:p})}catch(x){r={error:{message:'network'}}}
+  setBusy($('#bRs'),false);robot.loading(false);
+  if(r.error){msg(el,t('e.'+friendly(r.error)),'bad');robot.error(true);return}
+  msg(el,t('m.rsok'),'ok');robot.helpful(false);robot.success('successRs');go(1800)};
+
+/* SIGNED-IN PANEL */
+function setSigned(email){window.__email=email;$('#vAuth').hidden=true;$('#vIn').hidden=false;$('#inP').textContent=fmt(t('inP'),{e:email||''});$('#inH').textContent=t('inH');$('#goOn').setAttribute('href',NEXT)}
+$('#outBtn').onclick=async()=>{setBusy($('#outBtn'),true);try{await db.auth.signOut({scope:'local'})}catch(x){}localStorage.removeItem('dh_tmp_session');location.replace(location.pathname+(location.search.includes('next')?'?next='+encodeURIComponent(NEXT):''))};
+
+/* ---------------- boot ---------------- */
+db.auth.onAuthStateChange((evt)=>{if(evt==='PASSWORD_RECOVERY'){$('#vIn').hidden=true;$('#vAuth').hidden=false;show('rs')}});
+(async function boot(){
+  paint();robot.greet();
+  const qs=new URLSearchParams(location.search),hash=location.hash||'';
+  if(/type=recovery/.test(hash)){$('#vAuth').hidden=false;show('rs');return}
+  let s=null;try{s=(await db.auth.getSession()).data.session}catch(x){}
+  if(s&&s.user&&!s.user.is_anonymous&&s.user.email){
+    if(qs.get('verified')==='1'){await claimWelcome();$('#vAuth').hidden=true;setSigned(s.user.email);robot.success('successUp');const m=$('#inP');m.textContent=t('m.verified');go(2200);return}
+    setSigned(s.user.email);return}
+  if(qs.get('verified')==='1'){msg($('#mIn'),t('m.verified'),'ok')}
+  views.in.hidden=false;
+})();
+})();
+</script></body></html>

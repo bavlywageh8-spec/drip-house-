@@ -43,16 +43,16 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #070d0d inset;-webkit-text
 .note{color:var(--mut);font-size:12px;margin:10px 0 0;text-align:center}
 .done{text-align:center;padding:50px 18px}.done .ck{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:var(--m);color:#02221b;display:grid;place-items:center;font-size:38px;animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}@keyframes pop{from{transform:scale(0)}}
 .done .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}.done .btn{display:inline-flex;align-items:center}
-.link{color:var(--m);background:none;border:0;padding:0;text-decoration:underline}
+.sr.welcome b{color:var(--m)}.sr.welcome span{color:var(--m)}.link{color:var(--m);background:none;border:0;padding:0;text-decoration:underline}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.sum{position:static;order:-1}.two{grid-template-columns:minmax(0,1fr)}}
 @media (hover:none) and (pointer:coarse){input,select{font-size:16px!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 a,button,input,select,textarea,label,[role=button],summary{touch-action:manipulation}
-</style></head><body>
+</style><script src="session-guard.js"></script></head><body>
 <header><div class="wrap"><a class="brand" href="index.html">DRIP<span>HOUSE</span></a><button class="pill" id="lang"></button><button class="pill" data-cart-open><span><span data-t="cart"></span> (<span data-cart-count>0</span>)</span></button></div></header>
 <main class="wrap" id="app">
 <h1 data-t="title"></h1><p class="sub" data-t="sub"></p>
-<div id="login" hidden class="card" style="max-width:460px"><h2 data-t="needlogin"></h2><form id="lf" novalidate><label><span data-t="email"></span><span class="f"><input name="email" type="email" autocomplete="email" required></span></label><label><span data-t="password"></span><span class="f"><input name="password" type="password" autocomplete="current-password" required></span></label><div class="pm bad" id="lmsg" role="alert"></div><button class="btn fill" style="width:100%" data-t="login"></button><p class="note"><a class="link" href="index.html#login" data-t="create"></a></p></form></div>
+<div id="login" hidden class="card" style="max-width:460px"><h2 data-t="needlogin"></h2><p style="margin:0 0 12px"><a class="link" id="fullLogin" href="customer-login.html?next=checkout.html" data-t="fullLogin"></a></p><form id="lf" novalidate><label><span data-t="email"></span><span class="f"><input name="email" type="email" autocomplete="email" required></span></label><label><span data-t="password"></span><span class="f"><input name="password" type="password" autocomplete="current-password" required></span></label><div class="pm bad" id="lmsg" role="alert"></div><button class="btn fill" style="width:100%" data-t="login"></button><p class="note"><a class="link" href="index.html#login" data-t="create"></a></p></form></div>
 <div id="main" hidden><div class="grid"><form id="of" novalidate><div id="warn" role="alert" hidden></div>
 <div class="card"><h2 data-t="delivery"></h2>
 <label><span data-t="name"></span><span class="f"><input name="customer_name" autocomplete="name" required></span></label>
@@ -69,7 +69,7 @@ a,button,input,select,textarea,label,[role=button],summary{touch-action:manipula
 <p class="note" data-t="terms"></p></form>
 <aside class="sum"><div class="card"><h2 data-t="summary"></h2><div id="lines"></div>
 <div class="promo"><span class="f"><input id="pc" data-ph="promo" autocomplete="off"></span><button type="button" class="btn" id="pa" data-t="apply"></button></div><div class="pm" id="pmsg"></div>
-<div class="sr"><span data-t="subtotal"></span><b id="s1"></b></div><div class="sr" id="dr" hidden><span data-t="discount"></span><b id="s2"></b></div><div class="sr"><span><span data-t="deliveryfee"></span> <small id="gn"></small></span><b id="s3"></b></div><div class="sr t"><span data-t="total"></span><b id="s4"></b></div>
+<div class="sr"><span data-t="subtotal"></span><b id="s1"></b></div><div class="sr welcome" id="wr" hidden><span id="wl"></span><b id="sw"></b></div><div class="sr" id="dr" hidden><span data-t="discount"></span><b id="s2"></b></div><div class="sr"><span><span data-t="deliveryfee"></span> <small id="gn"></small></span><b id="s3"></b></div><div class="sr t"><span data-t="total"></span><b id="s4"></b></div>
 <button class="btn fill place" id="place" form="of"><span class="tr" aria-hidden="true">🚚</span><span class="lb" data-t="place"></span></button><p class="note" data-t="cashnote"></p></div></aside></div></div>
 <div id="empty" hidden class="card done"><h2 data-t="emptyh"></h2><div class="acts"><a class="btn fill" href="index.html#shop" data-t="shopnow"></a></div></div>
 <div id="success" hidden class="card done"><div class="ck">✓</div><h2 data-t="okh"></h2><p id="okp"></p><div class="acts"><a class="btn fill" href="profile.html" data-t="track"></a><a class="btn" href="index.html#shop" data-t="more"></a></div></div>
@@ -81,6 +81,7 @@ const db=window.supabase.createClient('https://lmjiujxxzgctlstfbupg.supabase.co'
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const PAYMENTS_LIVE=false; /* true only after a payment gateway is connected; card numbers are never read or stored here */
 const T={cart:['Cart','السلة'],title:['Checkout','إتمام الطلب'],sub:['Cash on delivery · Egypt only · Use a reachable mobile number and a complete address.','الدفع عند الاستلام · داخل مصر فقط · استخدم رقم موبايل متاح وعنواناً كاملاً.'],needlogin:['Log in to place your order','سجّل الدخول لإتمام طلبك'],email:['Email','البريد الإلكتروني'],password:['Password','كلمة المرور'],login:['Log in','تسجيل الدخول'],create:['Create an account','إنشاء حساب'],delivery:['Delivery details','بيانات التوصيل'],name:['Full name','الاسم بالكامل'],phone:['Egyptian mobile number','رقم الموبايل المصري'],gov:['Governorate','المحافظة'],city:['City / District','المدينة / الحي'],street:['Street and building','الشارع والمبنى'],unit:['Apartment / Floor (optional)','الشقة / الدور (اختياري)'],land:['Nearby landmark (optional)','علامة قريبة (اختياري)'],payment:['Payment method','طريقة الدفع'],card:['Credit card','بطاقة ائتمان'],soon:['Soon','قريباً'],ccnum:['Card number','رقم البطاقة'],ccexp:['Expiration date (MM / YY)','تاريخ الانتهاء (شهر / سنة)'],cccvc:['Security code','رمز الأمان'],ccname:['Name on card','الاسم على البطاقة'],cod:['Cash on Delivery (COD)','الدفع عند الاستلام'],terms:['By placing your order you agree to our terms and privacy policy.','بإتمام الطلب فإنك توافق على الشروط وسياسة الخصوصية.'],summary:['Order summary','ملخص الطلب'],apply:['Apply','تطبيق'],promo:['Promo code','كود الخصم'],subtotal:['Subtotal','المجموع'],discount:['Discount','الخصم'],deliveryfee:['Delivery','التوصيل'],total:['Total','الإجمالي'],place:['Place order','تأكيد الطلب'],cashnote:['You pay in cash when the order arrives.','تدفع نقداً عند وصول الطلب.'],emptyh:['Your cart is empty','سلتك فارغة'],shopnow:['Shop now','تسوق الآن'],okh:['Order placed — thank you!','تم الطلب — شكراً لك!'],okp:['Order {n} is confirmed. We will confirm your address and phone before dispatch.','تم تأكيد الطلب {n}. سنؤكد عنوانك ورقم هاتفك قبل الشحن.'],track:['Track my order','تتبع طلبي'],more:['Continue shopping','متابعة التسوق'],free:['Free','مجاني'],choose:['Choose governorate','اختر المحافظة'],wtitle:['Please fix this before placing your order:','من فضلك صحّح التالي قبل تأكيد الطلب:'],req:['is required','مطلوب'],ename:['Enter your full name.','أدخل اسمك بالكامل.'],ephone:['Enter a valid Egyptian mobile number (010, 011, 012, or 015 + 8 digits).','أدخل رقم موبايل مصري صحيحاً (010 أو 011 أو 012 أو 015 + 8 أرقام).'],egov:['Choose your governorate.','اختر المحافظة.'],ecity:['Enter your city or district.','أدخل المدينة أو الحي.'],estreet:['Please enter your street and building number.','أدخل الشارع ورقم المبنى.'],epay:['Card and Apple Pay are not available yet. Please choose Cash on Delivery.','البطاقة وApple Pay غير متاحة بعد. اختر الدفع عند الاستلام.'],promoOk:['Promo code applied.','تم تطبيق الكود.'],promoBad:['This code is not valid for your order.','هذا الكود غير صالح لطلبك.'],badlogin:['Wrong email or password.','البريد أو كلمة المرور غير صحيحة.'],unconf:['Please confirm your email address first.','من فضلك أكّد بريدك الإلكتروني أولاً.'],oos:['Sorry, an item just ran out of stock: ','عذراً، نفد أحد المنتجات: '],many:['Too many orders, please try again shortly.','طلبات كثيرة، حاول بعد قليل.'],fail:['We could not place your order. Please try again.','تعذر إتمام الطلب، حاول مرة أخرى.'],cur:['L.E','ج.م'],placing:['Placing your order…','جارٍ إرسال طلبك…']};
+Object.assign(T,{welcomeD:['Welcome discount','خصم الترحيب'],promoUsed:['You have already used this promo code.','لقد استخدمت هذا الكود من قبل.'],fullLogin:['Sign in or create an account (opens the full login page)','سجّل الدخول أو أنشئ حساباً (صفحة الدخول الكاملة)'],welcomeNote:['5% welcome discount is applied automatically to your first order.','خصم الترحيب 5% يُطبَّق تلقائياً على أول طلب لك.']});
 let lang=localStorage.getItem('dh_lang')==='ar'?'ar':'en';const t=k=>T[k][lang==='ar'?1:0];
 const GOVS='Alexandria,Aswan,Asyut,Beheira,Beni Suef,Cairo,Dakahlia,Damietta,Faiyum,Gharbia,Giza,Ismailia,Kafr El Sheikh,Luxor,Matrouh,Minya,Monufia,New Valley,North Sinai,Port Said,Qalyubia,Qena,Red Sea,Sharqia,Sohag,South Sinai,Suez'.split(',');
 const GOV_AR={Alexandria:'الإسكندرية',Aswan:'أسوان',Asyut:'أسيوط',Beheira:'البحيرة','Beni Suef':'بني سويف',Cairo:'القاهرة',Dakahlia:'الدقهلية',Damietta:'دمياط',Faiyum:'الفيوم',Gharbia:'الغربية',Giza:'الجيزة',Ismailia:'الإسماعيلية','Kafr El Sheikh':'كفر الشيخ',Luxor:'الأقصر',Matrouh:'مطروح',Minya:'المنيا',Monufia:'المنوفية','New Valley':'الوادي الجديد','North Sinai':'شمال سيناء','Port Said':'بورسعيد',Qalyubia:'القليوبية',Qena:'قنا','Red Sea':'البحر الأحمر',Sharqia:'الشرقية',Sohag:'سوهاج','South Sinai':'جنوب سيناء',Suez:'السويس'};
@@ -89,7 +90,7 @@ const validPhone=raw=>{const n=normPhone(raw);if(!/^01[0125][0-9]{8}$/.test(n))r
 const nf=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>nf(n)+' '+t('cur');
 const price=p=>Number(p.price)*(1-(Number(p.discount_percent)||0)/100);
 const cartLoad=()=>{try{const c=JSON.parse(localStorage.getItem('driphouse_cart')||'[]');return Array.isArray(c)?c:[]}catch{return[]}};
-let user=null,products=[],promo=null,DELIVERY_FEE=Number(localStorage.getItem('dh_delivery_fee'))||0,GOV_FEES={},placing=false;
+let user=null,products=[],promo=null,quote=null,DELIVERY_FEE=Number(localStorage.getItem('dh_delivery_fee'))||0,GOV_FEES={},placing=false;
 try{GOV_FEES=JSON.parse(localStorage.getItem('dh_delivery_fees')||'{}')||{}}catch{}
 const feeFor=g=>g?(GOV_FEES[g]!=null&&GOV_FEES[g]!==''?Math.max(0,Number(GOV_FEES[g])||0):DELIVERY_FEE):0;
 const form=()=>$('#of'),gov=()=>form().elements.governorate.value;
@@ -99,16 +100,19 @@ function summary(){
   const c=cartLoad(),sub=c.reduce((s,l)=>{const p=products.find(x=>String(x.id)===String(l.id));return s+(p?price(p)*l.qty:0)},0);
   $('#lines').innerHTML=c.map(l=>{const p=products.find(x=>String(x.id)===String(l.id));if(!p)return'';let vs=p.variants;if(typeof vs==='string'){try{vs=JSON.parse(vs)}catch{vs=[]}}const vr=l.v&&Array.isArray(vs)?vs.find(z=>z&&z.name===String(l.v).split(' / ')[0]):null,im=(vr&&vr.image_url)||p.image_url;
     return `<div class="line"><div class="th">${im?`<img src="${esc(im)}" alt="">`:''}</div><div><b>${esc(p.name)}</b>${l.v?`<small>${esc(l.v)}</small>`:''}<small>× ${l.qty}</small></div><b>${money(price(p)*l.qty)}</b></div>`}).join('');
-  const disc=promo?Math.min(promo.discount,sub):0,g=gov(),del=c.length&&g?feeFor(g):0;
-  $('#s1').textContent=money(sub);$('#dr').hidden=!(disc>0);$('#s2').textContent='− '+money(disc);
-  $('#s3').textContent=!g?'—':del?money(del):t('free');$('#gn').textContent=g?'· '+(lang==='ar'?GOV_AR[g]:g):'';$('#s4').textContent=money(Math.max(0,sub-disc)+del);
+  const wel=quote&&quote.welcome_eligible?Math.min(Number(quote.welcome_amount)||0,sub):0,disc=promo?(quote&&quote.promo_valid?Number(quote.promo_amount)||0:Math.min(promo.discount,Math.max(0,sub-wel))):0,g=gov(),del=c.length&&g?feeFor(g):0;
+  $('#s1').textContent=money(sub);$('#wr').hidden=!(wel>0);$('#wl').textContent=t('welcomeD')+' ('+(Number(quote&&quote.welcome_percent)||5)+'%)';$('#sw').textContent='− '+money(wel);$('#dr').hidden=!(disc>0);$('#s2').textContent='− '+money(disc);
+  $('#s3').textContent=!g?'—':del?money(del):t('free');$('#gn').textContent=g?'· '+(lang==='ar'?GOV_AR[g]:g):'';$('#s4').textContent=money(Math.max(0,sub-wel-disc)+del);
   return sub;
 }
+const cartPayload=()=>cartLoad().map(x=>({id:String(x.id),qty:Math.max(1,Math.floor(Number(x.qty)||1)),v:x.v||''}));
+async function requote(){if(!user||!cartLoad().length){quote=null;return}try{const {data,error}=await db.rpc('quote_discounts',{p_items:cartPayload(),p_promo:promo?promo.code:null});quote=error?null:data}catch{quote=null}}
 async function checkPromo(code,sub){try{const {data,error}=await db.rpc('apply_promo',{p_code:code,p_subtotal:sub});if(error)throw error;return data||{valid:false}}catch(e){return{valid:false}}}
 async function refresh(){
   const c=cartLoad();$('#empty').hidden=c.length>0||!$('#success').hidden;$('#main').hidden=!c.length||!user;
   if(!c.length){promo=null;return}
-  const sub=summary();if(promo&&promo.sub!==sub){promo.sub=sub;const r=await checkPromo(promo.code,sub);if(r.valid)promo.discount=Number(r.discount);else{promo=null;$('#pmsg').className='pm bad';$('#pmsg').textContent=t('promoBad')}summary()}
+  const sub=summary();await requote();if(promo&&quote&&!quote.promo_valid){const used=quote.promo_reason==='already_used';promo=null;$('#pmsg').className='pm bad';$('#pmsg').textContent=used?t('promoUsed'):t('promoBad');await requote()}else if(promo&&!quote&&promo.sub!==sub){promo.sub=sub;const r=await checkPromo(promo.code,sub);if(r.valid)promo.discount=Number(r.discount);else{promo=null;$('#pmsg').className='pm bad';$('#pmsg').textContent=t('promoBad')}}
+  summary();if(quote&&quote.welcome_eligible&&!promo&&!$('#pmsg').textContent){$('#pmsg').className='pm ok';$('#pmsg').textContent=t('welcomeNote')}
 }
 function warn(items){const w=$('#warn');w.innerHTML=`<b>${esc(t('wtitle'))}</b><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`;w.hidden=false;w.scrollIntoView({block:'center',behavior:'smooth'})}
 const clearWarn=()=>{$('#warn').hidden=true;form().querySelectorAll('label.invalid').forEach(l=>l.classList.remove('invalid'))};
@@ -138,7 +142,8 @@ async function place(e){
   if(error||!res){
     const m=String((error&&error.message)||'');
     if(m.includes('OUT_OF_STOCK')){const r=await db.from('products').select('*');products=r.data||products;summary();return warn([t('oos')+m.split('OUT_OF_STOCK:')[1]])}
-    if(m.includes('BAD_PROMO')){promo=null;summary();return warn([t('promoBad')])}
+    if(m.includes('PROMO_ALREADY_USED')){promo=null;await requote();summary();return warn([t('promoUsed')])}
+    if(m.includes('BAD_PROMO')){promo=null;await requote();summary();return warn([t('promoBad')])}
     if(m.includes('EMAIL_NOT_CONFIRMED'))return warn([t('unconf')]);
     if(m.includes('TOO_MANY_ORDERS'))return warn([t('many')]);
     const map={BAD_PHONE:'ephone',BAD_NAME:'ename',BAD_GOV:'egov',BAD_CITY:'ecity',BAD_ADDRESS:'estreet'},k=Object.keys(map).find(x=>m.includes(x));
@@ -161,9 +166,13 @@ form().addEventListener('input',clearWarn);
 form().addEventListener('change',e=>{if(e.target.name==='governorate')summary();if(e.target.name==='payment_method'){document.querySelectorAll('.po').forEach(p=>p.classList.toggle('on',p.querySelector('input').checked))}});
 const dg=(el,fn)=>el.addEventListener('input',()=>{el.value=fn(el.value.replace(/\D/g,''))});
 dg($('#ccn'),v=>v.slice(0,19).replace(/(.{4})/g,'$1 ').trim());dg($('#cce'),v=>v.length>2?v.slice(0,2)+' / '+v.slice(2,4):v);dg($('#ccc'),v=>v.slice(0,4));
-$('#pa').onclick=async()=>{const code=$('#pc').value.trim(),m=$('#pmsg'),sub=summary();if(!code){promo=null;m.textContent='';summary();return}const r=await checkPromo(code,sub);if(r.valid){promo={code:r.code,discount:Number(r.discount),sub};m.className='pm ok';m.textContent=t('promoOk')}else{promo=null;m.className='pm bad';m.textContent=t('promoBad')}summary()};
+$('#pa').onclick=async()=>{const code=$('#pc').value.trim(),m=$('#pmsg'),sub=summary();if(!code){promo=null;m.textContent='';await requote();summary();return}
+  const prev=promo;promo={code:code.toUpperCase(),discount:0,sub};await requote();
+  if(quote){if(quote.promo_valid){promo={code:quote.promo_code,discount:Number(quote.promo_amount),sub};m.className='pm ok';m.textContent=t('promoOk')}else{promo=null;m.className='pm bad';m.textContent=quote.promo_reason==='already_used'?t('promoUsed'):t('promoBad');await requote()}}
+  else{promo=prev;const r=await checkPromo(code,sub);if(r.valid){promo={code:r.code,discount:Number(r.discount),sub};m.className='pm ok';m.textContent=t('promoOk')}else{promo=null;m.className='pm bad';m.textContent=t('promoBad')}}
+  summary()};
 $('#pc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#pa').click()}});
-$('#lang').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('dh_lang',lang);statics();if(user)summary()};
+$('#lang').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('dh_lang',lang);statics();if(user)summary();$('#pmsg').textContent=''};
 window.addEventListener('dh-cart',refresh);
 init();
 </script></body></html>
