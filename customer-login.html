@@ -328,7 +328,7 @@ function fail(el,key,input){msg(el,t('e.'+key),'bad');if(input)fieldErr(input);r
 views.in.onsubmit=async e=>{e.preventDefault();clearMsgs();const em=normEmail($('#inEmail').value),pw=$('#inPass').value,el=$('#mIn');
   if(!validEmail(em))return fail(el,'email',$('#inEmail'));
   if(!pw)return fail(el,'pass',$('#inPass'));
-  if($('#remember').checked)localStorage.removeItem('dh_tmp_session');else localStorage.setItem('dh_tmp_session','1');
+  {const on=$('#remember').checked;if(on)localStorage.removeItem('dh_tmp_session');else localStorage.setItem('dh_tmp_session','1');localStorage.setItem('dh_remember',on?'1':'0');if(on)localStorage.setItem('dh_email',em);else localStorage.removeItem('dh_email');sessionStorage.setItem('dh_alive','1')}
   setBusy($('#bIn'),true);robot.loading(true);
   let r;try{r=await db.auth.signInWithPassword({email:em,password:pw})}catch(x){r={error:{message:'network'}}}
   setBusy($('#bIn'),false);robot.loading(false);
@@ -343,7 +343,7 @@ views.up.onsubmit=async e=>{e.preventDefault();clearMsgs();const nm=$('#upName')
   if(!validEmail(em))return fail(el,'email',$('#upEmail'));
   if(!strong(pw))return fail(el,'weak',$('#upPass'));
   if(pw!==cf)return fail(el,'match',$('#upConf'));
-  localStorage.removeItem('dh_tmp_session');
+  localStorage.removeItem('dh_tmp_session');localStorage.setItem('dh_remember','1');sessionStorage.setItem('dh_alive','1');
   setBusy($('#bUp'),true);robot.loading(true);
   let r;try{r=await db.auth.signUp({email:em,password:pw,options:{data:{full_name:nm},emailRedirectTo:location.origin+location.pathname+'?verified=1&next='+encodeURIComponent(NEXT)}})}catch(x){r={error:{message:'network'}}}
   setBusy($('#bUp'),false);robot.loading(false);
@@ -370,12 +370,12 @@ views.rs.onsubmit=async e=>{e.preventDefault();clearMsgs();const p=$('#rsPass').
 
 /* SIGNED-IN PANEL */
 function setSigned(email){window.__email=email;$('#vAuth').hidden=true;$('#vIn').hidden=false;$('#inP').textContent=fmt(t('inP'),{e:email||''});$('#inH').textContent=t('inH');$('#goOn').setAttribute('href',NEXT)}
-$('#outBtn').onclick=async()=>{setBusy($('#outBtn'),true);try{await db.auth.signOut({scope:'local'})}catch(x){}localStorage.removeItem('dh_tmp_session');location.replace(location.pathname+(location.search.includes('next')?'?next='+encodeURIComponent(NEXT):''))};
+$('#outBtn').onclick=async()=>{setBusy($('#outBtn'),true);try{await db.auth.signOut({scope:'local'})}catch(x){}localStorage.removeItem('dh_tmp_session');sessionStorage.removeItem('dh_alive');location.replace(location.pathname+(location.search.includes('next')?'?next='+encodeURIComponent(NEXT):''))};
 
 /* ---------------- boot ---------------- */
 db.auth.onAuthStateChange((evt)=>{if(evt==='PASSWORD_RECOVERY'){$('#vIn').hidden=true;$('#vAuth').hidden=false;show('rs')}});
 (async function boot(){
-  paint();robot.greet();
+  paint();robot.greet();{const e=localStorage.getItem('dh_email');if(e)$('#inEmail').value=e;$('#remember').checked=localStorage.getItem('dh_remember')!=='0'}
   const qs=new URLSearchParams(location.search),hash=location.hash||'';
   if(/type=recovery/.test(hash)){$('#vAuth').hidden=false;show('rs');return}
   let s=null;try{s=(await db.auth.getSession()).data.session}catch(x){}
