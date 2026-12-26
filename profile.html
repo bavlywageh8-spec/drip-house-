@@ -2,91 +2,177 @@
 <html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https://lmjiujxxzgctlstfbupg.supabase.co wss://lmjiujxxzgctlstfbupg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>DRIPHOUSE — My account</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--m:#68f2d2;--line:#1d3937;--mut:#91a6a2}
+:root{--m:#68f2d2;--m2:#35d9b4;--line:#1d3937;--mut:#91a6a2;--card:#0a1211;--card2:#0e1918;--red:#ff7b70;--amber:#ffc857;--blue:#7cc8ff;--green:#3fd68f}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:#020303;color:#f4fbf9;font:14px "DM Sans",Cairo,sans-serif}
-a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-header{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:18px}
+body{margin:0;background:#020303;color:#f4fbf9;font:14px "DM Sans",Cairo,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+header.top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:18px}
 .brand{font:700 22px "Space Grotesk"}.brand span{color:var(--m)}
-.app{max-width:1100px;margin:0 auto 40px;display:grid;grid-template-columns:250px minmax(0,1fr);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--m),var(--m2));color:#03241d;font-weight:700}
+.btn.ghost{background:none;border:1px solid var(--line);color:#f4fbf9}.btn.ghost:hover{border-color:var(--m)}.btn.red{background:linear-gradient(135deg,#ff8f84,#ff6b5e);color:#2b0805}.btn[disabled]{opacity:.55;cursor:default}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.app{max-width:1100px;margin:0 auto 40px;display:grid;grid-template-columns:270px minmax(0,1fr);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 aside{padding:26px 14px;background:linear-gradient(170deg,#062624,#030808);text-align:center}
-.av{width:76px;height:76px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--m);font:700 24px "Space Grotesk"}
-#mail{color:var(--mut);font-size:12px;overflow-wrap:anywhere}
-nav{display:grid;gap:3px;margin-top:20px;text-align:start}
-nav button{display:flex;align-items:center;gap:12px;border:1px solid transparent;background:none;border-radius:999px;padding:11px 16px;text-align:start;white-space:nowrap;color:#dbe8e5}
-nav button.on{border-color:var(--m);color:var(--m);background:linear-gradient(90deg,#68f2d240,transparent)}
-svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.avw{position:relative;width:88px;height:88px;margin:0 auto 10px}
+.av{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--m);font:700 26px "Space Grotesk";background:#0b100f;overflow:hidden;padding:0;color:var(--m);box-shadow:0 0 0 4px #68f2d214}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.pen{position:absolute;inset-inline-end:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;border:2px solid #061413;background:var(--m);color:#03241d;display:grid;place-items:center;padding:0}
+.pen svg.i{width:15px;height:15px;stroke-width:2}
+#who{display:block;font-size:16px}#mail{color:var(--mut);font-size:12px;overflow-wrap:anywhere}
+nav#nav{margin-top:18px;text-align:start}
+.ngt{margin:16px 12px 6px;color:#7f9490;font-size:12px}
+nav button{display:flex;align-items:center;gap:12px;width:100%;border:1px solid transparent;background:none;border-radius:999px;padding:10px 16px;text-align:start;white-space:nowrap;color:#dbe8e5;margin-bottom:2px}
+nav button:hover{background:#ffffff0a}
+nav button.on{border-color:var(--m);color:#f4fbf9;background:linear-gradient(90deg,#68f2d238,transparent);box-shadow:0 0 0 1px #68f2d222 inset}
+nav button .bdg{margin-inline-start:auto;min-width:20px;height:20px;border-radius:10px;background:var(--m);color:#03241d;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+.sep{height:1px;background:#ffffff12;margin:14px 8px 0}
 main{padding:26px;background:#060a0a;min-width:0}
-.hero{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:20px;border-radius:18px;background:linear-gradient(120deg,#073431,#040b0b)}
-h1,h2{font-family:"Space Grotesk",Cairo;margin:0}h1{font-size:26px}h2{font-size:18px;margin-bottom:14px;color:var(--m)}.hero p{margin:6px 0 0;color:var(--mut)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+h1,h2,h3{font-family:"Space Grotesk",Cairo;margin:0}h1{font-size:26px;margin-bottom:14px}h2{font-size:18px;margin-bottom:14px;color:var(--m)}
 .box{border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;background:#090f0f}
-.stats .box{margin:0;color:var(--mut)}.stats b{display:block;font:700 22px "Space Grotesk";color:var(--m);margin-top:6px}
 label{display:block;color:var(--mut);font-size:12px;margin-bottom:12px}
-.f{display:flex;align-items:center;margin-top:6px;border:1px solid var(--line);border-radius:999px;background:#0b1414}.f:focus-within{border-color:var(--m)}
-input,select{width:100%;background:none;border:0;outline:0;padding:12px 18px}option{background:#0b1414}input:disabled{color:var(--mut)}
-input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 100px #0b1414 inset;-webkit-text-fill-color:#f4fbf9;caret-color:#fff;transition:background-color 9999s}
-.eye{background:none;border:0;padding:0 16px;color:var(--mut);display:grid}.eye svg{width:18px;height:18px}.eye:hover,.eye.on{color:var(--m)}
-.btn{display:inline-block;white-space:nowrap;border:1px solid var(--m);border-radius:999px;padding:11px 22px;background:var(--m);color:#001a15;font-weight:700}.ghost{background:none;color:var(--m)}
-.acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
-.row img{width:56px;height:56px;object-fit:contain;border-radius:10px;background:#000}
-.al{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.al svg{color:var(--m);margin-top:2px}.al small{display:block;color:var(--mut);margin-top:3px}
-ul.pol{margin:0;padding-inline-start:20px;line-height:1.8;color:#d6e4e1}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;text-align:center;font-size:12px;color:var(--mut)}
-.step{position:relative}.step i{position:relative;z-index:1;display:grid;place-items:center;width:30px;height:30px;margin:0 auto 8px;border-radius:50%;border:2px solid var(--line);background:#090f0f;font-style:normal}
-.step+.step:before{content:"";position:absolute;top:14px;right:50%;width:100%;height:2px;background:var(--line)}
-.step.done{color:#fff}.step.done i{background:var(--m);border-color:var(--m);color:#001a15}.step.done:before{background:var(--m)}
-nav button{position:relative}nav .dot{position:absolute;top:9px;inset-inline-end:14px;width:9px;height:9px;border-radius:50%;background:var(--m);box-shadow:0 0 0 3px #062624}
-.offer{background:linear-gradient(120deg,#0a2a26,#0a1111);border:1px solid var(--m);border-radius:14px;padding:14px;margin-bottom:12px}.offer p{margin:6px 0}.offer img{max-width:100%;max-height:150px;border-radius:10px;margin:8px 0;object-fit:cover}.tagp{display:inline-block;background:var(--m);color:#001a15;border-radius:99px;padding:2px 10px;font-weight:700;font-size:12px;margin-inline-start:6px}
-#msg{min-height:20px;color:var(--m);margin:10px 0 6px}
-@media(max-width:760px){
-header{padding:12px 10px;gap:8px}.brand{font-size:18px}header .btn{padding:8px 12px;font-size:12px}
-.app{grid-template-columns:62px minmax(0,1fr);margin:0 8px 24px;border-radius:18px}
-aside{padding:12px 6px}.av{width:44px;height:44px;margin-bottom:0;font-size:15px}#who,#mail{display:none}
-nav{margin-top:14px;gap:6px}nav button{justify-content:center;padding:11px 0}nav .lb{display:none}
-main{padding:12px}.hero{padding:16px}h1{font-size:21px}.stats{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
-.box{padding:14px}.acts .btn{flex:1}}
-/* iPhone/iPad Safari zooms the page when a focused field is under 16px. One rule for every editable control on touch screens. */
-@media (hover:none) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image]):not([type=color]):not([type=hidden]),select,textarea,[contenteditable]:not([contenteditable=false]){font-size:16px!important}}
-a,button,input,select,textarea,label,[role=button],summary{touch-action:manipulation}
-</style><script src="session-guard.js"></script></head><body>
+.f{display:flex;gap:8px;margin-top:6px;position:relative}
+input,select,textarea{width:100%;min-height:44px;border-radius:14px;border:1px solid var(--line);background:#0f191a;padding:0 14px;outline:0;color:#f4fbf9;font-size:15px}
+textarea{padding:12px 14px;min-height:84px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--m);box-shadow:0 0 0 3px #68f2d226}input:disabled{opacity:.6}
+.eye{position:absolute;inset-inline-end:6px;top:4px;width:36px;height:36px;border:0;background:none;color:var(--mut);display:grid;place-items:center}.eye.on{color:var(--m)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
+#msg{min-height:0}#msg:not(:empty){margin:0 0 14px;padding:11px 14px;border-radius:14px;background:#0b2a25;border:1px solid #2a5a52;color:#9ff3e1}
+.pol{margin:0;padding-inline-start:20px;color:#cfe0dc;line-height:1.8}
+.vban{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,#073431,#040b0b);margin-bottom:16px}
+.vban p{margin:4px 0 0;color:var(--mut)}.btn.ok{background:#12372f;color:var(--m);border:1px solid #2a5a52}
+/* ---- notifications ---- */
+.nl{display:grid;gap:10px}.nc{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);position:relative}
+.nc.un{border-color:#2a6b5f;background:linear-gradient(90deg,#0c2623,var(--card))}.nc.un::after{content:"";position:absolute;inset-inline-end:14px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--m)}
+.nic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:#0f2926;color:var(--m)}.nic.red{background:#2a1210;color:var(--red)}.nic.blue{background:#0e2230;color:var(--blue)}.nic.amber{background:#2a2410;color:var(--amber)}
+.nc b{display:block;margin-bottom:3px;font-size:14.5px}.nc p{margin:0;color:#cfe0dc;line-height:1.5}.nc small{display:block;margin-top:6px;color:var(--mut)}
+.code{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:6px 6px 6px 12px;border:1px dashed #3f8f80;border-radius:10px;font:700 14px "Space Grotesk";letter-spacing:.06em;color:var(--m)}.code button{border:0;border-radius:8px;background:#12372f;color:var(--m);padding:5px 10px;font-size:12px}
+.nhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}.nhead h1{margin:0}
+.tagp{display:inline-block;margin-inline-start:8px;padding:2px 9px;border-radius:999px;background:var(--m);color:#03241d;font-size:11px;font-weight:700;vertical-align:2px}
+.empty{text-align:center;padding:36px 10px;color:var(--mut)}.empty .btn{margin-top:12px}
+/* ---- orders ---- */
+.osearch{position:relative}.osearch svg.i{position:absolute;inset-inline-start:14px;top:12px;color:var(--mut)}.osearch input{padding-inline-start:44px;min-height:46px;border-radius:14px;background:transparent}
+.ochips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px;position:relative}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;font-weight:600}.chip.on{border-color:var(--m);color:var(--m);background:#68f2d214}
+.fmenu{position:absolute;top:42px;inset-inline-start:0;z-index:20;min-width:190px;padding:6px;border:1px solid var(--line);border-radius:14px;background:#0b1514;box-shadow:0 14px 36px #000b}.fmenu button{display:block;width:100%;text-align:start;border:0;background:none;padding:10px 12px;border-radius:10px}.fmenu button:hover,.fmenu button.on{background:#68f2d21a;color:var(--m)}
+.oc{border:1px solid var(--line);border-radius:20px;margin-bottom:14px;background:var(--card);overflow:hidden;cursor:pointer;transition:border-color .2s}.oc:hover{border-color:#2f6b60}
+.oc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;background:#0d1716;font-size:14.5px}
+.st{display:inline-flex;align-items:center;gap:8px}.st b{font-weight:600}.st.green{color:var(--green)}.st.red{color:var(--red)}.st.amber{color:var(--amber)}.st.blue{color:var(--blue)}.st.teal{color:var(--m)}.st span{color:#f4fbf9}
+.sdot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:currentColor}.sdot svg{width:13px;height:13px;stroke:#04100e;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bdgx{padding:3px 12px;border-radius:999px;background:var(--m);color:#03241d;font-weight:800;font-size:12.5px;letter-spacing:.02em}
+.oc-b{display:flex;gap:14px;align-items:center;padding:16px}
+.th{width:66px;height:66px;border-radius:14px;background:#0d1616;border:1px solid var(--line);flex:none;overflow:hidden;display:grid;place-items:center}.th img{width:100%;height:100%;object-fit:cover}
+.oc-b .tx{flex:1;min-width:0}.oc-b .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#dbe8e5;line-height:1.4}.oc-b .pr{font:700 16px "Space Grotesk";margin-top:6px}.more{color:var(--mut);font-size:12px;font-weight:400}
+.chv{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;flex:none}.chv:hover{border-color:var(--m);color:var(--m)}
+.oc-f{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 16px;padding:14px 0 16px;border-top:1px dashed #2a4642}
+.oc-f .q{font-weight:500}.stars{display:inline-flex;flex-direction:row-reverse;gap:4px}.stars button{border:0;background:none;padding:2px;color:#587570;line-height:0}.stars button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6}.stars button:hover svg,.stars button:hover~button svg{fill:var(--m);stroke:var(--m)}
+.rated{display:inline-flex;align-items:center;gap:10px;font-weight:600}.rated i{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:8px;background:#12201f;font-style:normal}.rated i svg{width:15px;height:15px;fill:var(--m);stroke:var(--m)}
+.btn.sm{min-height:38px;padding:0 16px;font-size:13.5px}.btn.line{background:none;border:1px solid var(--m);color:var(--m)}
+/* ---- modal ---- */
+.mdl{position:fixed;inset:0;z-index:200;background:#000c;backdrop-filter:blur(3px);display:grid;place-items:center;padding:18px;overflow:auto}
+.mc{width:min(640px,100%);max-height:calc(100vh - 36px);overflow:auto;border:1px solid #1f4a44;border-radius:22px;background:#0a1212;box-shadow:0 30px 80px #000}
+.mc.sm{width:min(470px,100%);text-align:center}
+.mtp{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #16302d}.sq{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:none;display:grid;place-items:center}.sq:hover{border-color:var(--m);color:var(--m)}
+.mbd{padding:18px 20px}.od-t{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.od-t h2{margin:0;color:#fff;font-size:24px}
+.live{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid #2a5a52;background:#0c2420;color:var(--m);font-size:13px;font-weight:600}.live i{width:8px;height:8px;border-radius:50%;background:currentColor}.live.red{color:var(--red);border-color:#6e2b27;background:#241210}.live.green{color:var(--green)}.live.amber{color:var(--amber);border-color:#6a5420;background:#231d0c}.live.blue{color:var(--blue);border-color:#27506e;background:#0c1c27}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;color:#b9cdc9}.meta span{display:inline-flex;align-items:center;gap:7px}.meta svg.i{width:16px;height:16px}.copy{border:0;background:none;color:#b9cdc9;display:inline-flex;align-items:center;gap:6px}.copy:hover{color:var(--m)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 6px;position:relative}.steps::before{content:"";position:absolute;top:8px;left:12.5%;right:12.5%;height:3px;background:#243533;border-radius:2px}.steps .fill{position:absolute;top:8px;left:12.5%;height:3px;background:var(--m);border-radius:2px;transition:width .3s}
+.stp{text-align:center;font-size:12px;color:#8fa6a1;position:relative}.stp i{display:block;width:18px;height:18px;border-radius:50%;margin:0 auto 8px;background:#243533;border:3px solid #0a1212;position:relative;z-index:1}.stp.d i{background:var(--m)}.stp.c i{background:#0a1212;border:3px solid var(--m);box-shadow:0 0 0 4px #68f2d233}.stp.d,.stp.c{color:#dbe8e5}
+.lv{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid #2a6b5f;background:linear-gradient(120deg,#0d3029,#0a1b19);margin:16px 0}.lv p{margin:2px 0 0;color:#b9d6cf;font-size:13px}.lv b{font-size:14.5px}
+.its{border:1px solid var(--line);border-radius:14px;background:#0b1413;margin-bottom:12px}.it{display:flex;align-items:center;gap:12px;padding:12px 14px}.it+.it{border-top:1px solid #16302d}.it .th{width:50px;height:50px;border-radius:10px}.it .nm{flex:1;min-width:0}.it .nm b{display:block;font-size:14.5px}.vt{display:inline-block;margin-top:5px;padding:2px 10px;border-radius:7px;background:#16211f;border:1px solid #223532;color:#b9cdc9;font-size:12px}.qty{padding:4px 9px;border-radius:8px;background:#16211f;border:1px solid #223532;font-size:13px}.it .pu{width:76px;text-align:end;color:#dbe8e5}.it .pt{width:84px;text-align:end;font-weight:700}
+.info{border:1px solid var(--line);border-radius:14px;background:#0b1413;padding:14px 16px;margin-bottom:12px;color:#cfe0dc;line-height:1.7}.info .h{display:flex;gap:10px;align-items:flex-start}.info .h svg.i{color:var(--m);margin-top:2px}
+.tot div{display:flex;justify-content:space-between;padding:4px 0;color:#cfe0dc}.tot .gt{margin-top:8px;padding-top:10px;border-top:1px solid #1b3331;color:var(--m);font:700 17px "Space Grotesk"}.tot .ds{color:var(--green)}
+.pay{display:flex;gap:10px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #1b3331;color:#b9cdc9}
+.fc{display:flex;gap:10px;align-items:center;margin-top:12px;padding:11px 14px;border-radius:12px;border:1px solid #2a6b5f;background:#0b2622;color:#9ff3e1;font-size:13.5px}.fc.warn{border-color:#6a5420;background:#231d0c;color:var(--amber)}.fc svg.i{width:18px;height:18px}
+.mft{display:flex;gap:12px;padding:14px 20px;border-top:1px solid #16302d;position:sticky;bottom:0;background:#0a1212}.mft .btn{flex:1;min-height:46px;border-radius:12px}
+.cw{width:70px;height:70px;border-radius:50%;margin:6px auto 12px;display:grid;place-items:center;background:#241a0c;border:1px solid #6a5420;color:var(--amber);box-shadow:0 0 30px #ffc85733}.cw svg.i{width:34px;height:34px}
+.mc.sm h2{color:#fff;font-size:26px;margin-bottom:8px}.mc.sm p{color:#b9cdc9;line-height:1.6;margin:0 0 10px}.onum{display:inline-block;padding:3px 10px;border-radius:8px;background:#12201f;color:var(--m);font-weight:700}
+.rs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px;text-align:start}.rs label{margin:0;display:inline-flex}.rs input{display:none}.rs span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:#dbe8e5;font-size:13.5px}.rs span::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid #587570}.rs input:checked+span{border-color:var(--m);background:#68f2d21a;color:#fff}.rs input:checked+span::before{background:var(--m);border-color:var(--m);box-shadow:0 0 0 3px #0a1212 inset}
+.lbl{text-align:start;font-weight:600;color:#f4fbf9;margin-top:10px;font-size:14px}
+.cerr{color:var(--red);min-height:18px;margin:6px 0 0;font-size:13px}
+/* ---- favourites ---- */
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}.fc2{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}.fc2 .im{aspect-ratio:1;background:#0d1616;display:grid;place-items:center}.fc2 .im img{width:100%;height:100%;object-fit:cover}.fc2 .tx{padding:12px}.fc2 .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}.fc2 .pr{font:700 15px "Space Grotesk";margin:6px 0 10px;color:var(--m)}.fc2 .pr s{color:var(--mut);font-weight:400;font-size:12px;margin-inline-start:6px}.fc2 .ac{display:flex;gap:8px}.fc2 .ac .btn{flex:1;min-height:36px;padding:0 10px;font-size:13px}
+/* ---- avatar picker ---- */
+.ag{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:20px}.at{position:relative;aspect-ratio:1;border-radius:16px;border:1px solid var(--line);background:#0b100f;padding:0;overflow:hidden}.at img{width:100%;height:100%;object-fit:cover}.at:hover{border-color:#3f8f80}.at.on{border:2px solid var(--m);box-shadow:0 0 22px #68f2d233}.at.on::after{content:"";position:absolute;top:8px;inset-inline-end:8px;width:22px;height:22px;border-radius:50%;background:var(--m) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2303241d' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+.at b{position:absolute;inset-inline:0;bottom:0;padding:14px 4px 5px;font-size:11px;font-weight:600;text-align:center;background:linear-gradient(0deg,#000d,transparent);color:#dbe8e5}
+/* ---- mobile ---- */
+.mtop,.mhome,.bbar{display:none}
+.hc{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#0c2623,#070d0d);margin-bottom:14px}.hc .av{width:76px;height:76px}.hc .avw{margin:0;width:76px;height:76px}.hc .id{flex:1;min-width:0}.hc .id b{display:block;font-size:20px;font-family:"Space Grotesk"}.hc .id small{color:var(--mut);overflow-wrap:anywhere}.hc .penb{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#0d1818;display:grid;place-items:center}
+.h2c{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.hq{border:1px solid var(--line);border-radius:20px;padding:14px;background:var(--card);text-align:start;display:block;width:100%}.hq .t{display:flex;align-items:center;gap:8px;font:700 16px "Space Grotesk";margin-bottom:12px}.hq .tr{display:flex;align-items:center;gap:6px}.hq .ths{display:flex;gap:6px;flex:1;min-width:0}.hq .ths .th{width:48px;height:60px;border-radius:12px}.hq .ths .th:nth-child(3){opacity:.55}.hq .em{color:var(--mut);font-size:12.5px}
+.hr{display:flex;align-items:center;gap:14px;width:100%;padding:16px;margin-bottom:10px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-align:start;font-size:16px}.hr svg.i{color:var(--mut)}.hr .ch{margin-inline-start:auto;color:var(--mut)}.hr .bdg{margin-inline-start:auto;min-width:26px;height:26px;border-radius:13px;background:#12372f;color:var(--m);font-weight:700;display:grid;place-items:center}.hr .bdg+.ch{margin-inline-start:8px}
+.mtop{align-items:center;gap:12px;margin:0 0 14px}.mtop .bk{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center}.mtop b{font:700 20px "Space Grotesk"}
+@media(max-width:820px){
+ main section h1{display:none}.nhead{justify-content:flex-end}
+ header.top{padding:14px 16px}header.top .btn.ghost[data-cart-open],header.top #backHome{display:none}
+ .app{display:block;border:0;border-radius:0;margin-bottom:0}aside{display:none}main{padding:6px 16px calc(112px + env(safe-area-inset-bottom));background:transparent}
+ .mhome{display:block}.mtop{display:flex}.mtop.nohome{display:none}
+ .ag{grid-template-columns:repeat(2,1fr)}.mc{border-radius:20px}.it .pu{display:none}.steps .stp{font-size:11px}
+ .oc-h{flex-wrap:wrap}.th{width:60px;height:60px}
+ .bbar{display:flex;position:fixed;z-index:90;inset-inline:14px;bottom:max(12px,env(safe-area-inset-bottom));justify-content:space-between;align-items:center;padding:8px;border-radius:999px;background:#0b1414e6;backdrop-filter:blur(14px);border:1px solid #1f4a44;box-shadow:0 14px 40px #000c}
+ .bbar a,.bbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#8fa6a1;padding:8px 2px;border-radius:999px;font-size:11px;font-weight:600;min-width:0;white-space:nowrap}
+ .bbar svg.i{width:24px;height:24px}.bbar .on{background:linear-gradient(135deg,#68f2d233,#35d9b41f);color:var(--m);flex:1.35;box-shadow:0 0 0 1px #68f2d244 inset}
+ .bbar .cbd{position:absolute}
+}
+@media(max-width:520px){.hq .ths .th:nth-child(3){display:none}.h2c{gap:10px}}
+</style></head>
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 19a2 2 0 0 0 4 0"/></symbol>
-<symbol id="i-account" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h4M7 14h6M15 10h2"/></symbol>
-<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
-<symbol id="i-shipping" viewBox="0 0 24 24"><path d="M3 6.5h11v9H3zM14 9.5h3.5l3 3v3H14"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
-<symbol id="i-orders" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h6"/></symbol>
-<symbol id="i-wish" viewBox="0 0 24 24"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></symbol>
-<symbol id="i-track" viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></symbol>
-<symbol id="i-terms" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></symbol>
-<symbol id="i-privacy" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4"/></symbol>
-<symbol id="i-offer" viewBox="0 0 24 24"><path d="M3.500 12.500 12 4h7.500a1 1 0 0 1 1 1v7.500L12 21l-8.500-8.500z"/><circle cx="16" cy="8" r="1.400"/></symbol>
-<symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H5.500v16H10M15 8l4 4-4 4M19 12H9.500"/></symbol>
+<symbol id="i-orders" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17.5" rx="2.2"/><path d="M9 3.5V3h6v.5M9 10h6M9 14h6M9 17.5h3.5"/></symbol>
+<symbol id="i-wish" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.6 3.9-5.4 7.5-5.4s6.7 1.8 7.5 5.4"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7.5L19 7.5V21H7zM14.5 3v4.5H19M10 12.5h6M10 16.5h6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8v5.7c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V5.8z"/><circle cx="12" cy="10.5" r="2"/><path d="M8.8 16c.7-1.3 1.9-2 3.2-2s2.5.7 3.2 2"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H5.5v16H10M15 8l4 4-4 4M19 12H9.5"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 10.5h9.6L19.5 8H6.4"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.2L16.6 4.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.2 19z M14.5 6.3l3.2 3.2"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9H3zM14 9.5h3.5l3 3v3H14"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5L12 4h7.5a1 1 0 0 1 1 1v7.5L12 21l-8.5-8.5z"/><circle cx="16" cy="8" r="1.4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z M12 10v4.5M12 17.2v.1"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.1"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V4.5h5V7M7 7l.8 12.5h8.4L17 7"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></symbol>
+<symbol id="i-tru" viewBox="0 0 24 24"><path d="M3 6.5h11v9H3zM14 9.5h3.5l3 3v3H14"/></symbol>
 </defs></svg>
-<header><a class="brand" href="index.html">DRIP<span>HOUSE</span></a><div><button class="btn ghost" id="lang">AR / EN</button> <button class="btn ghost" data-cart-open><span data-t="cart"></span> (<span data-cart-count>0</span>)</button> <a class="btn ghost" href="index.html" data-t="back"></a></div></header>
-<div class="app">
-<aside><div class="av" id="av"></div><b id="who"></b><div id="mail"></div><nav id="nav"></nav></aside>
-<main>
-<div class="hero"><div><h1 id="hi"></h1><p data-t="sub"></p></div><button class="btn" id="verBtn"></button></div>
+<header class="top"><a class="brand" href="index.html">DRIP<span>HOUSE</span></a><div><button class="btn ghost" id="lang">AR / EN</button> <button class="btn ghost" data-cart-open><span data-t="cart"></span> (<span data-cart-count>0</span>)</button> <a class="btn ghost" id="backHome" href="index.html" data-t="back"></a></div></header>
+<div class="app" id="app">
+<aside id="side"><div class="avw"><button class="av" id="avBtn" data-act="avatar" aria-label="Change avatar"></button><button class="pen" data-act="avatar" aria-label="Change avatar"><svg class="i"><use href="#i-pen"/></svg></button></div><b id="who"></b><div id="mail"></div><nav id="nav"></nav></aside>
+<main id="main">
 <div id="msg" role="status"></div>
-<section data-s="alerts"><div class="box"><h2 data-t="alerts"></h2><div id="alerts"></div></div></section>
-<section data-s="account"><div class="stats" id="stats"></div>
+<div class="mtop" id="mtop"><button class="bk" data-act="home" aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><b id="mtitle"></b></div>
+<section data-s="home" class="mhome" id="homeBox"></section>
+<section data-s="notifications"><div class="nhead"><h1 id="tNotif"></h1><button class="btn ghost sm" id="markAll"></button></div><div class="nl" id="notifs"></div></section>
+<section data-s="orders"><h1 id="tOrders"></h1><div class="osearch"><svg class="i"><use href="#i-search"/></svg><input id="osearch" type="search" autocomplete="off"></div><div class="ochips" id="ochips"></div><div id="orders"></div></section>
+<section data-s="favorites"><h1 id="tFav"></h1><div id="wish"></div></section>
+<section data-s="profile"><h1 id="tProf"></h1>
+<div class="vban" id="vban"><div><b id="vTitle"></b><p id="vState"></p></div><button class="btn" id="verBtn"></button></div>
 <div class="box" id="verBox" hidden><h2 data-t="verify"></h2><p id="verState" style="margin:0 0 12px"></p><div id="verStep" hidden><label><span data-t="vcode"></span><span class="f"><input id="vcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="000000"></span></label><div class="acts"><button class="btn ghost" id="vresend" disabled></button><button class="btn" id="vok" data-t="vconfirm"></button></div></div><button class="btn" id="vsend" data-t="vsend"></button></div>
-<div class="box"><h2 data-t="details"></h2><label><span data-t="name"></span><span class="f"><input id="name" name="name" autocomplete="name"></span></label><label><span data-t="email"></span><span class="f"><input id="email" disabled></span></label><label><span data-t="phone"></span><span class="f"><input id="phone" name="tel" type="tel" autocomplete="tel" inputmode="tel"></span></label><button class="btn" id="save" data-t="save"></button></div>
-<div class="box"><h2 data-t="address"></h2><label><span data-t="gov"></span><span class="f"><select id="gov"></select></span></label><label><span data-t="city"></span><span class="f"><input id="city" autocomplete="address-level2"></span></label><label><span data-t="street"></span><span class="f"><input id="street" autocomplete="street-address"></span></label><button class="btn" id="saveAddr" data-t="save"></button></div></section>
-<section data-s="settings"><h1 style="color:var(--m);margin-bottom:16px" data-t="settings"></h1>
+<div class="box"><h2 data-t="details"></h2>
+<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div class="avw" style="margin:0"><button class="av" data-act="avatar" id="avBtn2" aria-label="Change avatar"></button><button class="pen" data-act="avatar" aria-label="Change avatar"><svg class="i"><use href="#i-pen"/></svg></button></div><div><b id="avCap"></b><div style="color:var(--mut);font-size:13px" id="avSub"></div></div></div>
+<label><span data-t="name"></span><span class="f"><input id="name" name="name" autocomplete="name"></span></label><label><span data-t="email"></span><span class="f"><input id="email" disabled></span></label><label><span data-t="phone"></span><span class="f"><input id="phone" name="tel" type="tel" autocomplete="tel" inputmode="tel"></span></label><button class="btn" id="save" data-t="save"></button></div></section>
+<section data-s="payment"><h1 id="tPay"></h1><div id="payBox"></div></section>
+<section data-s="addresses"><h1 id="tAddr"></h1><div class="box"><h2 data-t="address"></h2><label><span data-t="gov"></span><span class="f"><select id="gov"></select></span></label><label><span data-t="city"></span><span class="f"><input id="city" autocomplete="address-level2"></span></label><label><span data-t="street"></span><span class="f"><input id="street" autocomplete="street-address"></span></label><button class="btn" id="saveAddr" data-t="save"></button></div></section>
+<section data-s="legal"><h1 id="tLegal"></h1><div id="legalBox"></div></section>
+<section data-s="security"><h1 id="tSec"></h1>
 <div class="box"><h2 data-t="password"></h2><div id="pw"></div><div class="acts"><button class="btn ghost" id="pwCancel" data-t="cancel"></button><button class="btn" id="savePw" data-t="password"></button></div></div>
-<div class="box"><h2 data-t="hist"></h2><p style="color:var(--mut);margin:0 0 12px" data-t="histn"></p><div class="acts"><button class="btn ghost" id="clrHist" data-t="clr"></button></div></div>
-<div class="box"><h2 data-t="chemail"></h2><label><span data-t="newemail"></span><span class="f"><input id="newEmail" type="email" autocomplete="email"></span></label><p style="color:var(--mut);margin:0 0 12px" data-t="emailnote"></p><div class="acts"><button class="btn" id="saveEmail" data-t="chemail"></button></div></div></section>
-<section data-s="shipping"><div class="box"><h2 data-t="shipping"></h2><ul class="pol" id="shipList"></ul></div></section>
-<section data-s="orders"><div class="box"><h2 data-t="orders"></h2><label id="osw" hidden><span class="f"><input id="osearch" type="search" autocomplete="off"></span></label><div id="orders"></div></div></section>
-<section data-s="wish"><div class="box"><h2 data-t="wish"></h2><div id="wish"></div></div></section>
-<section data-s="track"><div class="box"><h2 data-t="track"></h2><label><span data-t="num"></span><span class="f"><input id="num"><button class="btn" id="find" data-t="track"></button></span></label><div id="result"></div></div></section>
-<section data-s="terms"><div class="box"><h2 data-t="terms"></h2><p data-t="terms_intro"></p><ul class="pol"><li data-t="terms_1"></li><li data-t="terms_2"></li><li data-t="terms_3"></li></ul></div></section>
-<section data-s="privacy"><div class="box"><h2 data-t="privacy"></h2><p data-t="privacy_intro"></p><ul class="pol"><li data-t="privacy_1"></li><li data-t="privacy_2"></li><li data-t="privacy_3"></li></ul></div></section>
+<div class="box"><h2 data-t="chemail"></h2><label><span data-t="newemail"></span><span class="f"><input id="newEmail" type="email" autocomplete="email"></span></label><p style="color:var(--mut);margin:0 0 12px" data-t="emailnote"></p><div class="acts"><button class="btn" id="saveEmail" data-t="chemail"></button></div></div>
+<div class="box"><h2 data-t="hist"></h2><p style="color:var(--mut);margin:0 0 12px" data-t="histn"></p><div class="acts"><button class="btn ghost" id="clrHist" data-t="clr"></button></div></div></section>
 </main></div>
+<nav class="bbar" id="bbar" aria-label="Main"></nav>
+<div class="mdl" id="mdl" hidden role="dialog" aria-modal="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="shared.js"></script>
 <script>
@@ -99,53 +185,218 @@ sh1:['Delivery inside Egypt only — Alexandria and all governorates.','التو
 terms_intro:['Please use the store responsibly and review product details before ordering.','يرجى استخدام المتجر بمسؤولية ومراجعة تفاصيل المنتج قبل الطلب.'],terms_1:['This store and its age-restricted products are intended only for adults aged 18 or older.','هذا المتجر ومنتجاته المقيدة بالعمر مخصصة للبالغين من عمر 18 عاماً فأكثر فقط.'],terms_2:['Orders are subject to availability, delivery confirmation and the payment method selected at checkout.','تخضع الطلبات للتوفر وتأكيد التوصيل وطريقة الدفع التي تختارها عند إتمام الطلب.'],terms_3:['Reviews must be based on your genuine experience, respectful, and may be moderated before publication.','يجب أن تستند المراجعات إلى تجربتك الحقيقية وأن تكون محترمة وقد تتم مراجعتها قبل النشر.'],
 privacy_intro:['We use the details you provide to manage accounts, orders, support and reviews.','نستخدم البيانات التي تقدمها لإدارة الحسابات والطلبات والدعم والمراجعات.'],privacy_1:['Account, delivery and contact details are used to process and support your orders.','تُستخدم بيانات الحساب والتوصيل والتواصل لمعالجة طلباتك ودعمها.'],privacy_2:['Reviews are stored for moderation. Approved reviews, including the display name you choose (or Anonymous), may appear on the store.','تُحفظ المراجعات لمراجعتها. وقد تظهر المراجعات الموافقة عليها مع الاسم الذي تختاره أو باسم مجهول على المتجر.'],privacy_3:['For questions or requests about your personal information, contact the store.','للاستفسارات أو الطلبات المتعلقة ببياناتك الشخصية، تواصل مع المتجر.']};
 Object.assign(T,{wTitle:['Welcome gift: 5% off your first order','هدية الترحيب: خصم 5% على أول طلب'],wReady:['It is already yours. The discount is applied automatically at checkout, no code needed. It works on your first order only and can be combined with a promo code.','الخصم جاهز لك. بيتطبق تلقائياً عند الدفع بدون كود، وبينفع لأول طلب فقط، ويتجمع مع أي كود خصم.'],wReserved:['Applied to your order {n}. It becomes final once that order is delivered. If the order is cancelled, the discount comes back to you.','تم تطبيقه على طلبك {n}. بيتأكد نهائياً بعد توصيل الطلب. لو الطلب اتلغى الخصم بيرجعلك.'],wUsed:['You used your welcome discount on order {n}. Thank you for shopping with us!','استخدمت خصم الترحيب في الطلب {n}. شكراً لتسوقك معانا!'],wShop:['Shop now','تسوق الآن'],wBadge:['5% OFF','خصم 5%']});
-let lang=localStorage.getItem('dh_lang')==='ar'?'ar':'en',welcome=null,user,orders=[],products=[],offers=[],view='account',verOpen=false,oq='';
-const seenIds=()=>{try{return JSON.parse(localStorage.getItem('dh_seen_offers')||'[]').map(String)}catch{return[]}};
-const unseen=()=>offers.filter(o=>!seenIds().includes(String(o.id)));
-const safeUrl=u=>{u=String(u||'');return /^#/.test(u)?'index.html'+u:/^https:\/\//i.test(u)||/^(index|product|profile|orders)\.html/.test(u)?u:'index.html#shop'};
+const L=(e,a)=>lang==='ar'?a:e;
+let lang=localStorage.getItem('dh_lang')==='ar'?'ar':'en',welcome=null,user,orders=[],items={},prods=[],pmap={},offers=[],unotifs=[],anns=[],annRead=new Set(),ratings={},view='',oq='',ofilter='all',orange='all',fmenu=false,verOpen=false,lastFocus=null;
 const t=k=>T[k][lang==='ar'?1:0];
 const GOVS='Alexandria,Aswan,Asyut,Beheira,Beni Suef,Cairo,Dakahlia,Damietta,Faiyum,Gharbia,Giza,Ismailia,Kafr El Sheikh,Luxor,Matrouh,Minya,Monufia,New Valley,North Sinai,Port Said,Qalyubia,Qena,Red Sea,Sharqia,Sohag,South Sinai,Suez'.split(',');
 const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const num=o=>{const id=String(o.id);return '#'+(id.length>10?id.replace(/-/g,'').slice(0,8).toUpperCase():id)};
-const STEP={pending:0,paid:1,confirmed:1,processing:1,completed:1,shipped:2,delivered:3};
-const cancelled=o=>String(o.status||'').toLowerCase().startsWith('cancel');
-const stepOf=o=>STEP[String(o.status||'pending').toLowerCase()]??0;
-const status=o=>cancelled(o)?t('cancel_s'):t('s'+stepOf(o));
+const num=o=>'#'+o.id;
+const say=m=>{$('#msg').textContent=m;if(m)clearTimeout(say.t),say.t=setTimeout(()=>{$('#msg').textContent=''},6000)};
+const isMobile=()=>matchMedia('(max-width:820px)').matches;
+const money=n=>'EGP '+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fdate=d=>new Date(d).toLocaleDateString(lang==='ar'?'ar-EG-u-nu-latn':'en-US',{year:'numeric',month:'short',day:'numeric'});
+const fdt=d=>new Date(d).toLocaleString(lang==='ar'?'ar-EG-u-nu-latn':'en-GB',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+const safeUrl=u=>{u=String(u||'');return /^#/.test(u)?'index.html'+u:/^https:\/\//i.test(u)||/^(index|product|profile|orders)\.html/.test(u)?u:'index.html#shop'};
 const wishIds=()=>(user.user_metadata?.wishlist||[]).map(String);
-const say=m=>$('#msg').textContent=m;
-const NAV=[['alerts','bell'],['account','account'],['settings','settings'],['shipping','shipping'],['orders','orders'],['wish','wish'],['track','track'],['terms','terms'],['privacy','privacy']];
-function showResult(o){
-  if(!o){$('#result').textContent=t('nf');return}
-  const at=stepOf(o);
-  $('#result').innerHTML=`<b>${esc(num(o))}</b> · ${esc(status(o))}`+(cancelled(o)?'':`<div class="steps">${[0,1,2,3].map(i=>`<div class="step ${i<=at?'done':''}"><i>${i<=at?'✓':''}</i>${t('s'+i)}</div>`).join('')}</div>`);
-}
-function go(v){
-  if(v==='track'&&!orders.length)v='account';
-  view=v;say('');if(v==='alerts'&&offers.length){try{localStorage.setItem('dh_seen_offers',JSON.stringify(offers.map(o=>String(o.id))))}catch(e){}$$('#nav .dot').forEach(d=>d.remove())}$$('[data-s]').forEach(s=>s.hidden=s.dataset.s!==v);
+const cancelled=o=>String(o.status||'').toLowerCase().startsWith('cancel');
+const STEP={pending:0,paid:1,confirmed:1,processing:1,completed:1,shipped:2,delivered:3};
+const stepOf=o=>STEP[String(o.status||'pending').toLowerCase()]??0;
+const sKey=o=>cancelled(o)?'cancelled':({pending:'placed',paid:'confirmed',confirmed:'confirmed',processing:'confirmed',completed:'confirmed',shipped:'shipped',delivered:'delivered'}[String(o.status||'pending').toLowerCase()]||'placed');
+const SM={placed:['Placed','تم استلام الطلب','amber','clock'],confirmed:['Confirmed','تم التأكيد','teal','check'],shipped:['On the way','في الطريق','blue','truck'],delivered:['Delivered','تم التوصيل','green','check'],cancelled:['Cancelled','ملغي','red','x']};
+const canCancel=o=>['pending','confirmed','processing'].includes(String(o.status||'').toLowerCase())&&Date.now()-new Date(o.created_at).getTime()<864e5;
+const thumb=p=>p?(p.image_url||p.image||(p.gallery_urls&&p.gallery_urls[0])||''):'';
+const AV=[['a1','Classic','كلاسيك'],['a2','Hello','أهلاً'],['a3','Cool','كول'],['a4','Shy','خجول'],['a5','Cutie','لطيف'],['a6','Thumbs up','تمام'],['a7','Music lover','عاشق الموسيقى'],['a8','Wow','يا سلام'],['a9','Smirk','واثق'],['a10','Chill','هادي']];
+const avKey=()=>{const k=user?.user_metadata?.avatar;return AV.some(a=>a[0]===k)?k:''};
+const initials=()=>(user.user_metadata?.full_name||user.email.split('@')[0]).slice(0,2).toUpperCase();
+const avInner=()=>avKey()?`<img src="avatars/${avKey()}.png" alt="">`:esc(initials());
+const star=()=>`<svg viewBox="0 0 24 24"><use href="#i-star"/></svg>`;
+
+/* ---------- navigation ---------- */
+const GROUPS=[['Main / Activity','النشاط الرئيسي',[['notifications','bell','Notifications','الإشعارات'],['orders','orders','Orders','الطلبات'],['favorites','wish','Favorites','المفضلة']]],
+ ['Account & Settings','الحساب والإعدادات',[['profile','user','Profile','الملف الشخصي'],['payment','card','Payment','الدفع'],['addresses','pin','Addresses','العناوين']]],
+ ['Legal & Information','القانونية والمعلومات',[['legal','doc','Legal & Policies','السياسات والشروط'],['security','shield','Account security','أمان الحساب']]],
+ ['Session','الجلسة',[['logout','out','Log out','تسجيل الخروج']]]];
+const VIEWS=['home','notifications','orders','favorites','profile','payment','addresses','legal','security'];
+const TITLE=v=>{for(const g of GROUPS)for(const i of g[2])if(i[0]===v)return L(i[2],i[3]);return L('My account','حسابي')};
+const unreadCount=()=>unotifs.filter(n=>!n.read_at).length+anns.filter(a=>!annRead.has(a.id)).length+offers.filter(o=>!seenIds().includes(String(o.id))).length+(welcome&&welcome.s==='ready'?1:0);
+const seenIds=()=>{try{return JSON.parse(localStorage.getItem('dh_seen_offers')||'[]').map(String)}catch{return[]}};
+function go(v,push){
+  if(!VIEWS.includes(v))v=isMobile()?'home':'orders';
+  if(v==='home'&&!isMobile())v='profile';
+  view=v;say('');
+  $$('[data-s]').forEach(s=>s.hidden=s.dataset.s!==v);
+  $('#mtop').hidden=v==='home'||!isMobile();$('#mtitle').textContent=TITLE(v);
   $$('#nav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
+  drawBar();
+  try{history.replaceState(null,'','#'+v)}catch(e){}
+  if(v==='notifications')markRead();
+  if(push!==false)scrollTo(0,0);
 }
+
+/* ---------- avatar ---------- */
+function openAvatar(){
+  let pick=avKey()||'';
+  const html=`<div class="mc"><div class="mtp"><b style="font:700 20px 'Space Grotesk'">${L('Choose Avatar','اختر صورتك الرمزية')}</b><button class="sq" data-act="close" aria-label="Close">${ic('x')}</button></div><div class="ag" id="ag">${AV.map(a=>`<button class="at${a[0]===pick?' on':''}" data-pick="${a[0]}" aria-label="${esc(L(a[1],a[2]))}" aria-pressed="${a[0]===pick}"><img src="avatars/${a[0]}.png" alt=""><b>${esc(L(a[1],a[2]))}</b></button>`).join('')}</div><div class="mft"><button class="btn ghost" data-act="close">${L('Cancel','إلغاء')}</button><button class="btn" id="avSave" ${pick?'':'disabled'}>${L('Save avatar','حفظ الصورة')}</button></div></div>`;
+  openModal(html);
+  $('#ag').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;pick=b.dataset.pick;$$('#ag .at').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});$('#avSave').disabled=false};
+  $('#avSave').onclick=async()=>{$('#avSave').disabled=true;const ok=await update({data:{avatar:pick}},'saved');closeModal();if(!ok)say(t('err'))};
+}
+
+/* ---------- modal ---------- */
+function openModal(html,wide){lastFocus=document.activeElement;const m=$('#mdl');m.innerHTML=html;m.hidden=false;document.body.style.overflow='hidden';const f=m.querySelector('button.btn,button.sq');if(f)f.focus({preventScroll:true})}
+function closeModal(){const m=$('#mdl');m.hidden=true;m.innerHTML='';document.body.style.overflow='';if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}}
+$('#mdl').addEventListener('mousedown',e=>{if(e.target.id==='mdl')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mdl').hidden)closeModal()});
+
+/* ---------- notifications ---------- */
+const ORDER_MSG={order_confirmed:['Your order {n} has been confirmed! We\'re preparing it for you. Thank you for choosing DRIPHOUSE!','تم تأكيد طلبك {n}! نقوم بتجهيزه لك الآن. شكراً لاختيارك DRIPHOUSE!','check',''],
+ order_shipped:['Good news! Your order {n} is on its way to you. Get ready to receive your package!','أخبار سارة! طلبك {n} في الطريق إليك. استعد لاستلام شحنتك!','truck','blue'],
+ order_delivered:['Your order {n} has been delivered successfully. We hope you enjoy your purchase!','تم توصيل طلبك {n} بنجاح. نتمنى أن تستمتع بمشترياتك!','box',''],
+ order_cancelled:['Unfortunately, your order {n} has been cancelled. For more information, please contact our support team.','للأسف، تم إلغاء طلبك {n}. لمزيد من المعلومات يرجى التواصل مع فريق الدعم.','x','red']};
+const TITLES={order_confirmed:['Order confirmed','تم تأكيد الطلب'],order_shipped:['On the way','طلبك في الطريق'],order_delivered:['Order delivered','تم توصيل الطلب'],order_cancelled:['Order cancelled','تم إلغاء الطلب']};
+function notifList(){
+  const out=[];
+  unotifs.forEach(n=>out.push({t:new Date(n.created_at),un:!n.read_at,html:(()=>{const m=ORDER_MSG[n.kind];if(!m)return '';return `<div class="nic ${m[3]}">${ic(m[2])}</div><div><b>${esc(L(...TITLES[n.kind]))}</b><p>${esc(L(m[0],m[1]).replace('{n}','#'+n.order_id))}</p><small>${fdt(n.created_at)}</small></div>`})()}));
+  anns.forEach(a=>{const ti=(lang==='ar'&&a.title_ar)||a.title_en,bo=(lang==='ar'&&a.body_ar)||a.body_en||'';out.push({t:new Date(a.created_at),un:!annRead.has(a.id),html:`<div class="nic ${a.kind==='news'?'blue':'amber'}">${ic(a.kind==='news'?'bell':'tag')}</div><div><b>${esc(ti)}${a.kind==='promo'?`<span class="tagp">${L('New promo','كود جديد')}</span>`:''}</b>${bo?`<p>${esc(bo)}</p>`:''}${a.promo_code?`<div class="code"><span>${esc(a.promo_code)}</span><button data-copy="${esc(a.promo_code)}">${L('Copy','نسخ')}</button></div>`:''}<small>${fdt(a.created_at)}</small></div>`})});
+  offers.forEach(o=>out.push({t:new Date(o.created_at||o.starts_at||0),un:!seenIds().includes(String(o.id)),html:`<div class="nic amber">${ic('gift')}</div><div><b>${esc(o.title)}${o.discount_text?`<span class="tagp">${esc(o.discount_text)}</span>`:''}</b>${o.description?`<p>${esc(o.description)}</p>`:''}<p style="margin-top:8px"><a class="btn sm" href="${esc(safeUrl(o.button_url))}">${esc(o.button_text||L('Shop now','تسوق الآن'))}</a></p>${o.ends_at?`<small>${L('Valid until','ساري حتى')} ${fdate(o.ends_at)}</small>`:''}</div>`}));
+  return out.sort((a,b)=>b.t-a.t);
+}
+function drawNotifs(){
+  const w=welcome?(()=>{const n=welcome.order?'#'+esc(welcome.order):'';const body=welcome.s==='ready'?t('wReady'):welcome.s==='reserved'?t('wReserved').replace('{n}',n):t('wUsed').replace('{n}',n);return `<div class="nc ${welcome.s==='ready'?'un':''}" id="welcomeAlert" data-state="${welcome.s}"><div class="nic">${ic('gift')}</div><div><b>${t('wTitle')}<span class="tagp">${t('wBadge')}</span></b><p>${body}</p>${welcome.s==='ready'?`<p style="margin-top:8px"><a class="btn sm" href="index.html#shop">${t('wShop')}</a></p>`:''}</div></div>`})():'';
+  const l=notifList();
+  $('#notifs').innerHTML=(w||l.length)?`<div class="nl">${w}${l.map(n=>`<div class="nc${n.un?' un':''}">${n.html}</div>`).join('')}</div>`:`<div class="empty">${ic('bell')}<p>${L('No notifications yet. New promo codes and order updates will appear here.','لا توجد إشعارات بعد. هتلاقي هنا أكواد الخصم الجديدة وتحديثات طلباتك.')}</p></div>`;
+}
+async function markRead(){
+  const ids=unotifs.filter(n=>!n.read_at).map(n=>n.id),aids=anns.filter(a=>!annRead.has(a.id)).map(a=>a.id);
+  try{localStorage.setItem('dh_seen_offers',JSON.stringify(offers.map(o=>String(o.id))))}catch(e){}
+  if(ids.length||aids.length){try{await db.rpc('mark_notifications_read',{p_user_ids:ids.length?ids:null,p_announcement_ids:aids.length?aids:null});unotifs.forEach(n=>{if(!n.read_at)n.read_at=new Date().toISOString()});aids.forEach(i=>annRead.add(i))}catch(e){}}
+  drawNav();drawHome();drawBar();
+}
+
+/* ---------- orders ---------- */
+function orderCard(o){
+  const k=sKey(o),m=SM[k],its=items[o.id]||[],f=its[0],p=f&&pmap[String(f.product_id)],date=k==='delivered'?(o.delivered_at||o.created_at):k==='cancelled'?(o.cancelled_at||o.created_at):o.created_at;
+  const head=(k==='delivered'||k==='cancelled')?`<b>${L(m[0],m[1])}</b><span>${L('on','في')} ${fdate(date)}</span>`:`<b>${L(m[0],m[1])}</b><span>· ${L('ordered','تم الطلب')} ${fdate(date)}</span>`;
+  const rt=ratings[o.id];
+  let foot='';
+  if(k==='delivered'&&!rt)foot=`<span class="q">${L('What would you rate it?','إيه تقييمك للطلب؟')}</span><span class="stars" role="group" aria-label="${L('Rate this order','قيّم الطلب')}">${[5,4,3,2,1].map(n=>`<button data-act="rate" data-id="${o.id}" data-n="${n}" aria-label="${n}">${star()}</button>`).join('')}</span>`;
+  else if(k==='delivered')foot=`<span class="rated"><i>${star()}${rt}</i>${L('Rating submitted. Thanks!','تم إرسال التقييم. شكراً!')}</span><span style="display:flex;gap:8px">${reviewed(o.id)?`<span class="btn sm line" style="opacity:.6">${L('Review sent','تم إرسال المراجعة')}</span>`:`<button class="btn sm line" data-act="review" data-id="${o.id}">${L('Add a review','أضف مراجعة')}</button>`}<button class="btn sm ghost" data-act="reorder" data-id="${o.id}">${L('Reorder','إعادة الطلب')}</button></span>`;
+  else if(k==='cancelled')foot=`<span class="q">${L('Order again anytime','اطلب مرة تانية في أي وقت')}</span><button class="btn sm line" data-act="reorder" data-id="${o.id}">${L('Order again','اطلب تاني')}</button>`;
+  else foot=`<span class="q" style="color:var(--mut)">${k==='shipped'?L('Arriving soon','هيوصلك قريباً'):canCancel(o)?L('Free cancellation within 24 hours','إلغاء مجاني خلال 24 ساعة'):L('We are preparing your order','نجهز طلبك الآن')}</span><button class="btn sm ghost" data-act="open" data-id="${o.id}">${L('View details','التفاصيل')}</button>`;
+  return `<article class="oc" data-act="open" data-id="${o.id}"><div class="oc-h"><span class="st ${m[2]}"><span class="sdot"><svg viewBox="0 0 24 24"><use href="#i-${m[3]}"/></svg></span>${head}</span><span class="bdgx">DRIPHOUSE</span></div><div class="oc-b"><div class="th">${thumb(p)?`<img src="${esc(thumb(p))}" alt="" loading="lazy">`:''}</div><div class="tx"><div class="nm">${esc(f?f.name:num(o))}${its.length>1?` <span class="more">+${its.length-1} ${L('more','أخرى')}</span>`:''}</div><div class="pr">${money(o.total)}</div></div><button class="chv" data-act="open" data-id="${o.id}" aria-label="${L('Order details','تفاصيل الطلب')}">${ic('chev')}</button></div><div class="oc-f">${foot}</div></article>`;
+}
+const reviewed=id=>{try{return localStorage.getItem('dh_rev_'+id)==='1'}catch(e){return false}};
 function drawOrders(){
-  const has=orders.length>0,q=oq.trim().toLowerCase().replace('#','');$('#osw').hidden=!has;$('#osearch').placeholder=t('osearch');
-  const list=orders.filter(o=>!q||num(o).slice(1).toLowerCase().includes(q)||status(o).toLowerCase().includes(q)||String(o.status||'').toLowerCase().includes(q));
-  $('#orders').innerHTML=!has?`<div style="text-align:center;padding:26px 0"><p style="color:var(--mut)">${t('noorders')}</p><a class="btn" href="index.html#shop">${t('shopnow')}</a></div>`:!list.length?`<p>${t('noorderq')}</p>`:list.map(o=>`<div class="row"><span><b>${esc(num(o))}</b> · ${new Date(o.created_at).toLocaleDateString('en-GB')} · L.E ${Number(o.total||0)} · ${esc(status(o))}</span><button class="btn ghost" data-track="${esc(o.id)}">${t('track')}</button></div>`).join('')+`<p><a class="btn" href="orders.html">${t('full')}</a></p>`;
+  $('#osearch').placeholder=L('Search all orders','ابحث في كل الطلبات');
+  const chips=[['delivered',L('Delivered','تم التوصيل')],['cancelled',L('Cancelled','ملغية')],['active',L('In progress','قيد التنفيذ')]];
+  const rl={all:L('All time','كل الأوقات'),30:L('Last 30 days','آخر 30 يوم'),90:L('Last 3 months','آخر 3 شهور'),365:L('Last 12 months','آخر 12 شهر')};
+  $('#ochips').innerHTML=`<button class="chip${orange!=='all'?' on':''}" data-act="fmenu" aria-haspopup="true" aria-expanded="${fmenu}">${ic('filter')}${L('Filter','تصفية')} ▾</button>${chips.map(c=>`<button class="chip${ofilter===c[0]?' on':''}" data-act="chip" data-v="${c[0]}">${c[1]}</button>`).join('')}${fmenu?`<div class="fmenu" role="menu">${Object.keys(rl).map(k=>`<button role="menuitem" data-act="range" data-v="${k}" class="${String(orange)===k?'on':''}">${rl[k]}</button>`).join('')}</div>`:''}`;
+  const q=oq.trim().toLowerCase().replace('#','');
+  const list=orders.filter(o=>{if(orange!=='all'&&Date.now()-new Date(o.created_at)>Number(orange)*864e5)return false;const k=sKey(o);if(ofilter==='active'?!['placed','confirmed','shipped'].includes(k):ofilter!=='all'&&k!==ofilter)return false;
+    return !q||String(o.id)===q||String(o.id).includes(q)||(items[o.id]||[]).some(i=>String(i.name).toLowerCase().includes(q))||L(SM[k][0],SM[k][1]).toLowerCase().includes(q)});
+  $('#orders').innerHTML=!orders.length?`<div class="empty">${ic('orders')}<p>${L('You have not placed any orders yet.','لسه معملتش أي طلب.')}</p><a class="btn" href="index.html#shop">${L('Start shopping','ابدأ التسوق')}</a></div>`:!list.length?`<div class="empty"><p>${L('No orders match your search.','مفيش طلبات مطابقة للبحث.')}</p></div>`:list.map(orderCard).join('');
 }
-const GIFT='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M8.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 1 1 0 5"/></svg>';
-function welcomeCard(){if(!welcome)return '';const n=welcome.order?'#'+esc(welcome.order):'';const body=welcome.s==='ready'?t('wReady'):welcome.s==='reserved'?t('wReserved').replace('{n}',n):t('wUsed').replace('{n}',n);
-  return `<div class="offer" id="welcomeAlert" data-state="${welcome.s}" style="border-color:var(--m)"><b>${GIFT} ${t('wTitle')}</b><span class="tagp">${t('wBadge')}</span><p>${body}</p>${welcome.s==='ready'?`<a class="btn" href="index.html#shop">${t('wShop')}</a>`:''}</div>`}
+function detailHTML(id){
+  const o=orders.find(x=>String(x.id)===String(id));if(!o)return '';
+  const k=sKey(o),m=SM[k],its=items[o.id]||[],sub=its.reduce((s,i)=>s+Number(i.price||0)*Number(i.qty||1),0),wel=Number(o.welcome_discount||0),pro=Number(o.discount_amount||0),ship=Math.max(0,Number(o.total||0)-(sub-wel-pro)),at=stepOf(o),done=k==='delivered';
+  const steps=[L('Placed','تم الطلب'),L('Confirmed','تم التأكيد'),L('Out for Delivery','في الطريق'),L('Delivered','تم التوصيل')];
+  const LV={placed:[L('Order placed','تم استلام طلبك'),L('We received your order and will confirm it shortly.','استلمنا طلبك وهنأكده قريباً.')],confirmed:[L('Order confirmed','تم تأكيد طلبك'),L('We\'re preparing your order for delivery.','نجهز طلبك للتوصيل الآن.')],shipped:[L('On the way','طلبك في الطريق'),L('Get ready to receive your package!','استعد لاستلام شحنتك!')],delivered:[L('Delivered','تم التوصيل'),L('Delivered successfully. We hope you enjoy your purchase!','تم التوصيل بنجاح. نتمنى أن تستمتع بمشترياتك!')],cancelled:[L('Order cancelled','تم إلغاء الطلب'),(o.cancel_reason?L('Reason: ','السبب: ')+RS[o.cancel_reason][lang==='ar'?1:0]+'. ':'')+L('For more information, please contact our support team.','لمزيد من المعلومات يرجى التواصل مع فريق الدعم.')]}[k];
+  const cc=canCancel(o),active=!done&&k!=='cancelled';
+  return `<div class="mc"><div class="mtp"><button class="sq" data-act="close" aria-label="Back">${ic('back')}</button><button class="sq" data-act="close" aria-label="Close">${ic('x')}</button></div><div class="mbd">
+<div class="od-t"><h2>${L('Order Details','تفاصيل الطلب')}</h2><span class="live ${m[2]}">${active?'<i></i>LIVE · ':''}${L(m[0],m[1])}</span></div>
+<div class="meta"><span>${L('Order Number:','رقم الطلب:')} <b>${num(o)}</b></span><span>${ic('clock')}${fdt(o.created_at)}</span><button class="copy" data-act="copyid" data-id="${o.id}">${ic('copy')}${L('Copy Order ID','نسخ رقم الطلب')}</button></div>
+<div class="meta"><span>${ic('cal')}${L('Payment:','الدفع:')} ${L('Cash on Delivery','الدفع عند الاستلام')}</span>${o.promo_code?`<span>${ic('tag')}${esc(o.promo_code)}</span>`:''}${wel>0?`<span>${ic('gift')}${L('Welcome 5%','خصم الترحيب 5%')}</span>`:''}</div>
+${k==='cancelled'?'':`<div class="steps"><div class="fill" style="width:${Math.min(at,3)/3*75}%"></div>${steps.map((s,i)=>`<div class="stp ${done||i<at?'d':i===at?'c':''}"><i></i>${s}</div>`).join('')}</div>`}
+<div class="lv"${k==='cancelled'?' style="border-color:#6e2b27;background:linear-gradient(120deg,#2a1210,#0a1212)"':''}><span class="nic ${m[2]==='red'?'red':m[2]==='blue'?'blue':m[2]==='amber'?'amber':''}">${ic(m[3]==='x'?'x':m[3])}</span><div><b>${esc(LV[0])}</b><p>${esc(LV[1])}</p></div></div>
+<div class="its">${its.map(i=>{const p=pmap[String(i.product_id)],parts=String(i.name).split(' — '),nm=parts[0],v=parts[1];return `<div class="it"><div class="th">${thumb(p)?`<img src="${esc(thumb(p))}" alt="" loading="lazy">`:''}</div><div class="nm"><b>${esc(nm)}</b>${v?`<span class="vt">${esc(v)}</span>`:''}</div><span class="qty">x ${Number(i.qty)}</span><span class="pu">${money(i.price)}</span><b class="pt">${money(Number(i.price)*Number(i.qty))}</b></div>`}).join('')}</div>
+<div class="info"><div class="h">${ic('truck')}<div><div>${esc(o.address||'')}</div><div style="color:var(--mut)">${esc(o.phone||'')}${o.customer_name?' · '+esc(o.customer_name):''}</div></div></div></div>
+<div class="info tot"><div><span>${L('Subtotal','المجموع الفرعي')}</span><span>${money(sub)}</span></div><div><span>${L('Shipping Fee','رسوم الشحن')}</span><span>${ship?money(ship):L('Free','مجاني')}</span></div>${wel>0?`<div class="ds"><span>${L('Welcome discount (5%)','خصم الترحيب (5%)')}</span><span>− ${money(wel)}</span></div>`:''}${pro>0?`<div class="ds"><span>${L('Promo','كود الخصم')} ${esc(o.promo_code||'')}</span><span>− ${money(pro)}</span></div>`:''}<div class="gt"><span>${L('Grand Total','الإجمالي')}</span><span>${money(o.total)}</span></div>
+<div class="pay">${ic('card')}<span>${L('Cash on Delivery / WhatsApp confirmed','الدفع عند الاستلام / تأكيد عبر واتساب')}</span></div>
+${active?(cc?`<div class="fc">${ic('info')}${L('Free cancellation is available within 24 hours of placing the order.','الإلغاء المجاني متاح خلال 24 ساعة من وقت الطلب.')}</div>`:`<div class="fc warn">${ic('info')}${L('The 24-hour free cancellation window has passed. Please contact our support team.','انتهت مهلة الإلغاء المجاني (24 ساعة). يرجى التواصل مع فريق الدعم.')}</div>`):''}</div>
+</div><div class="mft"><button class="btn" data-act="reorder" data-id="${o.id}">${L('Reorder items','إعادة طلب المنتجات')}</button>${cc?`<button class="btn ghost" data-act="cancelopen" data-id="${o.id}">${L('Cancel order','إلغاء الطلب')}</button>`:''}</div></div>`;
+}
+const RS={changed_mind:['Changed my mind','غيّرت رأيي'],ordered_by_mistake:['Ordered by mistake','طلبت بالغلط'],found_cheaper:['Found a better price','لقيت سعر أحسن'],wrong_address:['Wrong address','العنوان غلط'],delivery_too_long:['Delivery takes too long','التوصيل بياخد وقت طويل'],other:['Other','سبب آخر']};
+function cancelHTML(o){return `<div class="mc sm"><div class="mtp" style="border:0;justify-content:flex-end"><button class="sq" data-act="close" aria-label="Close">${ic('x')}</button></div><div class="mbd" style="padding-top:0"><div class="cw">${ic('alert')}</div><h2>${L('Cancel Order','إلغاء الطلب')}</h2><p>${L('Are you sure? Your items go back to stock and any discount you used on this order is restored to you.','متأكد؟ المنتجات هترجع للمخزون وأي خصم استخدمته في الطلب ده هيرجعلك.')}</p><p>${L('Order number','رقم الطلب')} <span class="onum">${num(o)}</span></p>
+<div class="lbl">${L('Select reason for cancellation','اختر سبب الإلغاء')}</div><div class="rs" role="radiogroup">${Object.keys(RS).map((k,i)=>`<label><input type="radio" name="cr" value="${k}" ${i===0?'checked':''}><span>${esc(L(RS[k][0],RS[k][1]))}</span></label>`).join('')}</div>
+<div class="lbl">${L('Optional','اختياري')}</div><textarea id="ccom" maxlength="300" placeholder="${L('Add a comment (optional)','أضف تعليقاً (اختياري)')}" style="margin-top:8px"></textarea><div class="cerr" id="cerr" role="alert"></div></div>
+<div class="mft"><button class="btn" data-act="keep" data-id="${o.id}">${L('Keep Order / Back','الإبقاء على الطلب')}</button><button class="btn red" data-act="cancelgo" data-id="${o.id}">${ic('trash')}${L('Confirm Cancel','تأكيد الإلغاء')}</button></div></div>`}
+const ERR={CANCEL_WINDOW_PASSED:['The 24-hour free cancellation window has passed. Please contact support.','انتهت مهلة الإلغاء (24 ساعة). يرجى التواصل مع الدعم.'],NOT_CANCELLABLE:['This order can no longer be cancelled.','لا يمكن إلغاء هذا الطلب الآن.'],ORDER_NOT_FOUND:['Order not found.','الطلب غير موجود.'],AUTH_REQUIRED:['Please sign in again.','يرجى تسجيل الدخول مرة أخرى.'],ALREADY_RATED:['You already rated this order.','لقد قيّمت هذا الطلب من قبل.'],NOT_DELIVERED:['You can rate an order after it is delivered.','يمكنك التقييم بعد توصيل الطلب.']};
+const errMsg=e=>{const m=String(e&&e.message||'');for(const k in ERR)if(m.includes(k))return L(...ERR[k]);return /function|schema cache|does not exist/i.test(m)?L('This feature is not installed yet. Run the latest SQL migration.','هذه الميزة غير مفعّلة بعد. شغّل آخر ملف SQL.'):L('Something went wrong. Please try again.','حصل خطأ. حاول مرة أخرى.')};
+async function cancelOrder(id){
+  const o=orders.find(x=>String(x.id)===String(id)),reason=(document.querySelector('input[name=cr]:checked')||{}).value||'other',com=$('#ccom').value.trim(),b=document.querySelector('[data-act=cancelgo]');b.disabled=true;
+  const r=await db.rpc('cancel_my_order',{p_order:Number(id),p_reason:reason,p_comment:com||null});
+  if(r.error){b.disabled=false;$('#cerr').textContent=errMsg(r.error);return}
+  Object.assign(o,{status:'cancelled',cancel_reason:reason,cancel_comment:com||null,cancelled_at:new Date().toISOString()});
+  closeModal();drawOrders();drawHome();say(L('Your order '+num(o)+' has been cancelled.','تم إلغاء طلبك '+num(o)+'.'));
+}
+async function rate(id,n){
+  const r=await db.rpc('rate_order',{p_order:Number(id),p_stars:n});
+  if(r.error){say(errMsg(r.error));return}
+  ratings[id]=n;drawOrders();say(L('Rating submitted. Thanks!','تم إرسال التقييم. شكراً!'));
+}
+function reviewModal(id){
+  const o=orders.find(x=>String(x.id)===String(id)),its=items[id]||[];if(!o)return;
+  openModal(`<div class="mc sm"><div class="mtp" style="border:0;justify-content:flex-end"><button class="sq" data-act="close" aria-label="Close">${ic('x')}</button></div><div class="mbd" style="padding-top:0;text-align:start"><h2 style="text-align:center">${L('Add a review','أضف مراجعة')}</h2><p style="text-align:center">${L('Your rating','تقييمك')}: ${'★'.repeat(ratings[id]||0)}</p>${its.length>1?`<label>${L('Product','المنتج')}<span class="f"><select id="rvp">${its.map(i=>`<option value="${esc(i.product_id)}">${esc(String(i.name).split(' — ')[0])}</option>`).join('')}</select></span></label>`:''}<label>${L('Your review','مراجعتك')}<span class="f"><textarea id="rvt" maxlength="500" placeholder="${L('Tell others what you think…','قول رأيك للآخرين…')}"></textarea></span></label><div class="cerr" id="cerr" role="alert"></div></div><div class="mft"><button class="btn ghost" data-act="close">${L('Cancel','إلغاء')}</button><button class="btn" data-act="reviewgo" data-id="${id}">${L('Submit review','إرسال المراجعة')}</button></div></div>`);
+}
+async function sendReview(id){
+  const body=$('#rvt').value.trim();if(body.length<3){$('#cerr').textContent=L('Please write a few words.','اكتب بضع كلمات من فضلك.');return}
+  const its=items[id]||[],pid=$('#rvp')?$('#rvp').value:its[0]&&its[0].product_id,name=(user.user_metadata?.full_name||user.email.split('@')[0]).slice(0,80);
+  const r=await db.from('product_reviews').insert({product_id:String(pid),reviewer_name:name,rating:ratings[id]||5,body,order_id:String(id),status:'pending'});
+  if(r.error){$('#cerr').textContent=errMsg(r.error);return}
+  try{localStorage.setItem('dh_rev_'+id,'1')}catch(e){}
+  closeModal();drawOrders();say(L('Thank you! Your review will appear after approval.','شكراً! مراجعتك هتظهر بعد الموافقة عليها.'));
+}
+function reorder(id){
+  const its=items[id]||[],cart=window.DHCart?DHCart.load():[];let added=0,skipped=0;
+  its.forEach(it=>{const p=pmap[String(it.product_id)];if(!p||p.active===false||(p.stock!=null&&Number(p.stock)<1)){skipped++;return}
+    const v=String(it.name).split(' — ')[1]||'',key=String(p.id)+'|'+v,ex=cart.find(c=>String(c.id)+'|'+(c.v||'')===key);
+    if(ex)ex.qty=Math.min(50,Number(ex.qty||1)+Number(it.qty));else cart.push({id:String(p.id),qty:Math.min(50,Number(it.qty)||1),v});added++});
+  if(added&&window.DHCart){DHCart.save(cart);closeModal();DHCart.open()}
+  say(added?(L(added+' item(s) added to your cart.',added+' منتج أُضيف إلى سلتك.')+(skipped?' '+L(skipped+' unavailable.',skipped+' غير متاح.'):'')):L('These items are no longer available.','هذه المنتجات لم تعد متاحة.'));
+}
+
+/* ---------- favourites / payment / legal / home / bar ---------- */
+function drawFav(){
+  const saved=prods.filter(p=>wishIds().includes(String(p.id)));
+  $('#wish').innerHTML=saved.length?`<div class="fg">${saved.map(p=>{const pr=Number(p.price||0)*(1-Number(p.discount_percent||0)/100);return `<div class="fc2"><a class="im" href="product.html?id=${esc(p.id)}">${thumb(p)?`<img src="${esc(thumb(p))}" alt="" loading="lazy">`:''}</a><div class="tx"><div class="nm">${esc(p.name)}</div><div class="pr">${money(pr)}${p.discount_percent?`<s>${money(p.price)}</s>`:''}</div><div class="ac"><a class="btn" href="product.html?id=${esc(p.id)}">${t('view')}</a><button class="btn ghost" data-remove="${esc(p.id)}" aria-label="${t('remove')}">${ic('trash')}</button></div></div></div>`}).join('')}</div>`:`<div class="empty">${ic('wish')}<p>${L('Your favourites list is empty. Tap the heart on any product to save it here.','قائمة المفضلة فاضية. اضغط على القلب في أي منتج علشان تحفظه هنا.')}</p><a class="btn" href="index.html#shop">${L('Browse products','تصفح المنتجات')}</a></div>`;
+}
+function drawStatic(){
+  $('#tNotif').textContent=TITLE('notifications');$('#tOrders').textContent=TITLE('orders');$('#tFav').textContent=TITLE('favorites');$('#tProf').textContent=TITLE('profile');$('#tPay').textContent=TITLE('payment');$('#tAddr').textContent=TITLE('addresses');$('#tLegal').textContent=TITLE('legal');$('#tSec').textContent=TITLE('security');
+  $('#markAll').textContent=L('Mark all as read','تعليم الكل كمقروء');
+  $('#payBox').innerHTML=`<div class="box"><div style="display:flex;gap:14px;align-items:center"><div class="nic">${ic('card')}</div><div><b style="font-size:16px">${L('Cash on Delivery','الدفع عند الاستلام')}</b><p style="margin:4px 0 0;color:var(--mut)">${L('Pay in cash when your order arrives. We also confirm every order with you on WhatsApp.','ادفع كاش عند وصول طلبك. بنأكد كل طلب معاك على واتساب.')}</p></div><span class="tagp" style="margin-inline-start:auto">${L('Active','مفعّل')}</span></div></div><div class="box" style="opacity:.75"><div style="display:flex;gap:14px;align-items:center"><div class="nic blue">${ic('card')}</div><div><b style="font-size:16px">${L('Card payments','الدفع بالبطاقة')}</b><p style="margin:4px 0 0;color:var(--mut)">${L('Coming soon.','قريباً.')}</p></div></div></div><div class="box"><p style="margin:0;color:var(--mut)">${ic('info')} ${L('We never store card numbers. Welcome and promo discounts are applied automatically at checkout.','لا نحتفظ بأرقام البطاقات أبداً. خصم الترحيب وأكواد الخصم تُطبّق تلقائياً عند الدفع.')}</p></div>`;
+  const sec=(ti,html)=>`<details class="box" open><summary style="cursor:pointer;font:700 18px 'Space Grotesk';color:var(--m)">${ti}</summary><div style="margin-top:12px">${html}</div></details>`;
+  $('#legalBox').innerHTML=sec(t('shipping'),`<ul class="pol">${[1,2,3,4,5,6].map(i=>`<li>${t('sh'+i)}</li>`).join('')}</ul>`)+sec(t('terms'),`<p>${t('terms_intro')}</p><ul class="pol"><li>${t('terms_1')}</li><li>${t('terms_2')}</li><li>${t('terms_3')}</li></ul>`)+sec(t('privacy'),`<p>${t('privacy_intro')}</p><ul class="pol"><li>${t('privacy_1')}</li><li>${t('privacy_2')}</li><li>${t('privacy_3')}</li></ul>`);
+  $('#avCap').textContent=L('Your avatar','صورتك الرمزية');$('#avSub').textContent=L('Pick one of our mascots','اختر واحداً من شخصياتنا');
+}
+function drawNav(){
+  const un=unreadCount();
+  $('#nav').innerHTML=GROUPS.map((g,gi)=>`${gi?'<div class="sep"></div>':''}<div class="ngt">${L(g[0],g[1])}</div>`+g[2].map(([k,i,e,a])=>k==='logout'?`<button id="out" data-act="logout">${ic(i)}<span>${L(e,a)}</span></button>`:`<button data-go="${k}" class="${view===k?'on':''}">${ic(i)}<span>${L(e,a)}</span>${k==='notifications'&&un?`<span class="bdg">${un}</span>`:''}</button>`).join('')).join('');
+}
+function drawHome(){
+  const name=user.user_metadata?.full_name||user.email.split('@')[0],un=unreadCount();
+  const oth=orders.slice(0,3).map(o=>{const f=(items[o.id]||[])[0],p=f&&pmap[String(f.product_id)];return thumb(p)?`<div class="th"><img src="${esc(thumb(p))}" alt=""></div>`:''}).join(''),
+        fav=prods.filter(p=>wishIds().includes(String(p.id))).slice(0,3).map(p=>thumb(p)?`<div class="th"><img src="${esc(thumb(p))}" alt=""></div>`:'').join('');
+  const row=(v,i,e,a,b)=>`<button class="hr" data-go="${v}">${ic(i)}<span>${L(e,a)}</span>${b?`<span class="bdg">${b}</span>`:''}<span class="ch">${ic('chev')}</span></button>`;
+  $('#homeBox').innerHTML=`<div class="hc"><div class="avw"><button class="av" data-act="avatar" aria-label="Change avatar">${avInner()}</button></div><div class="id"><b>${esc(name)}</b><small>${esc(user.email)}</small></div><button class="penb" data-act="avatar" aria-label="${L('Change avatar','تغيير الصورة')}">${ic('pen')}</button></div>
+<div class="h2c"><button class="hq" data-go="orders"><div class="t">${ic('orders')}${L('My Orders','طلباتي')}</div><div class="tr"><div class="ths">${oth||`<span class="em">${L('No orders yet','لا توجد طلبات')}</span>`}</div>${ic('chev')}</div></button><button class="hq" data-go="favorites"><div class="t">${ic('wish')}${L('My Favorites','مفضلتي')}</div><div class="tr"><div class="ths">${fav||`<span class="em">${L('Nothing saved yet','لا توجد مفضلة')}</span>`}</div>${ic('chev')}</div></button></div>
+${row('profile','user','Profile','الملف الشخصي')}${row('addresses','pin','Addresses','العناوين')}${row('payment','card','Payment','الدفع')}${row('notifications','bell','Notifications','الإشعارات',un||'')}${row('legal','doc','Legal & Policies','السياسات والشروط')}${row('security','shield','Account security','أمان الحساب')}
+<button class="hr" data-act="logout">${ic('out')}<span>${L('Log out','تسجيل الخروج')}</span><span class="ch">${ic('chev')}</span></button>`;
+}
+function drawBar(){
+  const fav=view==='favorites';
+  $('#bbar').innerHTML=`<a href="index.html">${ic('home')}<span>${L('Home','الرئيسية')}</span></a><a href="index.html#shop">${ic('search')}<span>${L('Search','بحث')}</span></a><button data-go="favorites" class="${fav?'on':''}">${ic('wish')}<span>${L('Favorites','المفضلة')}</span></button><button data-go="home" class="${fav?'':'on'}">${ic('user')}<span>${L('Profile','البروفايل')}</span></button><button data-cart-open>${ic('cart')}<span>${L('Cart','السلة')}</span></button>`;
+}
+
+/* ---------- render ---------- */
 function render(){
   document.documentElement.lang=lang;$$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#lang').textContent=lang==='ar'?'EN / AR':'AR / EN';
-  const m=user.user_metadata||{},name=m.full_name||user.email.split('@')[0],has=orders.length>0;
-  const ver=!!m.verified_at;$('#who').textContent=name+(ver?' ✓':'');$('#verState').textContent=ver?t('vyes'):t('vnot');$('#vsend').hidden=ver||!$('#verStep').hidden;if(ver)$('#verStep').hidden=true;$('#mail').textContent=user.email;$('#av').textContent=name.slice(0,2).toUpperCase();$('#hi').textContent=t('hi')+', '+name;
+  const m=user.user_metadata||{},name=m.full_name||user.email.split('@')[0],ver=!!m.verified_at;
+  $('#who').textContent=name;$('#mail').textContent=user.email;$('#avBtn').innerHTML=avInner();$('#avBtn2').innerHTML=avInner();
+  $('#vTitle').textContent=ver?t('vbadge'):t('verify');$('#vState').textContent=ver?t('vyes'):t('vnot');$('#verState').textContent=ver?t('vyes'):t('vnot');$('#vsend').hidden=ver||!$('#verStep').hidden;if(ver)$('#verStep').hidden=true;
   const vb=$('#verBtn');vb.textContent=ver?t('vbadge'):t('vstart');vb.classList.toggle('ok',ver);vb.disabled=ver;$('#verBox').hidden=ver||!verOpen;
-  $('#nav').innerHTML=NAV.filter(([k])=>k!=='track'||has).map(([k,i])=>`<button data-go="${k}" title="${t(k)}" aria-label="${t(k)}">${ic(i)}<span class="lb">${t(k)}</span>${k==='alerts'&&(unseen().length||(welcome&&welcome.s==='ready'))?'<i class="dot"></i>':''}</button>`).join('')+`<button id="out" title="${t('logout')}" aria-label="${t('logout')}">${ic('out')}<span class="lb">${t('logout')}</span></button>`;
-  const saved=products.filter(p=>wishIds().includes(String(p.id)));
-  $('#stats').innerHTML=`<div class="box">${t('orders')}<b>${orders.length}</b></div><div class="box">${t('wish')}<b>${saved.length}</b></div>`+(has?`<div class="box">${t('latest')}<b>${esc(num(orders[0]))}</b></div>`:'');
-  $('#alerts').innerHTML=welcomeCard()+offers.map(o=>`<div class="offer"><b>${esc(o.title)}</b>${o.discount_text?`<span class="tagp">${esc(o.discount_text)}</span>`:''}${o.description?`<p>${esc(o.description)}</p>`:''}${/^https:\/\//i.test(o.image_url||'')?`<img src="${esc(o.image_url)}" alt="" loading="lazy">`:''}<small style="color:var(--mut);display:block;margin-bottom:8px">${esc(o.kicker||t('offer'))}${o.ends_at?' · '+t('until')+' '+new Date(o.ends_at).toLocaleDateString('en-GB'):''}</small><a class="btn" href="${esc(safeUrl(o.button_url))}">${esc(o.button_text||'Shop now')}</a></div>`).join('')+(has?orders.slice(0,10).map(o=>{const k=cancelled(o)?'ac':'a'+stepOf(o);return `<div class="al">${ic('bell')}<div><b>${esc(num(o))}</b> ${t(k)}<small>${new Date(o.created_at).toLocaleDateString('en-GB')}</small></div></div>`}).join(''):(offers.length||welcome?'':`<p>${t('noal')}</p>`));
-  $('#shipList').innerHTML=[1,2,3,4,5,6].map(i=>`<li>${t('sh'+i)}</li>`).join('');
-  drawOrders();
-  $('#wish').innerHTML=saved.length?saved.map(p=>`<div class="row">${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:''}<b style="flex:1">${esc(p.name)}</b><a class="btn" href="index.html#shop">${t('view')}</a><button class="btn ghost" data-remove="${esc(p.id)}">${t('remove')}</button></div>`).join(''):`<p>${t('none')}</p>`;
+  drawStatic();drawNav();drawHome();drawBar();drawNotifs();drawOrders();drawFav();
   $('#pw').innerHTML=['cur0','new1','new2'].map((k,i)=>`<label style="margin-bottom:10px"><span class="f"><input id="${k}" type="password" placeholder="${esc(t(k))}" aria-label="${esc(t(k))}" autocomplete="${i?'new':'current'}-password"><button type="button" class="eye" data-eye="${k}" aria-label="Show password">${ic('eye')}</button></span></label>`).join('');
-  go(view);
+  go(view,false);
 }
 async function update(data,msg){
   const r=await db.auth.updateUser(data);
@@ -154,53 +405,68 @@ async function update(data,msg){
 }
 $('#osearch').addEventListener('input',e=>{oq=e.target.value;drawOrders()});
 document.addEventListener('click',async e=>{
-  const b=e.target.closest('button');if(!b||!user)return;
+  if(!user)return;
+  if(fmenu&&!e.target.closest('[data-act=fmenu],.fmenu')){fmenu=false;drawOrders()}
+  const b=e.target.closest('button,[data-act]');if(!b)return;
   const d=b.dataset;
-  if(d.go){go(d.go);if(d.go==='track'&&!$('#num').value){$('#num').value=num(orders[0]);showResult(orders[0])}}
-  else if(d.track){const o=orders.find(o=>String(o.id)===d.track);go('track');$('#num').value=num(o);showResult(o)}
+  if(d.go){go(d.go)}
+  else if(d.act==='home')go('home');
+  else if(d.act==='avatar')openAvatar();
+  else if(d.act==='logout'){await db.auth.signOut();location.href='index.html'}
+  else if(d.act==='close')closeModal();
+  else if(d.act==='fmenu'){fmenu=!fmenu;drawOrders()}
+  else if(d.act==='range'){orange=d.v==='all'?'all':d.v;fmenu=false;drawOrders()}
+  else if(d.act==='chip'){ofilter=ofilter===d.v?'all':d.v;drawOrders()}
+  else if(d.act==='open'){const h=detailHTML(d.id);if(h)openModal(h)}
+  else if(d.act==='rate')rate(d.id,Number(d.n));
+  else if(d.act==='review')reviewModal(d.id);
+  else if(d.act==='reviewgo')sendReview(d.id);
+  else if(d.act==='reorder')reorder(d.id);
+  else if(d.act==='copyid'){try{await navigator.clipboard.writeText(String(d.id))}catch(x){}say(L('Order ID copied.','تم نسخ رقم الطلب.'))}
+  else if(d.act==='cancelopen'){const o=orders.find(x=>String(x.id)===String(d.id));if(o)openModal(cancelHTML(o))}
+  else if(d.act==='keep'){const h=detailHTML(d.id);h?openModal(h):closeModal()}
+  else if(d.act==='cancelgo')cancelOrder(d.id);
+  else if(d.copy){try{await navigator.clipboard.writeText(d.copy)}catch(x){}b.textContent=L('Copied','تم النسخ');setTimeout(()=>b.textContent=L('Copy','نسخ'),1500)}
+  else if(b.id==='markAll')markRead();
   else if(d.eye){const i=$('#'+d.eye);i.type=i.type==='password'?'text':'password';b.classList.toggle('on',i.type==='text')}
   else if(d.remove)update({data:{wishlist:wishIds().filter(x=>x!==d.remove)}});
-  else if(b.id==='find'){const q=$('#num').value.trim().replace('#','').toUpperCase();showResult(orders.find(o=>num(o).slice(1).toUpperCase()===q))}
   else if(b.id==='save')update({data:{full_name:$('#name').value.trim(),phone:$('#phone').value.trim()}});
   else if(b.id==='saveAddr')update({data:{address:{governorate:$('#gov').value,city:$('#city').value.trim(),street:$('#street').value.trim()}}});
-  else if(b.id==='clrHist'){await Promise.all([db.from('user_searches').delete().eq('user_id',user.id),db.from('user_views').delete().eq('user_id',user.id)]);try{localStorage.removeItem('dh_searches');localStorage.removeItem('dh_viewed')}catch(e){}say(t('cleared'))}
-  else if(b.id==='verBtn'){go('account');verOpen=true;$('#verBox').hidden=false;if(!b.disabled)$('#vsend').click()}
+  else if(b.id==='clrHist'){await Promise.all([db.from('user_searches').delete().eq('user_id',user.id),db.from('user_views').delete().eq('user_id',user.id)]);try{localStorage.removeItem('dh_searches');localStorage.removeItem('dh_viewed')}catch(x){}say(t('cleared'))}
+  else if(b.id==='verBtn'){verOpen=true;$('#verBox').hidden=false;if(!b.disabled)$('#vsend').click()}
   else if(b.id==='vsend'||b.id==='vresend'){const r=await db.auth.signInWithOtp({email:user.email,options:{shouldCreateUser:false}});if(r.error){say(t('vfail'));return}$('#verStep').hidden=false;$('#vsend').hidden=true;say(t('vsent')+' '+user.email);$('#vcode').focus();const rs=$('#vresend');rs.disabled=true;let n=45;clearInterval(window.__vt);const tick=()=>{rs.textContent=n>0?t('vresend')+' ('+n+')':t('vresend');if(n--<=0){clearInterval(window.__vt);rs.disabled=false}};tick();window.__vt=setInterval(tick,1000)}
   else if(b.id==='vok'){const token=$('#vcode').value.replace(/\D/g,'');if(token.length<6){say(t('vbad'));return}const r=await db.auth.verifyOtp({email:user.email,token,type:'email'});if(r.error){say(t('vbad'));return}await update({data:{verified_at:new Date().toISOString()}},'verified')}
   else if(b.id==='pwCancel'){['cur0','new1','new2'].forEach(k=>$('#'+k).value='');say('')}
-  else if(b.id==='savePw'){
-    const a=$('#cur0').value,n=$('#new1').value;
-    if(n.length<8)return say(t('short'));
-    if(n!==$('#new2').value)return say(t('match'));
-    const r=await db.auth.signInWithPassword({email:user.email,password:a});
-    if(r.error)return say(t('wrong'));
-    update({password:n});
-  }
-  else if(b.id==='saveEmail'){
-    const v=$('#newEmail').value.trim().toLowerCase();
-    if(!/^\S+@\S+\.\S+$/.test(v)||v===user.email)return say(t('bademail'));
-    const r=await db.auth.updateUser({email:v},{emailRedirectTo:location.origin+location.pathname});
-    say(r.error?r.error.message:t('emailsent'));
-  }
-  else if(b.id==='out'){await db.auth.signOut();location.href='index.html'}
+  else if(b.id==='savePw'){const a=$('#cur0').value,n=$('#new1').value;if(n.length<8)return say(t('short'));if(n!==$('#new2').value)return say(t('match'));const r=await db.auth.signInWithPassword({email:user.email,password:a});if(r.error)return say(t('wrong'));update({password:n})}
+  else if(b.id==='saveEmail'){const v=$('#newEmail').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(v)||v===user.email)return say(t('bademail'));const r=await db.auth.updateUser({email:v},{emailRedirectTo:location.origin+location.pathname});say(r.error?r.error.message:t('emailsent'))}
 });
-$('#lang').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('dh_lang',lang);if(user){render();$('#result').innerHTML=''}};
+$('#lang').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('dh_lang',lang);if(user)render()};
+matchMedia('(max-width:820px)').addEventListener?.('change',()=>{if(user)go(view==='home'&&!isMobile()?'profile':(isMobile()&&!location.hash?'home':view),false)});
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(user&&VIEWS.includes(v)&&v!==view)go(v,false)});
 (async()=>{
   try{
     const {data:{session}}=await db.auth.getSession();user=session?.user;
-    if(!user||user.is_anonymous||!user.email){location.replace('index.html#login');return}
-    const [o,p]=await Promise.all([db.from('orders').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(60),db.from('products').select('*')]);
+    if(!user||user.is_anonymous||!user.email){location.replace('customer-login.html?next=profile.html');return}
+    const [o,p]=await Promise.all([db.from('orders').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100),db.from('products').select('*')]);
     if(o.error)throw o.error;
-    orders=o.data||[];products=p.data||[];
+    orders=o.data||[];prods=p.data||[];prods.forEach(x=>pmap[String(x.id)]=x);
+    if(orders.length){
+      const ids=orders.map(x=>x.id);
+      try{const r=await db.from('order_items').select('*').in('order_id',ids);(r.data||[]).forEach(i=>(items[i.order_id]=items[i.order_id]||[]).push(i))}catch(e){}
+      try{const r=await db.from('order_ratings').select('order_id,stars').in('order_id',ids);(r.data||[]).forEach(x=>ratings[x.order_id]=x.stars)}catch(e){}
+    }
+    try{const r=await db.from('user_notifications').select('*').order('created_at',{ascending:false}).limit(60);unotifs=r.data||[]}catch(e){}
+    try{const [a,rd]=await Promise.all([db.from('announcements').select('*').order('created_at',{ascending:false}).limit(30),db.from('announcement_reads').select('announcement_id')]);anns=a.data||[];annRead=new Set((rd.data||[]).map(x=>x.announcement_id))}catch(e){}
     try{const of=await db.from('site_offers').select('*').eq('is_active',true).order('priority',{ascending:true}),now=Date.now();offers=(of.data||[]).filter(x=>(!x.starts_at||new Date(x.starts_at)<=now)&&(!x.ends_at||new Date(x.ends_at)>=now))}catch(e){offers=[]}
     try{const [w,st]=await Promise.all([db.from('welcome_discounts').select('percent,reserved_at,redeemed_at,order_id').eq('user_id',user.id).maybeSingle(),db.rpc('welcome_discount_status')]);
       if(w.data){welcome={s:w.data.redeemed_at?'used':w.data.reserved_at?'reserved':'ready',order:w.data.order_id||''}}
       else if(st.data&&st.data.eligible){welcome={s:'ready',order:''}}}catch(e){welcome=null}
-    if(unseen().length||(welcome&&welcome.s==='ready'))view='alerts';
-    const m=user.user_metadata||{},a=m.address||{};
-    $('#gov').innerHTML='<option value=""></option>'+GOVS.map(g=>`<option>${g}</option>`).join('');
-    $('#name').value=m.full_name||'';$('#email').value=user.email;$('#phone').value=m.phone||'';$('#gov').value=a.governorate||'';$('#city').value=a.city||'';$('#street').value=a.street||'';
+    const m=user.user_metadata||{};
+    $('#name').value=m.full_name||'';$('#email').value=user.email;$('#phone').value=m.phone||'';
+    $('#gov').innerHTML='<option value=""></option>'+GOVS.map(g=>`<option>${g}</option>`).join('');const a=m.address||{};$('#gov').value=a.governorate||'';$('#city').value=a.city||'';$('#street').value=a.street||'';
+    const h=location.hash.slice(1);
+    view=VIEWS.includes(h)&&(h!=='home'||isMobile())?h:isMobile()?'home':(unreadCount()?'notifications':'profile');
     render();
-  }catch(e){console.error(e);say(t('err'))}
+  }catch(e){say(t('err'));console.error(e)}
 })();
 </script></body></html>
