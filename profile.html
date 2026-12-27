@@ -447,26 +447,36 @@ addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(user&&VIEWS
   try{
     const {data:{session}}=await db.auth.getSession();user=session?.user;
     if(!user||user.is_anonymous||!user.email){location.replace('customer-login.html?next=profile.html');return}
-    const [o,p]=await Promise.all([db.from('orders').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100),db.from('products').select('*')]);
-    if(o.error)throw o.error;
-    orders=o.data||[];prods=p.data||[];prods.forEach(x=>pmap[String(x.id)]=x);
-    if(orders.length){
-      const ids=orders.map(x=>x.id);
-      try{const r=await db.from('order_items').select('*').in('order_id',ids);(r.data||[]).forEach(i=>(items[i.order_id]=items[i.order_id]||[]).push(i))}catch(e){}
-      try{const r=await db.from('order_ratings').select('order_id,stars').in('order_id',ids);(r.data||[]).forEach(x=>ratings[x.order_id]=x.stars)}catch(e){}
-    }
-    try{const r=await db.from('user_notifications').select('*').order('created_at',{ascending:false}).limit(60);unotifs=r.data||[]}catch(e){}
-    try{const [a,rd]=await Promise.all([db.from('announcements').select('*').order('created_at',{ascending:false}).limit(30),db.from('announcement_reads').select('announcement_id')]);anns=a.data||[];annRead=new Set((rd.data||[]).map(x=>x.announcement_id))}catch(e){}
-    try{const of=await db.from('site_offers').select('*').eq('is_active',true).order('priority',{ascending:true}),now=Date.now();offers=(of.data||[]).filter(x=>(!x.starts_at||new Date(x.starts_at)<=now)&&(!x.ends_at||new Date(x.ends_at)>=now))}catch(e){offers=[]}
-    try{const [w,st]=await Promise.all([db.from('welcome_discounts').select('percent,reserved_at,redeemed_at,order_id').eq('user_id',user.id).maybeSingle(),db.rpc('welcome_discount_status')]);
-      if(w.data){welcome={s:w.data.redeemed_at?'used':w.data.reserved_at?'reserved':'ready',order:w.data.order_id||''}}
-      else if(st.data&&st.data.eligible){welcome={s:'ready',order:''}}}catch(e){welcome=null}
     const m=user.user_metadata||{};
     $('#name').value=m.full_name||'';$('#email').value=user.email;$('#phone').value=m.phone||'';
     $('#gov').innerHTML='<option value=""></option>'+GOVS.map(g=>`<option>${g}</option>`).join('');const a=m.address||{};$('#gov').value=a.governorate||'';$('#city').value=a.city||'';$('#street').value=a.street||'';
     const h=location.hash.slice(1);
-    view=VIEWS.includes(h)&&(h!=='home'||isMobile())?h:isMobile()?'home':(unreadCount()?'notifications':'profile');
+    view=VIEWS.includes(h)&&(h!=='home'||isMobile())?h:isMobile()?'home':'profile';
     render();
+    const wait=`<div class="empty"><p>${L('Loading...','جارٍ التحميل...')}</p></div>`;
+    ['#notifs','#orders','#wish'].forEach(q=>{const el=$(q);if(el)el.innerHTML=wait});
+    const safe=async q=>{try{return await q}catch(e){return {data:null,error:e}}};
+    const oq=safe(db.from('orders').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(100));
+    const extra=oq.then(async o=>{const ids=(o.data||[]).map(x=>x.id);if(!ids.length)return;
+      const [it,rt]=await Promise.all([safe(db.from('order_items').select('*').in('order_id',ids)),safe(db.from('order_ratings').select('order_id,stars').in('order_id',ids))]);
+      (it.data||[]).forEach(i=>(items[i.order_id]=items[i.order_id]||[]).push(i));(rt.data||[]).forEach(x=>ratings[x.order_id]=x.stars)});
+    const [o,p,un,an,rd,of,w,st]=await Promise.all([oq,
+      safe(db.from('products').select('*')),
+      safe(db.from('user_notifications').select('*').order('created_at',{ascending:false}).limit(60)),
+      safe(db.from('announcements').select('*').order('created_at',{ascending:false}).limit(30)),
+      safe(db.from('announcement_reads').select('announcement_id')),
+      safe(db.from('site_offers').select('*').eq('is_active',true).order('priority',{ascending:true})),
+      safe(db.from('welcome_discounts').select('percent,reserved_at,redeemed_at,order_id').eq('user_id',user.id).maybeSingle()),
+      safe(db.rpc('welcome_discount_status')),extra]);
+    orders=o.data||[];prods=p.data||[];prods.forEach(x=>pmap[String(x.id)]=x);
+    unotifs=un.data||[];anns=an.data||[];annRead=new Set((rd.data||[]).map(x=>x.announcement_id));
+    const now=Date.now();offers=(of.data||[]).filter(x=>(!x.starts_at||new Date(x.starts_at)<=now)&&(!x.ends_at||new Date(x.ends_at)>=now));
+    if(w.data)welcome={s:w.data.redeemed_at?'used':w.data.reserved_at?'reserved':'ready',order:w.data.order_id||''};
+    else if(st.data&&st.data.eligible)welcome={s:'ready',order:''};
+    drawStatic();drawNav();drawHome();drawBar();drawNotifs();drawOrders();drawFav();
+    if(o.error)say(t('err'));
+    if(!h&&!isMobile()&&view==='profile'&&unreadCount()&&document.activeElement===document.body)go('notifications',false);
+    else if(view==='notifications')markRead();
   }catch(e){say(t('err'));console.error(e)}
 })();
 </script></body></html>

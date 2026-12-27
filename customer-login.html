@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="session-guard.js"></script>
+<script src="robot-assets.js"></script>
 <style>
 :root{--bg:#050a0a;--card:#0a1211;--card2:#0d1716;--line:#1b2f2d;--m:#68f2d2;--m2:#35d9b4;--tx:#f4fbf9;--mut:#8fa5a1;--bad:#ff6b5e;--field:#141e24}
 *{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;min-height:100%}
@@ -197,12 +198,12 @@ const robotEl=$('#robot');
 const pc=(v,t)=>(v/t*100).toFixed(3)+'%';
 (function build(){
   const {W,H}=CFG;robotEl.style.setProperty('--ar',W+'/'+H);$('#rwrap').style.setProperty('--ar',W+'/'+H);robotEl.style.setProperty('--scr',CFG.screen.join(','));
-  let html='<div class="pose p-normal on"><img class="layer" src="robot/normal.png" alt="">';
+  let html='<div class="pose p-normal on"><img class="layer" src="'+DH_ROBOT.normal+'" alt="">';
   for(const s of 'LR'){const e=CFG.eyes[s],k=e.sock,p=e.pupil;
-    html+=`<div class="sock" style="left:${pc(k[0],W)};top:${pc(k[1],H)};width:${pc(k[2],W)};height:${pc(k[3],H)}"><img class="pup" alt="" src="robot/pupil-${s}.png" style="left:${((p[0]-k[0])/k[2]*100).toFixed(3)}%;top:${((p[1]-k[1])/k[3]*100).toFixed(3)}%;width:${(p[2]/k[2]*100).toFixed(3)}%;height:${(p[3]/k[3]*100).toFixed(3)}%;--kx:${(6/p[2]*100).toFixed(3)};--ky:${(6/p[3]*100).toFixed(3)}"></div>`}
+    html+=`<div class="sock" style="left:${pc(k[0],W)};top:${pc(k[1],H)};width:${pc(k[2],W)};height:${pc(k[3],H)}"><img class="pup" alt="" src="${DH_ROBOT[s]}" style="left:${((p[0]-k[0])/k[2]*100).toFixed(3)}%;top:${((p[1]-k[1])/k[3]*100).toFixed(3)}%;width:${(p[2]/k[2]*100).toFixed(3)}%;height:${(p[3]/k[3]*100).toFixed(3)}%;--kx:${(6/p[2]*100).toFixed(3)};--ky:${(6/p[3]*100).toFixed(3)}"></div>`}
   for(const s of 'LR'){const l=CFG.lid[s],ex=l[2]*0.12,ey=l[3]*0.12;
     html+=`<div class="lid" style="left:${pc(l[0]-ex,W)};top:${pc(l[1]-ey,H)};width:${pc(l[2]+2*ex,W)};height:${pc(l[3]+2*ey,H)}"></div>`}
-  html+='</div><div class="pose p-angry"><img class="layer" src="robot/angry.png" alt=""></div><div class="pose p-cover"><img class="layer" src="robot/cover.png" alt=""></div>';
+  html+='</div><div class="pose p-angry"><img class="layer" src="'+DH_ROBOT.angry+'" alt=""></div><div class="pose p-cover"><img class="layer" src="'+DH_ROBOT.cover+'" alt=""></div>';
   robotEl.innerHTML=html;
 })();
 const POSE={normal:$('.p-normal'),angry:$('.p-angry'),cover:$('.p-cover')};
@@ -288,6 +289,14 @@ $('#toastX').onclick=()=>{$('#toast').hidden=true};
 function go(ms){setTimeout(()=>{location.href=NEXT},REDUCED?400:ms)}
 
 /* ---------------- static text ---------------- */
+/* 5% message: visitors see it on their first visit only; accounts see it on their first sign-in only (saved on the account, so other devices know too) */
+const FIRST_VISIT=(()=>{try{return !isReturning()&&!localStorage.getItem('dh_welcome_seen')}catch(e){return false}})();
+async function welcomeOnce(user){
+  if(!user||(user.user_metadata||{}).welcome_seen)return;
+  const w=await claimWelcome();if(!w||!w.eligible)return;
+  showToast(t('toast.ready'),6000);
+  try{await Promise.race([db.auth.updateUser({data:{welcome_seen:true}}),new Promise(r=>setTimeout(r,1500))])}catch(e){}
+}
 /* returning customer = has signed in on this browser before (even if they logged out since) */
 function isReturning(){try{return !!(localStorage.getItem('dh_seen_login')||localStorage.getItem('dh_email')||localStorage.getItem('dh_remember'))}catch(e){return false}}
 function paint(){
@@ -299,6 +308,7 @@ function paint(){
   $('#langBtn').textContent=lang==='ar'?'EN':'العربية';$('#closeBtn').setAttribute('aria-label',t('closeA'));robotEl.setAttribute('aria-label',t('robotAlt'));
   $$('[data-eye]').forEach(b=>b.setAttribute('aria-label',t($('#'+b.dataset.eye).type==='password'?'show':'hide')));
   document.title='DRIPHOUSE · '+(lang==='ar'?'حسابي':'Account');
+  $('#chip').hidden=!FIRST_VISIT;
   const n=cartCount();$('#cartNote').textContent=n&&NEXT.startsWith('checkout')?fmt(t('cart'),{n}):'';
   resolve()}
 function cartCount(){try{return JSON.parse(localStorage.getItem('driphouse_cart')||'[]').reduce((s,l)=>s+(Number(l.qty)||0),0)}catch{return 0}}
@@ -330,7 +340,7 @@ views.in.onsubmit=async e=>{e.preventDefault();clearMsgs();const em=normEmail($(
   setBusy($('#bIn'),false);robot.loading(false);
   if(r.error){const k=friendly(r.error);msg(el,t('e.'+k),'bad');if(k==='unconf'){const b=document.createElement('button');b.type='button';b.className='lnk';b.textContent=' '+t('e.resend');b.onclick=()=>resend(em,el);el.appendChild(b)}
     if(k==='creds'){fieldErr($('#inPass'))}robot.error(true);return}
-  {const w=await claimWelcome();if(w&&w.eligible)showToast(t('toast.ready'),6000)}robot.success('successIn');go(2800)};
+  await welcomeOnce(r.data.user);robot.success('successIn');go(2800)};
 async function resend(em,el){try{await db.auth.resend({type:'signup',email:em,options:{emailRedirectTo:location.origin+location.pathname+'?verified=1&next='+encodeURIComponent(NEXT)}});msg(el,t('m.resent'),'ok');robot.error(false)}catch(x){msg(el,t('e.generic'),'bad')}}
 
 /* REGISTER */
@@ -346,7 +356,7 @@ views.up.onsubmit=async e=>{e.preventDefault();clearMsgs();const nm=$('#upName')
   if(r.error){const k=friendly(r.error);msg(el,t('e.'+k),'bad');robot.error(true);return}
   const u=r.data&&r.data.user;
   if(u&&Array.isArray(u.identities)&&u.identities.length===0){msg(el,t('e.dup'),'bad');fieldErr($('#upEmail'));robot.error(true);return}   // Supabase hides duplicates behind an empty identities list
-  if(r.data.session){localStorage.setItem('dh_remember','1');localStorage.setItem('dh_seen_login','1');const w=await claimWelcome();if(w&&w.eligible)showToast(t('toast.ready'),6000);robot.success('successUp');go(2800);return}
+  if(r.data.session){localStorage.setItem('dh_remember','1');localStorage.setItem('dh_seen_login','1');await welcomeOnce(r.data.session.user);robot.success('successUp');go(2800);return}
   msg(el,fmt(t('m.verify'),{e:em}),'ok');showToast(t('toast.signup'),9000);robot.success('successUp');$('#upPass').value=$('#upConf').value=''};
 
 /* FORGOT */
@@ -376,10 +386,10 @@ db.auth.onAuthStateChange((evt)=>{if(evt==='PASSWORD_RECOVERY'){$('#vIn').hidden
   if(/type=recovery/.test(hash)){$('#vAuth').hidden=false;show('rs');return}
   let s=null;try{s=(await db.auth.getSession()).data.session}catch(x){}
   if(s&&s.user&&!s.user.is_anonymous&&s.user.email){
-    if(qs.get('verified')==='1'){await claimWelcome();$('#vAuth').hidden=true;setSigned(s.user.email);robot.success('successUp');const m=$('#inP');m.textContent=t('m.verified');go(2200);return}
+    if(qs.get('verified')==='1'){await welcomeOnce(s.user);$('#vAuth').hidden=true;setSigned(s.user.email);robot.success('successUp');const m=$('#inP');m.textContent=t('m.verified');go(2200);return}
     setSigned(s.user.email);return}
   if(qs.get('verified')==='1'){msg($('#mIn'),t('m.verified'),'ok')}
-  views.in.hidden=false;setTimeout(()=>{if(!F.success)showToast(t('toast.guest'),7000)},1300);
+  views.in.hidden=false;if(FIRST_VISIT)setTimeout(()=>{if(!F.success){showToast(t('toast.guest'),7000);try{localStorage.setItem('dh_welcome_seen','1')}catch(e){}}},1300);
 })();
 })();
 </script></body></html>
