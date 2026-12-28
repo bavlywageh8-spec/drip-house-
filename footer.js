@@ -37,7 +37,7 @@ const CSS=`#dhfoot{border-top:1px solid #65f2d022;background:linear-gradient(120
 #dhfoot form{display:flex;margin-top:14px;border:1px solid #ffffff24;border-radius:10px;overflow:hidden}#dhfoot input{flex:1;min-width:0;height:46px;background:#050a0a;border:0;color:#fff;padding:0 12px;font:16px "DM Sans",Cairo}
 #dhfoot form button{width:48px;border:0;background:#68f2d2;color:#02221b;font-size:18px;cursor:pointer}
 #dhfoot .cp{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:36px;padding-top:18px;border-top:1px solid #65f2d01b;color:#8fa5a1;font-size:12px}
-#dhfoot .lg{text-align:center;color:#8fa5a1;font-size:11px}#dhfoot .lg button{background:none;border:0;cursor:pointer;min-height:40px;margin:6px 12px 0;padding:0;color:#8fa5a1;font:12px "DM Sans",Cairo,sans-serif;text-decoration:underline}#dhfoot .lg p{margin-top:4px}
+#dhfoot .lg{text-align:center;color:#8fa5a1;font-size:11px}#dhfoot .cp{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}#dhfoot .cp b{justify-self:end}#dhfoot .lk{display:flex;gap:22px;justify-content:center}@media(max-width:700px){#dhfoot .cp{grid-template-columns:1fr;justify-items:center;text-align:center}#dhfoot .cp b{justify-self:center}}#dhfoot .lk button{background:none;border:0;cursor:pointer;min-height:40px;margin:0;padding:0;color:#8fa5a1;font:12px "DM Sans",Cairo,sans-serif;text-decoration:underline}#dhfoot .lg p{margin-top:4px}
 @media(max-width:900px){#dhfoot .g{grid-template-columns:1fr 1fr;gap:26px}#dhfoot .br,#dhfoot .nl{grid-column:1/-1}}
 .dh-warn{margin:30px auto 0;padding:24px 18px;max-width:920px;width:calc(100% - 30px);text-align:center;background:#050808;border:1px solid #ffffff12;border-radius:14px;color:#c4d2cf;font:13px/1.75 "DM Sans",Cairo,sans-serif;box-sizing:border-box}
 .dh-warn h4{margin:0 0 16px!important;font:800 18px/1.4 "Space Grotesk",Cairo,sans-serif!important;color:#fff!important;text-transform:uppercase}
@@ -82,8 +82,8 @@ function footHTML(){
 <div class="l"><h4>${t('ql')}</h4><a href="index.html">${t('home')}</a>${go('categories','cats')}${go('shop','shop')}${go('story','story')}</div>
 <div class="l"><h4>${t('care')}</h4>${go('delivery','del')}${go('support','sup')}${go('contact','con')}<button type="button" data-faq>${t('faq')}</button></div>
 <div class="nl"><h4>${t('stay')}</h4><p>${t('news')}</p><form><input type="email" required maxlength="120" placeholder="${t('mail')}" aria-label="${t('mail')}"><button type="submit">→</button></form><p class="st" aria-live="polite"></p></div></div>
-<div class="cp"><span>© ${new Date().getFullYear()} DRIPHOUSE. ${t('rights')}</span><b>${t('by')} Bavly Wageh</b></div>
-<div class="lg"><button type="button" data-legal="terms">${t('terms')}</button><button type="button" data-legal="privacy">${t('priv')}</button><p>${t('age')}</p></div></div>`;
+<div class="cp"><span>© ${new Date().getFullYear()} DRIPHOUSE. ${t('rights')}</span><div class="lk"><button type="button" data-legal="terms">${t('terms')}</button><button type="button" data-legal="privacy">${t('priv')}</button></div><b>${t('by')} Bavly Wageh</b></div>
+<div class="lg"><p>${t('age')}</p></div></div>`;
 }
 let last;
 function render(){
