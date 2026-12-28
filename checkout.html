@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https://lmjiujxxzgctlstfbupg.supabase.co wss://lmjiujxxzgctlstfbupg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>DRIPHOUSE — Checkout</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>DRIPHOUSE — Checkout</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--m:#68f2d2;--line:#1b2f2d;--mut:#8fa5a1;--panel:#0a1110}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -48,7 +48,8 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #070d0d inset;-webkit-text
 @media (hover:none) and (pointer:coarse){input,select{font-size:16px!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 a,button,input,select,textarea,label,[role=button],summary{touch-action:manipulation}
-</style><script src="session-guard.js"></script></head><body>
+</style><script src="session-guard.js"></script><style>a,button,input,select,textarea,label,summary,[role=button]{touch-action:manipulation}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+</head><body>
 <header><div class="wrap"><a class="brand" href="index.html">DRIP<span>HOUSE</span></a><button class="pill" id="lang"></button><button class="pill" data-cart-open><span><span data-t="cart"></span> (<span data-cart-count>0</span>)</span></button></div></header>
 <main class="wrap" id="app">
 <h1 data-t="title"></h1><p class="sub" data-t="sub"></p>
@@ -175,4 +176,4 @@ $('#pc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$
 $('#lang').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('dh_lang',lang);statics();if(user)summary();$('#pmsg').textContent=''};
 window.addEventListener('dh-cart',refresh);
 init();
-</script></body></html>
+</script><script src="footer.js"></script></body></html>

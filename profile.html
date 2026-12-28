@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https://lmjiujxxzgctlstfbupg.supabase.co wss://lmjiujxxzgctlstfbupg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>DRIPHOUSE — My account</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>DRIPHOUSE — My account</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--m:#68f2d2;--m2:#35d9b4;--line:#1d3937;--mut:#91a6a2;--card:#0a1211;--card2:#0e1918;--red:#ff7b70;--amber:#ffc857;--blue:#7cc8ff;--green:#3fd68f}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -112,7 +112,8 @@ textarea{padding:12px 14px;min-height:84px;resize:vertical}input:focus,select:fo
  .bbar .cbd{position:absolute}
 }
 @media(max-width:520px){.hq .ths .th:nth-child(3){display:none}.h2c{gap:10px}}
-</style></head>
+</style><style>a,button,input,select,textarea,label,summary,[role=button]{touch-action:manipulation}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 19a2 2 0 0 0 4 0"/></symbol>
@@ -479,4 +480,4 @@ addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(user&&VIEWS
     else if(view==='notifications')markRead();
   }catch(e){say(t('err'));console.error(e)}
 })();
-</script></body></html>
+</script><script src="footer.js"></script></body></html>

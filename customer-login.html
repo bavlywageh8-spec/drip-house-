@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://lmjiujxxzgctlstfbupg.supabase.co wss://lmjiujxxzgctlstfbupg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#050a0a">
 <title>DRIPHOUSE · Account</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,7 +76,8 @@ form{display:grid;gap:11px}.two{display:grid;grid-template-columns:repeat(2,minm
 html[lang=ar] body{font-family:Cairo,"DM Sans",system-ui,sans-serif}
 html[lang=ar] :is(h1,h2,p,span,button,a,.msg,.chip,.bubble,.hint,.toast){unicode-bidi:plaintext}
 html[lang=ar] :is(h1,h2,.sub,.hint,.msg,.copy p,.fld>span:first-child){text-align:left}
-</style></head><body>
+</style><style>a,button,input,select,textarea,label,summary,[role=button]{touch-action:manipulation}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+</head><body>
 <main class="shell" id="shell">
   <section class="hero" aria-label="DRIPHOUSE">
     <a class="brand" href="index.html" aria-label="DRIPHOUSE">DRIP<span>HOUSE</span></a>
@@ -392,4 +393,4 @@ db.auth.onAuthStateChange((evt)=>{if(evt==='PASSWORD_RECOVERY'){$('#vIn').hidden
   views.in.hidden=false;if(FIRST_VISIT)setTimeout(()=>{if(!F.success){showToast(t('toast.guest'),7000);try{localStorage.setItem('dh_welcome_seen','1')}catch(e){}}},1300);
 })();
 })();
-</script></body></html>
+</script><script src="footer.js"></script></body></html>
