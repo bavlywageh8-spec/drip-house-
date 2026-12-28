@@ -15,7 +15,6 @@ const CSS=`#dhqv{position:fixed;inset:0;z-index:200;background:#000c;display:gri
 #dhqv .sw button{background:none;border:0;display:grid;justify-items:center;gap:6px;color:#8fa5a1;font:11px "DM Sans",Cairo;padding:4px;min-width:44px;cursor:pointer}
 #dhqv .sw i{width:36px;height:36px;border-radius:50%;border:2px solid #fff3;background:#2a3a3b center/cover}#dhqv .sw button.on{color:#fff}#dhqv .sw button.on i{border-color:#68f2d2;box-shadow:0 0 0 3px #04110e,0 0 0 5px #68f2d2}
 #dhqv .chp button{min-height:44px;padding:0 14px;border:1px solid #1b2f2d;border-radius:10px;background:#0a1110;color:#d6e4e1;cursor:pointer}#dhqv .chp button.on{border-color:#68f2d2;color:#68f2d2}
-#dhqv .bad{outline:1px solid #ff5d5d;outline-offset:4px;border-radius:10px}
 #dhqv .warn{margin:0 0 10px;padding:11px 14px;border:1px solid #a33a3a;border-radius:10px;background:#2a0e11;color:#ff9d9d;font-weight:600}#dhqv .warn:empty{display:none}
 #dhqv .b{margin-top:auto}#dhqv .pr{font:700 28px "Space Grotesk",Cairo;color:#68f2d2}
 #dhqv .buy{display:flex;gap:10px;margin-top:12px}#dhqv .qty{display:flex;align-items:center;border:1px solid #1b2f2d;border-radius:10px;background:#0a1110}#dhqv .qty button{background:none;border:0;color:#fff;width:40px;height:48px;font-size:20px;cursor:pointer}#dhqv .qty b{min-width:24px;text-align:center}
