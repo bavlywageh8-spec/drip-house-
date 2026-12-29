@@ -1,0 +1,92 @@
+/* DRIPHOUSE account page: addresses, legal cards, notification layout, devices. Uses the page's own helpers. */
+const GOV_XY={Alexandria:[31.20,29.92],Aswan:[24.09,32.90],Asyut:[27.18,31.18],Beheira:[31.04,30.47],'Beni Suef':[29.07,31.10],Cairo:[30.05,31.25],Dakahlia:[31.04,31.38],Damietta:[31.42,31.81],Faiyum:[29.31,30.84],Gharbia:[30.79,31.00],Giza:[30.01,31.19],Ismailia:[30.60,32.27],'Kafr El Sheikh':[31.11,30.94],Luxor:[25.69,32.64],Matrouh:[31.35,27.25],Minya:[28.10,30.75],Monufia:[30.55,31.01],'New Valley':[25.45,30.55],'North Sinai':[31.13,33.80],'Port Said':[31.26,32.30],Qalyubia:[30.46,31.18],Qena:[26.16,32.72],'Red Sea':[27.26,33.81],Sharqia:[30.59,31.50],Sohag:[26.56,31.69],'South Sinai':[28.24,33.62],Suez:[29.97,32.55]};
+let addrAt=-1,notifTab='all';
+const addrBook=()=>{const m=user.user_metadata||{};let b=(Array.isArray(m.addresses)?m.addresses:[]).filter(x=>x&&typeof x==='object').map(x=>Object.assign({},x));
+  if(!b.length&&m.address&&m.address.street)b=[Object.assign({name:m.full_name,phone:m.phone,def:true},m.address)];
+  if(b.length&&!b.some(x=>x.def))b[0].def=true;return b};
+const AF=['label','first_name','last_name','phone','governorate','city','street','floor','unit','landmark'],AID={label:'alabel',first_name:'afirst',last_name:'alast',phone:'aphone',governorate:'gov',city:'city',street:'street',floor:'floor',unit:'aunit',landmark:'aland'};
+function addrFill(i){
+  addrAt=i;const b=addrBook(),a=i>=0?b[i]:{},m=user.user_metadata||{},n=String(a.name||(i<0?m.full_name:'')||'').split(/\s+/);
+  const v=Object.assign({},a,{first_name:a.first_name||n[0]||'',last_name:a.last_name||n.slice(1).join(' '),phone:a.phone||m.phone||''});
+  AF.forEach(k=>{if(k!=='city'){$('#'+AID[k]).value=v[k]||''}});$('#city').value=v.city||'';
+  $('#adef').checked=i<0?!b.length:!!a.def;
+  $('#aform h2').textContent=i<0?L('Add New Address','إضافة عنوان جديد'):L('Edit Address','تعديل العنوان');
+}
+function addrList(){
+  const b=addrBook();
+  $('#alist2').innerHTML=b.map((x,i)=>`<div class="acard"><div class="ah"><span class="tagp">${esc(x.label||L('Address','عنوان')+' '+(i+1))}${x.def?' ('+L('Default','الأساسي')+')':''}</span><span><button type="button" data-aedit="${i}">${ic('pen')}${L('Edit','تعديل')}</button><button type="button" data-adel="${i}">${ic('trash')}${L('Delete','حذف')}</button></span></div><b>${esc(x.name||'')}</b><small dir="ltr">${esc(x.phone||'')}</small><small>${esc([x.street,x.unit,x.floor&&(L('Floor','الدور')+' '+x.floor),x.city,x.governorate].filter(Boolean).join(', '))}</small></div>`).join('')+
+  `<button type="button" class="aadd" id="anew"><i>+</i><span><b>${L('Add New Address','إضافة عنوان جديد')}</b><small>${L('Add another shipping address','أضف عنوان شحن آخر')}</small></span></button>`;
+}
+async function addrStore(b,msg){
+  const d=b.find(x=>x.def)||null;
+  return update({data:{addresses:b,address:d?{governorate:d.governorate,city:d.city,street:d.street,floor:d.floor}:null}},msg);
+}
+async function addrSave(){
+  const a={};AF.forEach(k=>a[k]=$('#'+AID[k]).value.trim());a.name=(a.first_name+' '+a.last_name).trim();
+  const digits=a.phone.replace(/[\s()-]/g,'').replace(/^\+20/,'0');
+  if(a.name.length<3)return say(L('Enter your first and last name.','اكتب اسمك الأول والأخير.'));
+  if(!/^01[0125]\d{8}$/.test(digits))return say(L('Enter a valid Egyptian mobile number.','اكتب رقم موبايل مصري صحيح.'));
+  if(!a.governorate||a.city.length<2)return say(L('Choose the governorate and area.','اختار المحافظة والمنطقة.'));
+  if(a.street.length<5)return say(L('Enter the street name and number.','اكتب اسم ورقم الشارع.'));
+  if(!a.floor)return say(L('Enter the floor number.','اكتب رقم الدور.'));
+  a.phone=digits;const b=addrBook();let i=addrAt;
+  if(i<0){b.push(a);i=b.length-1}else b[i]=Object.assign({},b[i],a);
+  if($('#adef').checked||!b.some(x=>x.def))b.forEach((x,n)=>x.def=n===i);else b[i].def=!!b[i].def;
+  if(await addrStore(b)){addrFill(i);addrList()}
+}
+function addrDetect(){
+  if(!navigator.geolocation)return say(L('This browser cannot find your location.','المتصفح ده مش بيحدد الموقع.'));
+  say(L('Finding your location…','بنحدد موقعك…'));
+  navigator.geolocation.getCurrentPosition(p=>{
+    const {latitude:la,longitude:lo}=p.coords;
+    if(la<21.5||la>31.9||lo<24.5||lo>37)return say(L('You seem to be outside Egypt. Enter the address by hand.','الظاهر إنك برا مصر. اكتب العنوان بنفسك.'));
+    const d=g=>Math.hypot(GOV_XY[g][0]-la,(GOV_XY[g][1]-lo)*.87),g=Object.keys(GOV_XY).sort((x,y)=>d(x)-d(y))[0];
+    $('#gov').value=g;$('#city').value='';
+    say(L('Governorate set to '+g+'. Please check it, then choose your area and street.','تم اختيار محافظة '+g+'. راجعها وبعدين اختار المنطقة والشارع.'));
+  },()=>say(L('Location was not allowed. Enter the address by hand.','الموقع مش مسموح. اكتب العنوان بنفسك.')),{timeout:10000});
+}
+function addrLabels(){
+  const l={tAddrSub:['Manage your delivery addresses or add a new one','إدارة عناوين التوصيل أو إضافة عنوان'],h_saved:['Saved Addresses','العناوين المحفوظة'],h_gps:['Use Current Location','استخدم موقعك الحالي'],s_gps:['Fills your governorate using GPS','بيختار المحافظة بالـ GPS'],h_or:['OR ENTER MANUALLY','أو اكتب العنوان'],
+  l_alabel:['Address label','اسم العنوان'],l_afirst:['First name','الاسم الأول'],l_alast:['Last name','اسم العائلة'],l_aphone:['Phone','الهاتف'],l_country:['Country','الدولة'],l_agov:['City / Governorate','المحافظة'],l_acity:['District / Area','الحي / المنطقة'],l_astreet:['Street name and number','اسم ورقم الشارع'],l_floor:['Floor number','رقم الدور'],l_aunit:['Building and apartment','المبنى والشقة'],l_aland:['Nearest landmark (optional)','أقرب علامة (اختياري)'],l_adef:['Set as default address','اجعله العنوان الأساسي'],saveAddr:['Save Address','حفظ العنوان'],aCancel:['Cancel','إلغاء']};
+  for(const k in l)$('#'+k).textContent=L(...l[k]);
+  $('#alabel').placeholder=L('Home, Work…','البيت، الشغل…');$('#acountry').value=L('Egypt','مصر');
+}
+/* ---------- legal ---------- */
+function legalDocs(){
+  const ul=a=>`<ul class="pol">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  return [['doc',L('Terms & Conditions','الشروط والأحكام'),L('Store rules, age limit and responsible use.','قواعد المتجر والسن والاستخدام المسؤول.'),`<p>${t('terms_intro')}</p>`+ul([t('terms_1'),t('terms_2'),t('terms_3')])],
+  ['truck',L('Shipping & Delivery Policy','سياسة الشحن والتوصيل'),L('Delivery areas, timing and address checks.','مناطق التوصيل والمدة ومراجعة العنوان.'),ul([1,2,3,4,5,6].map(i=>t('sh'+i)))],
+  ['shield',L('Privacy Policy','سياسة الخصوصية'),L('How your information is used.','إزاي بنستخدم بياناتك.'),`<p>${t('privacy_intro')}</p>`+ul([t('privacy_1'),t('privacy_2'),t('privacy_3')])],
+  ['tag',L('Return & Refund Policy','الإرجاع والاسترداد'),L('Cancelling an order and asking about returns.','إلغاء الطلب والسؤال عن الإرجاع.'),ul([L('You can cancel an order yourself within 24 hours, before it is shipped.','تقدر تلغي الطلب بنفسك خلال 24 ساعة وقبل الشحن.'),L('For a return, exchange or refund, contact our support team before you send anything back.','للإرجاع أو الاستبدال أو الاسترداد تواصل مع الدعم قبل ما ترجع أي حاجة.')])]];
+}
+function legalDraw(){
+  $('#legalBox').innerHTML=`<p class="psub">${L('Review terms, shipping rules, privacy policy and guidelines','راجع الشروط والشحن والخصوصية')}</p>`+legalDocs().map((d,i)=>`<button type="button" class="lcard" data-lg="${i}"><span class="nic">${ic(d[0])}</span><span class="tx"><b>${d[1]}</b><small>${d[2]}</small></span><span class="rd">${L('Read','اقرأ')}</span>${ic('chev')}</button>`).join('')+
+  `<p class="lfoot">${L('Need help understanding our policies?','محتاج مساعدة في السياسات؟')} <a href="index.html#contact">${L('Contact Customer Support','تواصل مع الدعم')}</a></p>`;
+}
+/* ---------- devices ---------- */
+function deviceDraw(){
+  const u=navigator.userAgent,n=/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Apple Mac':/Windows/.test(u)?'Windows PC':L('This device','هذا الجهاز');
+  $('#devBox').innerHTML=`<h2>${L('Manage devices','إدارة الأجهزة')}</h2><p class="hint">${L('This device','هذا الجهاز')}</p><div class="dev"><span class="nic">${ic(/Phone|iPad|Android/.test(n)?'phone':'card')}</span><span class="tx"><b>${n}</b><small>${L('Active now','نشط الآن')}</small></span><button type="button" class="btn ghost sm" data-act="logout">${L('Sign out','تسجيل الخروج')}</button></div><button type="button" class="dred" id="outOthers">${L('Sign out of all other devices','تسجيل الخروج من كل الأجهزة التانية')}</button>`;
+  $('#delBox').innerHTML=`<a class="dev" href="index.html#contact" style="margin:0"><span class="nic red">${ic('trash')}</span><span class="tx"><b>${L('Account deletion','حذف الحساب')}</b><small>${L('Ask our support team to delete your account','اطلب من الدعم حذف حسابك')}</small></span>${ic('chev')}</a>`;
+}
+/* ---------- notifications ---------- */
+function notifLayout(welcomeHtml){
+  const l=notifList(),show=k=>notifTab==='all'||notifTab===k;
+  const promos=(show('promo')?welcomeHtml:'')+(show('promo')?l.filter(n=>n.k==='promo').map(n=>`<div class="nc promo${n.un?' un':''}">${n.html}</div>`).join(''):'');
+  const rows=show('order')?l.filter(n=>n.k==='order').map(n=>`<div class="nc row${n.un?' un':''}">${n.html}</div>`).join(''):'';
+  $$('#ntabs button').forEach(b=>b.classList.toggle('on',b.dataset.nt===notifTab));
+  $('#notifs').innerHTML=(promos||rows)?promos+(rows?`<div class="recent"><span>${L('Recent Activity','آخر النشاط')}</span></div>${rows}`:''):`<div class="empty">${ic('bell')}<p>${L('No notifications yet. New promo codes and order updates will appear here.','لا توجد إشعارات بعد. هتلاقي هنا أكواد الخصم الجديدة وتحديثات طلباتك.')}</p></div>`;
+}
+document.addEventListener('click',async e=>{
+  if(!user)return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.nt){notifTab=d.nt;drawNotifs()}
+  else if(d.aedit){addrFill(+d.aedit);$('#aform').scrollIntoView({behavior:'smooth'})}
+  else if(d.adel){if(!confirm(L('Delete this address?','تمسح العنوان ده؟')))return;const a=addrBook(),was=a.splice(+d.adel,1)[0];if(was.def&&a[0])a[0].def=true;if(await addrStore(a)){addrFill(a.length?Math.max(0,a.findIndex(x=>x.def)):-1);addrList()}}
+  else if(b.id==='anew'){addrFill(-1);$('#aform').scrollIntoView({behavior:'smooth'})}
+  else if(b.id==='aCancel'){addrFill(Math.max(-1,addrBook().findIndex(x=>x.def)));say('')}
+  else if(b.id==='gps')addrDetect();
+  else if(d.lg){const x=legalDocs()[+d.lg];openModal(`<div class="mc"><div class="mtp"><b style="font:700 19px 'Space Grotesk',Cairo">${x[1]}</b><button class="sq" data-act="close" aria-label="Close">${ic('x')}</button></div><div class="mbd">${x[3]}</div></div>`)}
+  else if(b.id==='outOthers'){b.disabled=true;const r=await db.auth.signOut({scope:'others'});b.disabled=false;say(r&&r.error?r.error.message:L('You are now signed out on all other devices.','تم تسجيل الخروج من كل الأجهزة التانية.'))}
+});
+/* password boxes stay empty until you tap them (stops the browser filling the old password) */
+document.addEventListener('focusin',e=>{if(e.target.matches('input[type=password][readonly]'))e.target.removeAttribute('readonly')});

@@ -28,7 +28,10 @@ css.textContent=`#dhc-back{position:fixed;inset:0;background:#000b;z-index:9998;
 #dhc .side{text-align:end;display:grid;gap:8px;justify-items:end}#dhc .rm{background:none;border:0;color:#8fa5a1;cursor:pointer;font-size:12px;padding:6px 0}#dhc .rm:hover{color:#ff8a8a}
 #dhc footer{padding:16px 18px;border-top:1px solid #1b2f2d;display:grid;gap:10px}#dhc .tot{display:flex;justify-content:space-between;font-size:16px}#dhc .tot b{color:#68f2d2;font:700 20px "Space Grotesk"}
 #dhc .go,#dhc .more{display:block;text-align:center;border-radius:10px;min-height:48px;line-height:48px;font-weight:700;cursor:pointer;border:1px solid #68f2d2;text-decoration:none}#dhc .go{background:#68f2d2;color:#02221b}#dhc .more{background:none;color:#68f2d2}
-#dhc .none{text-align:center;color:#8fa5a1;padding:40px 0}`;
+#dhc .none{display:grid;justify-items:center;gap:14px;text-align:center;padding:40px 0}#dhc .none .bk{position:relative}#dhc .none svg{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}#dhc .none .bk b{position:absolute;top:-2px;inset-inline-end:-10px;min-width:22px;height:22px;border-radius:11px;background:#68f2d2;color:#03241d;font-size:12px;display:grid;place-items:center}#dhc .none p{margin:0;font-weight:700;font-size:16px}
+#dhc{visibility:hidden;transition:transform .42s cubic-bezier(.4,0,.2,1) .16s,visibility 0s .6s}#dhc.on{visibility:visible;transition:transform .46s cubic-bezier(.2,.8,.2,1) .06s}
+#dhc>*{opacity:0;transition:opacity .16s}#dhc.on>*{opacity:1;transition:opacity .3s .46s}
+#dhc-back{transition:opacity .3s .2s}#dhc-back.on{transition:opacity .25s}`;
 document.head.appendChild(css);
 const back=document.createElement('div');back.id='dhc-back';
 const box=document.createElement('aside');box.id='dhc';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
@@ -38,7 +41,7 @@ async function render(){
   const rows=c.map(l=>{const p=ps.find(x=>String(x.id)===String(l.id));if(!p)return'';let vs=p.variants;if(typeof vs==='string'){try{vs=JSON.parse(vs)}catch{vs=[]}}
     const vr=l.v&&Array.isArray(vs)?vs.find(z=>z&&z.name===String(l.v).split(' / ')[0]):null,im=(vr&&vr.image_url)||p.image_url,line=unit(p)*l.qty;sub+=line;n+=l.qty;
     return `<div class="row"><div class="th">${im?`<img src="${esc(im)}" alt="">`:''}</div><div><b>${esc(p.name)}</b>${l.v?`<small>${esc(l.v)}</small>`:''}<small>${money(unit(p))}</small><div class="q"><button data-q="${esc(key(l))}" data-s="-1" aria-label="-">−</button><span>${l.qty}</span><button data-q="${esc(key(l))}" data-s="1" aria-label="+">+</button></div></div><div class="side"><b>${money(line)}</b><button class="rm" data-rm="${esc(key(l))}">${t('rm')}</button></div></div>`}).join('');
-  box.innerHTML=`<header><h3>${t('cart')} (${n})</h3><button class="x" data-close aria-label="${t('close')}">×</button></header><div class="body">${rows||`<div class="none">${t('empty')}</div>`}</div><footer>${rows?`<div class="tot"><span>${t('sub')}</span><b>${money(sub)}</b></div><small style="color:#8fa5a1">${t('note')}</small><a class="go" href="checkout.html">${t('go')}</a>`:''}<button class="more" data-close>${t('more')}</button></footer>`;
+  box.innerHTML=`<header><h3>${t('cart')} (${n})</h3><button class="x" data-close aria-label="${t('close')}">×</button></header><div class="body">${rows||`<div class="none"><span class="bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-1.8 9.5a2 2 0 0 1-2 1.6H6.8a2 2 0 0 1-2-1.6zM8 9l3-5M16 9l-3-5"/></svg><b>0</b></span><p>${t('empty')}</p></div>`}</div><footer>${rows?`<div class="tot"><span>${t('sub')}</span><b>${money(sub)}</b></div><small style="color:#8fa5a1">${t('note')}</small><a class="go" href="checkout.html">${t('go')}</a>`:''}<button class="more" data-close>${t('more')}</button></footer>`;
 }
 function open(){document.documentElement.dir=document.documentElement.dir||'ltr';back.classList.add('on');box.classList.add('on');render()}
 function close(){back.classList.remove('on');box.classList.remove('on')}

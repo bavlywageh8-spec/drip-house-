@@ -34,7 +34,8 @@ document.addEventListener('click',e=>{
 addEventListener('scroll',shut,true);addEventListener('keydown',e=>e.key==='Escape'&&shut());
 
 /* ---------- alerts bell ---------- */
-const NAMES={signup:['🆕','New account'],login:['🔑','Logged in'],logout:['🚪','Logged out'],order:['🛍️','New order'],cancel:['✖️','Order cancelled'],promo:['🏷️','Promo code used'],chat:['💬','Support message']};
+const NAMES={signup:['<svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.5 3.5-5 6.5-5s5.7 1.5 6.5 5M18 7v6M15 10h6"/></svg>','New account'],login:['<svg viewBox="0 0 24 24"><path d="M14 4h5.5v16H14M4 12h11M11 8l4 4-4 4"/></svg>','Logged in'],logout:['<svg viewBox="0 0 24 24"><path d="M10 4H4.5v16H10M9 12h11M16 8l4 4-4 4"/></svg>','Logged out'],order:['<svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg>','New order'],cancel:['<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/></svg>','Order cancelled'],promo:['<svg viewBox="0 0 24 24"><path d="M3.5 12.5 12 4h7.5a1 1 0 0 1 1 1v7.5L12 21z"/><circle cx="16" cy="8" r="1.3"/></svg>','Promo code used'],chat:['<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10.5h8"/></svg>','Support message']};
+const sty=document.createElement('style');sty.textContent='#aPanel .ev>span svg{width:20px;height:20px;fill:none;stroke:#68f2d2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#xlsBtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-inline-end:8px}';document.head.appendChild(sty);
 const top=q('.top-right');if(!top)return;
 top.insertAdjacentHTML('afterbegin','<button type="button" class="abell" id="aBell" aria-label="Alerts"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg><i hidden></i></button>');
 document.body.insertAdjacentHTML('beforeend','<div id="aPanel" hidden></div>');
@@ -44,7 +45,7 @@ const serials=x=>String(x).replace(/#(\d+)/g,(m,i)=>dhSerial(i));
 const seen=()=>{try{return Number(localStorage.getItem('dh_admin_seen')||0)}catch(e){return 0}};
 const when=d=>new Date(d).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
 function draw(mark){
-  panel.innerHTML='<h4>Alerts</h4>'+(err?`<p>${esc(err)}</p>`:events.length?events.map(v=>{const n=NAMES[v.kind]||['•',v.kind];return `<div class="ev ${v.id>mark?'new':''}"><span>${n[0]}</span><div><b>${n[1]}</b><small>${esc(v.email||'')}</small>${v.detail?`<small>${esc(serials(v.detail))}</small>`:''}<small>${when(v.created_at)}</small></div></div>`}).join(''):'<p>Nothing yet.</p>');
+  panel.innerHTML='<h4>Alerts</h4>'+(err?`<p>${esc(err)}</p>`:events.length?events.map(v=>{const n=NAMES[v.kind]||['',v.kind];return `<div class="ev ${v.id>mark?'new':''}"><span>${n[0]}</span><div><b>${n[1]}</b><small>${esc(v.email||'')}</small>${v.detail?`<small>${esc(serials(v.detail))}</small>`:''}<small>${when(v.created_at)}</small></div></div>`}).join(''):'<p>Nothing yet.</p>');
 }
 async function poll(){
   if(q('#app').classList.contains('hidden'))return;
@@ -52,7 +53,7 @@ async function poll(){
   if(r.error){err='Alerts are not installed yet. Run notifications_v5.sql in the Supabase SQL Editor.';return}
   err='';events=r.data||[];
   const max=events[0]?events[0].id:0,n=events.filter(v=>v.id>seen()).length;
-  if(lastId!==null&&max>lastId){const v=events[0],m=NAMES[v.kind]||['',v.kind];toast(m[0]+' '+m[1]+(v.email?' · '+v.email:''))}
+  if(lastId!==null&&max>lastId){const v=events[0],m=NAMES[v.kind]||['',v.kind];toast(m[1]+(v.email?' · '+v.email:''))}
   lastId=max;badge.hidden=!n;badge.textContent=n>59?'59+':n;
 }
 bell.onclick=async e=>{e.stopPropagation();if(!panel.hidden){panel.hidden=true;return}await poll();draw(seen());panel.hidden=false;
@@ -91,13 +92,13 @@ function workbook(sheets){
     ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheet(s[1])])]);
 }
 window.dhReport=function(month,data){
-  const {orders,items,products,promos,events}=data,n=v=>Number(v||0),inM=d=>{if(!d)return false;const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')===month};
+  const {orders,items,products,promos,events}=data,n=v=>Number(v||0),inM=d=>{if(month==='all')return true;if(!d)return false;const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')===month};
   const day=d=>d?new Date(d).toLocaleDateString('en-CA'):'',list=orders.filter(o=>inM(o.created_at)).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
   const cancelled=o=>/^cancel/.test(o.status),ok=list.filter(o=>!cancelled(o)),sum=(l,f)=>Math.round(l.reduce((s,x)=>s+f(x),0)*100)/100,total=o=>n(o.total);
   const ids=new Set(list.map(o=>String(o.id))),okIds=new Set(ok.map(o=>String(o.id))),its=items.filter(i=>ids.has(String(i.order_id)));
   const sold={};its.filter(i=>okIds.has(String(i.order_id))).forEach(i=>{sold[i.product_id]=(sold[i.product_id]||0)+n(i.qty)});
   const days={};ok.forEach(o=>{const k=day(o.created_at);(days[k]=days[k]||[]).push(o)});
-  const summary=[['Item','Value'],['Month',month],['Orders (all)',list.length],['Orders (not cancelled)',ok.length],['Cancelled orders',list.length-ok.length],
+  const summary=[['Item','Value'],['Period',month==='all'?'All time':month],['Orders (all)',list.length],['Orders (not cancelled)',ok.length],['Cancelled orders',list.length-ok.length],
     ['Sales, not cancelled (L.E)',sum(ok,total)],['Money collected: delivered orders (L.E)',sum(ok.filter(o=>o.status==='delivered'),total)],['Money still to collect (L.E)',sum(ok.filter(o=>o.status!=='delivered'),total)],
     ['Value of cancelled orders (L.E)',sum(list.filter(cancelled),total)],['Promo discounts given (L.E)',sum(ok,o=>n(o.discount_amount))],['Welcome discounts given (L.E)',sum(ok,o=>n(o.welcome_discount))],['Items sold',sum(Object.values(sold),x=>x)]];
   return workbook([
@@ -105,16 +106,16 @@ window.dhReport=function(month,data){
     ['Daily sales',[['Date','Orders','Sales (L.E)'],...Object.keys(days).sort().map(k=>[k,days[k].length,sum(days[k],total)])]],
     ['Orders',[['Order','Date','Customer','Email','Phone','Governorate','Status','Payment','Promo code','Promo discount','Welcome discount','Total (L.E)'],...list.map(o=>[dhSerial(o.id),day(o.created_at),o.customer_name||'',o.customer_email||'',o.phone||'',o.governorate||'',o.status||'',o.payment_method||'cash',o.promo_code||'',n(o.discount_amount),n(o.welcome_discount),n(o.total)])]],
     ['Order items',[['Order','Product','Qty','Price (L.E)','Line total (L.E)'],...its.map(i=>[dhSerial(i.order_id),i.name||'',n(i.qty),n(i.price),n(i.qty)*n(i.price)])]],
-    ['Inventory',[['Product','Category','Price (L.E)','Stock now','Stock value (L.E)','Sold this month'],...products.map(p=>[p.name||'',p.category||'',n(p.price),n(p.stock),n(p.price)*n(p.stock),sold[p.id]||0])]],
-    ['Promo codes',[['Code','Type','Value','Times used this month','Discount given (L.E)'],...promos.map(c=>{const u=ok.filter(o=>String(o.promo_code||'').toUpperCase()===String(c.code).toUpperCase());return [c.code,c.type||'',n(c.value),u.length,sum(u,o=>n(o.discount_amount))]})]],
+    ['Inventory',[['Product','Category','Price (L.E)','Stock now','Stock value (L.E)',month==='all'?'Sold':'Sold this month'],...products.map(p=>[p.name||'',p.category||'',n(p.price),n(p.stock),n(p.price)*n(p.stock),sold[p.id]||0])]],
+    ['Promo codes',[['Code','Type','Value','Times used','Discount given (L.E)'],...promos.map(c=>{const u=ok.filter(o=>String(o.promo_code||'').toUpperCase()===String(c.code).toUpperCase());return [c.code,c.type||'',n(c.value),u.length,sum(u,o=>n(o.discount_amount))]})]],
     ['Activity',[['Date and time','What','Email','Details'],...events.filter(v=>inM(v.created_at)).map(v=>[new Date(v.created_at).toLocaleString('en-GB'),(NAMES[v.kind]||['',v.kind])[1],v.email||'',serials(v.detail||'')])]]
   ]);
 };
 window.dhDownloadReport=async function(month){
   const all=async t=>{const out=[];for(let i=0;;i+=1000){const r=await db.from(t).select('*').range(i,i+999);if(r.error)return t==='admin_events'?out:Promise.reject(r.error);out.push(...r.data);if(r.data.length<1000)return out}};
   try{const [o,i,p,c,ev]=await Promise.all(['orders','order_items','products','promo_codes','admin_events'].map(all));
-    const a=document.createElement('a');a.href=URL.createObjectURL(window.dhReport(month,{orders:o,items:i,products:p,promos:c,events:ev}));a.download='driphouse-'+month+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Excel file downloaded ✓')}
+    const a=document.createElement('a');a.href=URL.createObjectURL(window.dhReport(month,{orders:o,items:i,products:p,promos:c,events:ev}));a.download='driphouse-'+(month==='all'?'audit-'+new Date().toLocaleDateString('en-CA'):month)+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Excel file downloaded ✓')}
   catch(e){toast('Could not make the file: '+e.message,true)}
 };
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#xlsBtn'))dhDownloadReport(q('#xlsMonth').value||new Date().toLocaleDateString('en-CA').slice(0,7))});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#xlsBtn'))dhDownloadReport('all')});
 })();

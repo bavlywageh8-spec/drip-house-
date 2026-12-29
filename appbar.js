@@ -77,8 +77,8 @@ const CSS=`
  html body header .nav .dh-lang,html body header .hd .dh-lang{width:36px!important;min-width:36px!important;height:36px!important;padding:0!important;border-radius:50%!important;border:1px solid #1b3534!important;background:#081313!important}
  html body header .nav .dh-bell,html body header .nav #accountBtn,html body header .nav #cartBtn{width:36px!important;min-width:36px!important;height:36px!important;padding:0!important;border-radius:50%!important;border:1px solid #1b3534!important;background:#081313!important}
  html body header .nav .site-search{display:none!important;grid-area:2/1/3/7!important}
- html body.dh-search header .nav .site-search{display:block!important;width:100%!important;padding-top:8px}
- html body.dh-search header .nav .site-search input{width:100%!important;font-size:16px!important}
+ html body.dh-search header .nav .site-search,html body.dh-nobar header .nav .site-search{display:block!important;width:100%!important;padding-top:8px}
+ html body.dh-search header .nav .site-search input,html body.dh-nobar header .nav .site-search input{width:100%!important;font-size:16px!important}
  html body header .nav .links{grid-area:3/1/4/7!important}
  html body header .hd{display:grid!important;grid-template-columns:38px minmax(0,1fr) 36px 36px 36px 36px;gap:5px}
  html body header .hd .mbtn{grid-area:1/1;display:inline-flex!important}
@@ -88,8 +88,8 @@ const CSS=`
  html body header .hd .dh-lang{grid-area:1/3}html body header .hd .dh-bell{grid-area:1/4}html body header .hd #acct{grid-area:1/5}html body header .hd #cart{grid-area:1/6}
  html body header .hd .dh-bell,html body header .hd #acct,html body header .hd #cart{display:inline-flex!important;align-items:center;justify-content:center;width:36px;height:36px;min-width:36px;padding:0;border:1px solid #1b3534;border-radius:50%;background:#081313;position:relative}
  html body header .hd .hr .txl{display:none!important}
- html body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
- html body .support-widget{bottom:calc(86px + env(safe-area-inset-bottom))!important;right:14px!important}
+ html body:not(.dh-nobar){padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+ html body:not(.dh-nobar) .support-widget{bottom:calc(86px + env(safe-area-inset-bottom))!important;right:14px!important}
  html body .trust-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
  html body .trust-item{font-size:10.5px!important;gap:8px!important;line-height:1.35}
  html body .trust-item svg,html body .trust-item .n18{width:28px!important;height:28px!important;font-size:10.5px}
@@ -194,12 +194,12 @@ async function loadCount(){
 /* ---------- phone bottom bar ---------- */
 const ITEMS=[
  ['home',['Home','الرئيسية'],'<path class="f" d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/>'],
- ['cats',['Categories','الأقسام'],'<rect class="f" x="4" y="4" width="7" height="7" rx="2"/><rect class="f" x="13" y="4" width="7" height="7" rx="2"/><rect class="f" x="4" y="13" width="7" height="7" rx="2"/><rect class="f" x="13" y="13" width="7" height="7" rx="2"/>'],
  ['search',['Search','بحث'],'<circle class="f" cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'],
  ['fav',['Favourites','المفضلة'],'<path class="f" d="M12 20s-8-4.9-8-11a4.4 4.4 0 0 1 8-2.5A4.4 4.4 0 0 1 20 9c0 6.1-8 11-8 11z"/>'],
+ ['me',['Account','حسابي'],'<circle class="f" cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.6 3.9-5.4 7.5-5.4s6.7 1.8 7.5 5.4"/>'],
  ['cart',['Cart','السلة'],'<path class="f" d="M6 8h13l-1.6 8H7.8z"/><path d="M2.5 4H5l2.8 12"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="16.5" cy="20" r="1.3"/>']];
 function current(){
-  if(page==='profile')return location.hash==='#favorites'?3:-1;
+  if(page==='profile')return location.hash==='#favorites'?2:3;
   if(isProduct||/^#(category|categories)/.test(location.hash))return 1;
   return isIndex?0:-1;
 }
@@ -210,6 +210,7 @@ function act(key){
   document.body.classList.toggle('dh-search',key==='search'&&isIndex&&!document.body.classList.contains('dh-search'));
   if(key==='home')return isIndex?link('#home'):go('index.html');
   if(key==='cats')return isIndex?link('#categories'):go('index.html#categories');
+  if(key==='me')return void(location.hash=matchMedia('(max-width:820px)').matches?'home':'profile');
   if(key==='fav')return page==='profile'?void(location.hash='favorites'):go('profile.html#favorites');
   if(key==='search'){
     if(isIndex){const i=$('#siteSearch');if(document.body.classList.contains('dh-search')){scrollTo({top:0,behavior:'instant'});i.focus({preventScroll:true})}return}
@@ -219,6 +220,7 @@ function act(key){
   if(c)setTimeout(()=>c.click(),320);else go('index.html#cart'); /* after the tap ends, so it does not close the cart again */
 }
 function buildBar(){
+  if(page!=='profile'){document.body.classList.add('dh-nobar');return}
   if($('#dhbar'))return;
   const old=$('#bbar');if(old)old.style.setProperty('display','none','important');
   const bar=document.createElement('nav');bar.id='dhbar';bar.setAttribute('aria-label',L('Quick menu','قائمة سريعة'));
@@ -285,7 +287,7 @@ window.addEventListener('click',e=>{
 function start(){
   addBell();buildBar();loadCount();
   if(isIndex){const open=()=>{if(location.hash==='#cart'){history.replaceState(null,'',location.pathname);$('#cartBtn').click()}
-      else if(location.hash==='#search'){history.replaceState(null,'',location.pathname);document.body.classList.add('dh-search')}};setTimeout(open,600)}
+      else if(location.hash==='#search'){history.replaceState(null,'',location.pathname);document.body.classList.add('dh-search');$('#siteSearch').focus()}};setTimeout(open,600)}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
