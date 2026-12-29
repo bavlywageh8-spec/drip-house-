@@ -37,9 +37,6 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #070d0d inset;-webkit-text
 .btn{border:1px solid var(--m);border-radius:12px;min-height:48px;padding:0 20px;background:none;color:var(--m);font-weight:700}.btn.fill{background:var(--m);color:#02221b}.btn:disabled{opacity:.5}
 .pm{font-size:12.5px;min-height:18px;margin:2px 0 6px}.pm.bad{color:#ff8a8a}.pm.ok{color:var(--m)}
 #warn{margin:0 0 16px;padding:14px 16px;border:1px solid #ff6b6b;border-radius:14px;background:#2a0e11;color:#ffb4b4;line-height:1.6}#warn b{display:block;color:#ff8a8a;margin-bottom:4px}#warn ul{margin:0;padding-inline-start:20px}
-.place{position:relative;overflow:hidden;width:100%;min-height:54px;margin-top:14px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
-.place .tr{position:absolute;left:-40px;top:50%;margin-top:-11px;font-size:22px;opacity:0}.place.go .tr{animation:drive 1s linear infinite}.place.go .lb{opacity:.35}
-@keyframes drive{from{left:-40px;opacity:1}to{left:calc(100% + 10px);opacity:1}}
 .note{color:var(--mut);font-size:12px;margin:10px 0 0;text-align:center}
 .done{text-align:center;padding:50px 18px}.done .ck{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:var(--m);color:#02221b;display:grid;place-items:center;font-size:38px;animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}@keyframes pop{from{transform:scale(0)}}
 .done .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}.done .btn{display:inline-flex;align-items:center}
@@ -48,30 +45,55 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #070d0d inset;-webkit-text
 @media (hover:none) and (pointer:coarse){input,select{font-size:16px!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 a,button,input,select,textarea,label,[role=button],summary{touch-action:manipulation}
+
+/* shop-style checkout: form on the left, order summary on the right */
+.wrap{max-width:1100px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px;align-items:stretch;margin-bottom:0}
+#of{min-width:0;padding-bottom:36px}
+.sec{margin:0 0 26px}.sec h2{font:700 19px "Space Grotesk",Cairo;margin:0 0 12px}.secsub{color:var(--mut);font-size:13px;margin:-8px 0 12px}
+.sec label{margin-bottom:10px}.sec .f{margin-top:4px;border-radius:10px}
+.shipbox{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--m);border-radius:10px;background:#0a2420}.shipbox small{display:block;color:var(--mut)}
+.sum{position:static;background:#080e0e;border-inline-start:1px solid var(--line);padding:22px 0 40px 28px;box-shadow:0 0 0 100vmax #080e0e;clip-path:inset(0 -100vmax 0 0)}
+html[dir=rtl] .sum{padding:22px 28px 40px 0;clip-path:inset(0 0 0 -100vmax)}
+.sumin{position:sticky;top:16px}
+.sum h2{display:none}
+.line{grid-template-columns:64px minmax(0,1fr) auto;border:0;padding:8px 0}
+.thw{position:relative;width:64px;height:64px}.thw .th{width:64px;height:64px;border:1px solid var(--line)}.thw em{position:absolute;top:-7px;inset-inline-end:-7px;min-width:21px;height:21px;padding:0 6px;border-radius:99px;background:var(--m);color:#02221b;font:800 12px/21px "DM Sans";font-style:normal;text-align:center}
+.foot{margin-top:6px}#mbar,.mtotal,.adddisc{display:none}
+.slide{position:relative;display:block;direction:ltr;width:100%;height:64px;margin-top:14px;padding:0;overflow:hidden;border:1px solid #2fe5c066;border-radius:99px;background:linear-gradient(90deg,#0b2a25,#08110f);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.slide .road{position:absolute;left:86px;right:56px;bottom:13px;height:2px;background:repeating-linear-gradient(90deg,#68f2d255 0 10px,transparent 10px 18px)}
+.slide .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#1fae93,#65f2d0);opacity:.5;border-radius:99px}
+.slide .lb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 52px 6px 84px;font:700 14px "DM Sans",Cairo;color:#dffbf5;text-align:center;line-height:1.25;opacity:calc(1 - var(--p,0)*1.5)}
+.slide .truck{position:absolute;left:4px;top:4px;width:76px;height:54px;border-radius:99px;background:#65f2d0;color:#06221b;display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 6px 20px #65f2d044}
+.slide .truck svg{width:46px;height:32px}.slide .truck svg,.slide .pin svg{fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.slide .pin{position:absolute;right:20px;top:50%;margin-top:-12px;width:24px;height:24px;color:#65f2d0}.slide .pin svg{width:24px;height:24px;stroke-width:1.7}
+.slide.anim .truck{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.slide.anim .fill{transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.slide.go .truck{animation:drive 1.2s cubic-bezier(.5,0,.3,1) infinite}.slide.go .lb{opacity:.35}.slide.go .road{animation:road .4s linear infinite}
+@keyframes drive{from{transform:translateX(0)}to{transform:translateX(var(--max,300px))}}@keyframes road{to{background-position:-18px 0}}
+@media(max-width:860px){
+ .grid{grid-template-columns:minmax(0,1fr);gap:0}
+ #mbar:not([hidden]){display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:#0a1110;padding:14px 18px;text-align:start}
+ #mbar span{color:var(--m);font-weight:600}#mbar i,.mtotal i{font-style:normal;display:inline-block;transition:transform .2s}#mbar[aria-expanded=true] i,.mtotal[aria-expanded=true] i{transform:rotate(180deg)}#mbar strong{font:700 19px "Space Grotesk"}
+ .sum,html[dir=rtl] .sum{order:-1;display:none;background:none;border:0;border-bottom:1px solid var(--line);box-shadow:none;clip-path:none;padding:14px 0 16px;margin-bottom:6px}.sum.open{display:block}
+ #bslot .sum{display:block;margin:0 0 12px}
+ .two{grid-template-columns:minmax(0,1fr)}
+ .adddisc{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-height:42px;padding:0 14px;margin-bottom:8px}
+ .mtotal{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:8px 0;text-align:start}
+ .mtotal .th{width:48px;height:48px;border:1px solid var(--line)}.mtotal b{display:block;font-size:16px}.mtotal small{color:var(--mut)}.mtotal strong{margin-inline-start:auto;font:700 20px "Space Grotesk";color:var(--m)}
+ h1{margin-top:18px}
+}
 </style><script src="session-guard.js"></script><style>a,button,input,select,textarea,label,summary,[role=button]{touch-action:manipulation}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 </head><body>
 <header><div class="wrap"><a class="brand" href="index.html">DRIP<span>HOUSE</span></a><button class="pill" id="lang"></button><button class="pill" data-cart-open><span><span data-t="cart"></span> (<span data-cart-count>0</span>)</span></button></div></header>
+<button type="button" id="mbar" aria-expanded="false" hidden><span><span data-t="summary"></span> <i>▾</i></span><strong id="mt1"></strong></button>
 <main class="wrap" id="app">
 <h1 data-t="title"></h1><p class="sub" data-t="sub"></p>
 <div id="login" hidden class="card" style="max-width:460px"><h2 data-t="needlogin"></h2><p style="margin:0 0 12px"><a class="link" id="fullLogin" href="customer-login.html?next=checkout.html" data-t="fullLogin"></a></p><form id="lf" novalidate><label><span data-t="email"></span><span class="f"><input name="email" type="email" autocomplete="email" required></span></label><label><span data-t="password"></span><span class="f"><input name="password" type="password" autocomplete="current-password" required></span></label><div class="pm bad" id="lmsg" role="alert"></div><button class="btn fill" style="width:100%" data-t="login"></button><p class="note"><a class="link" href="index.html#login" data-t="create"></a></p></form></div>
-<div id="main" hidden><div class="grid"><form id="of" novalidate><div id="warn" role="alert" hidden></div>
-<div class="card"><h2 data-t="delivery"></h2>
-<label><span data-t="name"></span><span class="f"><input name="customer_name" autocomplete="name" required></span></label>
-<label><span data-t="email"></span><span class="f"><input id="em" readonly></span></label>
-<label><span data-t="phone"></span><span class="f"><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01012345678" required></span></label>
-<div class="two"><label><span data-t="gov"></span><span class="f"><select name="governorate" id="gov" required></select></span></label><label><span data-t="city"></span><span class="f"><input name="city" autocomplete="address-level2" required></span></label></div>
-<label><span data-t="street"></span><span class="f"><input name="street" autocomplete="street-address" required></span></label>
-<div class="two"><label><span data-t="unit"></span><span class="f"><input name="unit"></span></label><label><span data-t="land"></span><span class="f"><input name="landmark"></span></label></div></div>
-<div class="card"><h2 data-t="payment"></h2><div class="pay" id="pay">
+<div id="main" hidden><div class="grid"><form id="of" novalidate><div id="warn" role="alert" hidden></div><section class="sec"><h2 data-t="contact"></h2><label class=""><span data-t="email"></span><span class="f"><input id="em" readonly></span></label></section><section class="sec"><h2 data-t="delivery"></h2><label><span data-t="country"></span><span class="f"><input id="country" readonly tabindex="-1"></span></label><label class=""><span data-t="name"></span><span class="f"><input name="customer_name" autocomplete="name" required></span></label><label class=""><span data-t="street"></span><span class="f"><input name="street" autocomplete="street-address" required></span></label><div class="two"><label class=""><span data-t="unit"></span><span class="f"><input name="unit"></span></label><label class=""><span data-t="land"></span><span class="f"><input name="landmark"></span></label></div><div class="two"><label class=""><span data-t="city"></span><span class="f"><input name="city" autocomplete="address-level2" required></span></label><label class=""><span data-t="gov"></span><span class="f"><select name="governorate" id="gov" required></select></span></label></div><label class=""><span data-t="phone"></span><span class="f"><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01012345678" required></span></label></section><section class="sec"><h2 data-t="shipm"></h2><div class="shipbox"><div><b data-t="shipn"></b><small data-t="shipd"></small></div><b id="shipfee"></b></div></section><section class="sec"><h2 data-t="payment"></h2><p class="secsub" data-t="paysub"></p><div class="pay" id="pay">
 <label class="po"><input type="radio" name="payment_method" value="card"><div class="h"><i class="r"></i><b data-t="card"></b><span class="soon" data-t="soon"></span><span class="logos" aria-hidden="true"><b class="mc"><i></i><i></i></b><b class="visa">VISA</b></span></div>
 <div class="cc"><span class="l" data-t="ccnum"></span><span class="f"><input inputmode="numeric" autocomplete="cc-number" maxlength="23" id="ccn"></span><div class="two"><div><span class="l" data-t="ccexp"></span><span class="f"><input inputmode="numeric" autocomplete="cc-exp" maxlength="7" id="cce"></span></div><div><span class="l" data-t="cccvc"></span><span class="f"><input inputmode="numeric" autocomplete="cc-csc" maxlength="4" id="ccc"></span></div></div><span class="l" data-t="ccname"></span><span class="f"><input autocomplete="cc-name"></span></div></label>
 <label class="po"><input type="radio" name="payment_method" value="apple_pay"><div class="h"><i class="r"></i><b>Apple Pay</b><span class="soon" data-t="soon"></span></div></label>
-<label class="po on"><input type="radio" name="payment_method" value="cash" checked><div class="h"><i class="r"></i><b data-t="cod"></b></div></label></div></div>
-<p class="note" data-t="terms"></p></form>
-<aside class="sum"><div class="card"><h2 data-t="summary"></h2><div id="lines"></div>
-<div class="promo"><span class="f"><input id="pc" data-ph="promo" autocomplete="off"></span><button type="button" class="btn" id="pa" data-t="apply"></button></div><div class="pm" id="pmsg"></div>
-<div class="sr"><span data-t="subtotal"></span><b id="s1"></b></div><div class="sr welcome" id="wr" hidden><span id="wl"></span><b id="sw"></b></div><div class="sr" id="dr" hidden><span data-t="discount"></span><b id="s2"></b></div><div class="sr"><span><span data-t="deliveryfee"></span> <small id="gn"></small></span><b id="s3"></b></div><div class="sr t"><span data-t="total"></span><b id="s4"></b></div>
-<button class="btn fill place" id="place" form="of"><span class="tr" aria-hidden="true">🚚</span><span class="lb" data-t="place"></span></button><p class="note" data-t="cashnote"></p></div></aside></div></div>
+<label class="po on"><input type="radio" name="payment_method" value="cash" checked><div class="h"><i class="r"></i><b data-t="cod"></b></div></label></div></section><div class="foot"><div id="bslot"></div><button type="button" class="adddisc" id="adddisc"><span aria-hidden="true">🏷</span> <span data-t="adddisc"></span></button><div id="mslot"></div><button type="button" class="mtotal" id="mtotal" aria-expanded="false"><span class="th" id="mthumb"></span><span><b data-t="total"></b><small id="mcount"></small></span><strong id="mt2"></strong><i>▾</i></button><button type="submit" class="slide" id="place"><span class="road" aria-hidden="true"></span><span class="fill" aria-hidden="true"></span><span class="lb" data-t="place"></span><span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></span><span class="truck" aria-hidden="true"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 9h6M1 15h5"/><path d="M11 5h19v18H11zM30 11h8l6 7v5H30"/><circle cx="18" cy="25" r="3.6"/><circle cx="36" cy="25" r="3.6"/></svg></span></button><p class="note" data-t="cashnote"></p><p class="note" data-t="terms"></p></div></form><aside class="sum" id="sum"><div class="sumin"><h2 data-t="summary"></h2><div id="lines"></div><div id="phome"><div id="pbox"><div class="promo"><span class="f"><input id="pc" data-ph="promo" autocomplete="off"></span><button type="button" class="btn" id="pa" data-t="apply"></button></div><div class="pm" id="pmsg"></div></div></div><div class="sr"><span data-t="subtotal"></span><b id="s1"></b></div><div class="sr welcome" id="wr" hidden><span id="wl"></span><b id="sw"></b></div><div class="sr" id="dr" hidden><span data-t="discount"></span><b id="s2"></b></div><div class="sr"><span><span data-t="deliveryfee"></span> <small id="gn"></small></span><b id="s3"></b></div><div class="sr t"><span data-t="total"></span><b id="s4"></b></div></div></aside></div></div>
 <div id="empty" hidden class="card done"><h2 data-t="emptyh"></h2><div class="acts"><a class="btn fill" href="index.html#shop" data-t="shopnow"></a></div></div>
 <div id="success" hidden class="card done"><div class="ck">✓</div><h2 data-t="okh"></h2><p id="okp"></p><div class="acts"><a class="btn fill" href="profile.html" data-t="track"></a><a class="btn" href="index.html#shop" data-t="more"></a></div></div>
 </main>
@@ -82,6 +104,7 @@ const db=window.supabase.createClient('https://lmjiujxxzgctlstfbupg.supabase.co'
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const PAYMENTS_LIVE=false; /* true only after a payment gateway is connected; card numbers are never read or stored here */
 const T={cart:['Cart','السلة'],title:['Checkout','إتمام الطلب'],sub:['Cash on delivery · Egypt only · Use a reachable mobile number and a complete address.','الدفع عند الاستلام · داخل مصر فقط · استخدم رقم موبايل متاح وعنواناً كاملاً.'],needlogin:['Log in to place your order','سجّل الدخول لإتمام طلبك'],email:['Email','البريد الإلكتروني'],password:['Password','كلمة المرور'],login:['Log in','تسجيل الدخول'],create:['Create an account','إنشاء حساب'],delivery:['Delivery details','بيانات التوصيل'],name:['Full name','الاسم بالكامل'],phone:['Egyptian mobile number','رقم الموبايل المصري'],gov:['Governorate','المحافظة'],city:['City / District','المدينة / الحي'],street:['Street and building','الشارع والمبنى'],unit:['Apartment / Floor (optional)','الشقة / الدور (اختياري)'],land:['Nearby landmark (optional)','علامة قريبة (اختياري)'],payment:['Payment method','طريقة الدفع'],card:['Credit card','بطاقة ائتمان'],soon:['Soon','قريباً'],ccnum:['Card number','رقم البطاقة'],ccexp:['Expiration date (MM / YY)','تاريخ الانتهاء (شهر / سنة)'],cccvc:['Security code','رمز الأمان'],ccname:['Name on card','الاسم على البطاقة'],cod:['Cash on Delivery (COD)','الدفع عند الاستلام'],terms:['By placing your order you agree to our terms and privacy policy.','بإتمام الطلب فإنك توافق على الشروط وسياسة الخصوصية.'],summary:['Order summary','ملخص الطلب'],apply:['Apply','تطبيق'],promo:['Promo code','كود الخصم'],subtotal:['Subtotal','المجموع'],discount:['Discount','الخصم'],deliveryfee:['Delivery','التوصيل'],total:['Total','الإجمالي'],place:['Place order','تأكيد الطلب'],cashnote:['You pay in cash when the order arrives.','تدفع نقداً عند وصول الطلب.'],emptyh:['Your cart is empty','سلتك فارغة'],shopnow:['Shop now','تسوق الآن'],okh:['Order placed — thank you!','تم الطلب — شكراً لك!'],okp:['Order {n} is confirmed. We will confirm your address and phone before dispatch.','تم تأكيد الطلب {n}. سنؤكد عنوانك ورقم هاتفك قبل الشحن.'],track:['Track my order','تتبع طلبي'],more:['Continue shopping','متابعة التسوق'],free:['Free','مجاني'],choose:['Choose governorate','اختر المحافظة'],wtitle:['Please fix this before placing your order:','من فضلك صحّح التالي قبل تأكيد الطلب:'],req:['is required','مطلوب'],ename:['Enter your full name.','أدخل اسمك بالكامل.'],ephone:['Enter a valid Egyptian mobile number (010, 011, 012, or 015 + 8 digits).','أدخل رقم موبايل مصري صحيحاً (010 أو 011 أو 012 أو 015 + 8 أرقام).'],egov:['Choose your governorate.','اختر المحافظة.'],ecity:['Enter your city or district.','أدخل المدينة أو الحي.'],estreet:['Please enter your street and building number.','أدخل الشارع ورقم المبنى.'],epay:['Card and Apple Pay are not available yet. Please choose Cash on Delivery.','البطاقة وApple Pay غير متاحة بعد. اختر الدفع عند الاستلام.'],promoOk:['Promo code applied.','تم تطبيق الكود.'],promoBad:['This code is not valid for your order.','هذا الكود غير صالح لطلبك.'],badlogin:['Wrong email or password.','البريد أو كلمة المرور غير صحيحة.'],unconf:['Please confirm your email address first.','من فضلك أكّد بريدك الإلكتروني أولاً.'],oos:['Sorry, an item just ran out of stock: ','عذراً، نفد أحد المنتجات: '],many:['Too many orders, please try again shortly.','طلبات كثيرة، حاول بعد قليل.'],fail:['We could not place your order. Please try again.','تعذر إتمام الطلب، حاول مرة أخرى.'],cur:['L.E','ج.م'],placing:['Placing your order…','جارٍ إرسال طلبك…']};
+Object.assign(T,{contact:['Contact','التواصل'],country:['Country/Region','الدولة'],shipm:['Shipping method','طريقة الشحن'],shipn:['Home delivery','توصيل للمنزل'],shipd:['3–5 days inside Egypt','٣–٥ أيام داخل مصر'],paysub:['Your payment method','اختر طريقة الدفع'],adddisc:['Add discount','أضف كود خصم'],items:['items','منتجات'],item:['item','منتج'],place:['Swipe or tap to place order','اسحب أو اضغط لتأكيد الطلب']});
 Object.assign(T,{welcomeD:['Welcome discount','خصم الترحيب'],promoUsed:['You have already used this promo code.','لقد استخدمت هذا الكود من قبل.'],fullLogin:['Sign in or create an account (opens the full login page)','سجّل الدخول أو أنشئ حساباً (صفحة الدخول الكاملة)'],welcomeNote:['5% welcome discount is applied automatically to your first order.','خصم الترحيب 5% يُطبَّق تلقائياً على أول طلب لك.']});
 let lang=localStorage.getItem('dh_lang')==='ar'?'ar':'en';const t=k=>T[k][lang==='ar'?1:0];
 const GOVS='Alexandria,Aswan,Asyut,Beheira,Beni Suef,Cairo,Dakahlia,Damietta,Faiyum,Gharbia,Giza,Ismailia,Kafr El Sheikh,Luxor,Matrouh,Minya,Monufia,New Valley,North Sinai,Port Said,Qalyubia,Qena,Red Sea,Sharqia,Sohag,South Sinai,Suez'.split(',');
@@ -100,17 +123,20 @@ function statics(){document.documentElement.lang=lang;document.documentElement.d
 function summary(){
   const c=cartLoad(),sub=c.reduce((s,l)=>{const p=products.find(x=>String(x.id)===String(l.id));return s+(p?price(p)*l.qty:0)},0);
   $('#lines').innerHTML=c.map(l=>{const p=products.find(x=>String(x.id)===String(l.id));if(!p)return'';let vs=p.variants;if(typeof vs==='string'){try{vs=JSON.parse(vs)}catch{vs=[]}}const vr=l.v&&Array.isArray(vs)?vs.find(z=>z&&z.name===String(l.v).split(' / ')[0]):null,im=(vr&&vr.image_url)||p.image_url;
-    return `<div class="line"><div class="th">${im?`<img src="${esc(im)}" alt="">`:''}</div><div><b>${esc(p.name)}</b>${l.v?`<small>${esc(l.v)}</small>`:''}<small>× ${l.qty}</small></div><b>${money(price(p)*l.qty)}</b></div>`}).join('');
+    return `<div class="line"><div class="thw"><div class="th">${im?`<img src="${esc(im)}" alt="">`:''}</div><em>${l.qty}</em></div><div><b>${esc(p.name)}</b>${l.v?`<small>${esc(l.v)}</small>`:''}</div><b>${money(price(p)*l.qty)}</b></div>`}).join('');
   const wel=quote&&quote.welcome_eligible?Math.min(Number(quote.welcome_amount)||0,sub):0,disc=promo?(quote&&quote.promo_valid?Number(quote.promo_amount)||0:Math.min(promo.discount,Math.max(0,sub-wel))):0,g=gov(),del=c.length&&g?feeFor(g):0;
   $('#s1').textContent=money(sub);$('#wr').hidden=!(wel>0);$('#wl').textContent=t('welcomeD')+' ('+(Number(quote&&quote.welcome_percent)||5)+'%)';$('#sw').textContent='− '+money(wel);$('#dr').hidden=!(disc>0);$('#s2').textContent='− '+money(disc);
   $('#s3').textContent=!g?'—':del?money(del):t('free');$('#gn').textContent=g?'· '+(lang==='ar'?GOV_AR[g]:g):'';$('#s4').textContent=money(Math.max(0,sub-wel-disc)+del);
+  const tot=$('#s4').textContent,n=c.reduce((s,l)=>s+(Number(l.qty)||0),0),first=$('#lines .th');
+  $('#mt1').textContent=$('#mt2').textContent=tot;$('#shipfee').textContent=$('#s3').textContent;$('#mcount').textContent=n+' '+t(n===1?'item':'items');$('#mthumb').innerHTML=first?first.innerHTML:'';
+  $('#country').value=lang==='ar'?'مصر':'Egypt';
   return sub;
 }
 const cartPayload=()=>cartLoad().map(x=>({id:String(x.id),qty:Math.max(1,Math.floor(Number(x.qty)||1)),v:x.v||''}));
 async function requote(){if(!user||!cartLoad().length){quote=null;return}try{const {data,error}=await db.rpc('quote_discounts',{p_items:cartPayload(),p_promo:promo?promo.code:null});quote=error?null:data}catch{quote=null}}
 async function checkPromo(code,sub){try{const {data,error}=await db.rpc('apply_promo',{p_code:code,p_subtotal:sub});if(error)throw error;return data||{valid:false}}catch(e){return{valid:false}}}
 async function refresh(){
-  const c=cartLoad();$('#empty').hidden=c.length>0||!$('#success').hidden;$('#main').hidden=!c.length||!user;
+  const c=cartLoad();$('#empty').hidden=c.length>0||!$('#success').hidden;$('#main').hidden=!c.length||!user;$('#mbar').hidden=$('#main').hidden;
   if(!c.length){promo=null;return}
   const sub=summary();await requote();if(promo&&quote&&!quote.promo_valid){const used=quote.promo_reason==='already_used';promo=null;$('#pmsg').className='pm bad';$('#pmsg').textContent=used?t('promoUsed'):t('promoBad');await requote()}else if(promo&&!quote&&promo.sub!==sub){promo.sub=sub;const r=await checkPromo(promo.code,sub);if(r.valid)promo.discount=Number(r.discount);else{promo=null;$('#pmsg').className='pm bad';$('#pmsg').textContent=t('promoBad')}}
   summary();if(quote&&quote.welcome_eligible&&!promo&&!$('#pmsg').textContent){$('#pmsg').className='pm ok';$('#pmsg').textContent=t('welcomeNote')}
@@ -136,10 +162,11 @@ async function place(e){
   if(!cartLoad().length)return;
   if(errs.length){mark(bad);warn(errs);return}
   const address=[g,city,street,String(d.get('unit')||'').trim(),String(d.get('landmark')||'').trim()].filter(Boolean).join(', '),c=cartLoad();
-  placing=true;const b=$('#place');b.classList.add('go');b.disabled=true;
+  placing=true;const b=$('#place');truckReset();b.style.setProperty('--max',(b.clientWidth-84)+'px');b.classList.add('go');b.disabled=true;const wait=new Promise(r=>setTimeout(r,900));
   const payload=c.map(x=>({id:String(x.id),qty:Math.max(1,Math.floor(Number(x.qty)||1)),v:x.v||''}));
   const {data:res,error}=await db.rpc('create_order',{p_items:payload,p_name:cname,p_phone:phone,p_governorate:g,p_city:city,p_address:address,p_promo:promo?promo.code:null});
-  placing=false;b.classList.remove('go');b.disabled=false;
+  await wait;
+  placing=false;b.classList.remove('go');b.disabled=false;truckReset();
   if(error||!res){
     const m=String((error&&error.message)||'');
     if(m.includes('OUT_OF_STOCK')){const r=await db.from('products').select('*');products=r.data||products;summary();return warn([t('oos')+m.split('OUT_OF_STOCK:')[1]])}
@@ -152,7 +179,7 @@ async function place(e){
   }
   localStorage.setItem('driphouse_cart','[]');window.dispatchEvent(new CustomEvent('dh-cart'));promo=null;
   const id=String(res.id),n='#'+(id.length>10?id.replace(/-/g,'').slice(0,8).toUpperCase():id);
-  $('#main').hidden=true;$('#empty').hidden=true;$('#success').hidden=false;$('#okp').textContent=t('okp').replace('{n}',n);window.scrollTo({top:0,behavior:'smooth'});
+  $('#main').hidden=true;$('#mbar').hidden=true;$('#empty').hidden=true;$('#success').hidden=false;$('#okp').textContent=t('okp').replace('{n}',n);window.scrollTo({top:0,behavior:'smooth'});
 }
 async function init(){
   statics();
@@ -162,7 +189,24 @@ async function init(){
   $('#login').hidden=!!user;if(user)prefill();await refresh();
 }
 $('#lf').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),{error}=await db.auth.signInWithPassword({email:String(d.get('email')).trim(),password:String(d.get('password'))});if(error){$('#lmsg').textContent=/confirm/i.test(error.message)?t('unconf'):t('badlogin');return}init()};
-form().addEventListener('submit',place);
+/* one control: swipe the truck left to right, or just tap */
+function truckSet(px,max){const b=$('#place');b.querySelector('.truck').style.transform=px?'translateX('+px+'px)':'';b.querySelector('.fill').style.width=px?(px+80)+'px':'0';b.style.setProperty('--p',max?px/max:0)}
+function truckReset(){$('#place').classList.add('anim');truckSet(0,0)}
+(function(){const b=$('#place');let down=false,moved=false,sx=0,x=0,max=0;
+ b.addEventListener('pointerdown',e=>{if(b.disabled)return;down=true;moved=false;sx=e.clientX;x=0;max=b.clientWidth-84;b.classList.remove('anim')});
+ b.addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-sx;if(!moved&&d<8)return;if(!moved){moved=true;b.setPointerCapture(e.pointerId)}x=Math.max(0,Math.min(max,d));truckSet(x,max)});
+ const end=cancel=>{if(!down)return;down=false;if(!moved)return;if(!cancel&&x>=max*.75){truckSet(max,max);setTimeout(()=>form().requestSubmit(),150)}else truckReset()};
+ b.addEventListener('pointerup',()=>end(false));b.addEventListener('pointercancel',()=>end(true));
+ b.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}});})();
+/* phone: the order summary opens from the top bar or from the total row */
+const sum=$('#sum'),grid=sum.parentNode,phone=matchMedia('(max-width:860px)');
+function sumHome(){if(sum.parentNode!==grid)grid.appendChild(sum);if($('#pbox').parentNode!==$('#phome'))$('#phome').appendChild($('#pbox'))}
+function sumToggle(where){const slot=where==='b'?$('#bslot'):grid,open=!(sum.classList.contains('open')&&sum.parentNode===slot);sumHome();if(where==='b')slot.appendChild(sum);sum.classList.toggle('open',open);if(where==='b'&&!open)grid.appendChild(sum);
+ $('#mbar').setAttribute('aria-expanded',open&&where!=='b');$('#mtotal').setAttribute('aria-expanded',open&&where==='b')}
+$('#mbar').onclick=()=>sumToggle('t');$('#mtotal').onclick=()=>sumToggle('b');
+$('#adddisc').onclick=()=>{$('#mslot').appendChild($('#pbox'));$('#adddisc').style.display='none';$('#pc').focus()};
+phone.addEventListener('change',()=>{sumHome();sum.classList.remove('open');$('#adddisc').style.display=''});
+form().addEventListener('submit',e=>{place(e);if(!placing)truckReset()});
 form().addEventListener('input',clearWarn);
 form().addEventListener('change',e=>{if(e.target.name==='governorate')summary();if(e.target.name==='payment_method'){document.querySelectorAll('.po').forEach(p=>p.classList.toggle('on',p.querySelector('input').checked))}});
 const dg=(el,fn)=>el.addEventListener('input',()=>{el.value=fn(el.value.replace(/\D/g,''))});

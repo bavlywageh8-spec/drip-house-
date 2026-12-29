@@ -251,10 +251,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mdl').hidden)c
 
 /* ---------- notifications ---------- */
 const ORDER_MSG={order_confirmed:['Your order {n} has been confirmed! We\'re preparing it for you. Thank you for choosing DRIPHOUSE!','تم تأكيد طلبك {n}! نقوم بتجهيزه لك الآن. شكراً لاختيارك DRIPHOUSE!','check',''],
+ order_processing:['Your order {n} is now being prepared! We\'re carefully getting everything ready for you. You\'ll receive another notification once your order is on its way. Thank you for choosing DRIPHOUSE!','طلبك {n} بيتجهز دلوقتي! بنحضر كل حاجة بعناية، وهيوصلك إشعار تاني أول ما طلبك يتحرك. شكراً لاختيارك DRIPHOUSE!','box','amber'],
  order_shipped:['Good news! Your order {n} is on its way to you. Get ready to receive your package!','أخبار سارة! طلبك {n} في الطريق إليك. استعد لاستلام شحنتك!','truck','blue'],
  order_delivered:['Your order {n} has been delivered successfully. We hope you enjoy your purchase!','تم توصيل طلبك {n} بنجاح. نتمنى أن تستمتع بمشترياتك!','box',''],
  order_cancelled:['Unfortunately, your order {n} has been cancelled. For more information, please contact our support team.','للأسف، تم إلغاء طلبك {n}. لمزيد من المعلومات يرجى التواصل مع فريق الدعم.','x','red']};
-const TITLES={order_confirmed:['Order confirmed','تم تأكيد الطلب'],order_shipped:['On the way','طلبك في الطريق'],order_delivered:['Order delivered','تم توصيل الطلب'],order_cancelled:['Order cancelled','تم إلغاء الطلب']};
+const TITLES={order_confirmed:['Order Confirmed','تم تأكيد الطلب'],order_processing:['Order Is Being Prepared! ⚙️','طلبك بيتجهز! ⚙️'],order_shipped:['Your Order Is On The Way!','طلبك في الطريق!'],order_delivered:['Order Successfully Delivered!','تم توصيل طلبك بنجاح!'],order_cancelled:['Order Cancelled','تم إلغاء الطلب']};
 function notifList(){
   const out=[];
   unotifs.forEach(n=>out.push({t:new Date(n.created_at),un:!n.read_at,html:(()=>{const m=ORDER_MSG[n.kind];if(!m)return '';return `<div class="nic ${m[3]}">${ic(m[2])}</div><div><b>${esc(L(...TITLES[n.kind]))}</b><p>${esc(L(m[0],m[1]).replace('{n}','#'+n.order_id))}</p><small>${fdt(n.created_at)}</small></div>`})()}));
@@ -480,4 +481,4 @@ addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(user&&VIEWS
     else if(view==='notifications')markRead();
   }catch(e){say(t('err'));console.error(e)}
 })();
-</script><script src="footer.js"></script></body></html>
+</script><script src="footer.js"></script><script src="activity.js"></script><script src="appbar.js"></script></body></html>

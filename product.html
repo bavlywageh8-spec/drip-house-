@@ -167,6 +167,14 @@ a,button,input,select,textarea,label,[role=button],summary{touch-action:manipula
 </style><style>
 .ri{position:relative;display:block}.ri img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover}
 .warn{margin:0 0 10px;padding:11px 14px;border:1px solid #a33a3a;border-radius:10px;background:#2a0e11;color:#ff9d9d;font-weight:600}.warn:empty{display:none}
+
+.add{position:relative;overflow:hidden}
+.add .cartdrive{position:absolute;top:50%;left:-56px;width:48px;height:36px;margin-top:-18px;animation:cartdrive 1.3s cubic-bezier(.45,.05,.4,1) forwards;pointer-events:none}
+.cartdrive svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.cartdrive .box{fill:currentColor}
+.add.driving .lbl{opacity:0;animation:cartlbl .35s ease .95s forwards}
+@keyframes cartdrive{0%{left:-56px}40%{left:calc(50% - 24px)}58%{left:calc(50% - 24px)}100%{left:calc(100% + 8px)}}
+@keyframes cartlbl{to{opacity:1}}
+@media(max-width:700px){.pd .h{margin-bottom:8px!important}.pd .h h1{margin:4px 0 2px!important}.pd .rt:empty{display:none}.pd .pr2{margin:6px 0 0!important;padding:0!important}.pd .lab{margin:10px 0 6px!important}.pd .qs{margin:8px 0 0!important}.pd .qd{gap:8px!important;margin:0 0 10px!important}.pd .sw,.pd .chp{margin-bottom:8px!important}.pd .pb2{margin-top:6px!important}.pd .g{gap:12px!important}.pd .trust{margin-top:12px!important;padding:12px 4px!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></symbol>
@@ -214,7 +222,13 @@ let all=[],p=null,reviews=[],stats={},user=null,tab='desc';
 function toast(m,link){const e=$('#toast');e.innerHTML=esc(m)+(link?` <a href="index.html" id="vc">${t('view')}</a>`:'');e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),4000);const v=$('#vc');if(v)v.onclick=e=>{e.preventDefault();DHCart.open()}}
 function static_(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t('search'));$('#lang').innerHTML=$('#lang2').innerHTML=lang==='ar'?'AR / <b>EN</b>':'<b>AR</b> / EN'}
 const reduceMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-function playAdd(add,lbl,label){add.classList.add('done');lbl.textContent=t('added_s');setTimeout(()=>{add.classList.remove('done');label()},1500)}
+function playAdd(add,lbl,label){
+  add.classList.add('done','driving');lbl.textContent=t('added_s');
+  const d=document.createElement('span');d.className='cartdrive';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<svg viewBox="0 0 40 30"><path class="spd" d="M1 10h7M0 15h6M3 20h5"/><path d="M11 5h4l3 14h15l3-10H17"/><path class="box" d="M22 3h9v6h-9z"/><circle class="wl" cx="20" cy="25" r="2.6"/><circle class="wl" cx="31" cy="25" r="2.6"/></svg>';
+  add.appendChild(d);
+  setTimeout(()=>{d.remove();add.classList.remove('driving')},1300);
+  setTimeout(()=>{add.classList.remove('done');label()},2300)}
 /* choose colour / options / quantity, then add to cart. Used by the page and by Quick View. */
 function mountBuy(el,p,o={}){
   const vs=variantsOf(p),og=optionsOf(p),out=Number(p.stock)<=0,word=vs[0]?.option_label==='edition'?'edition':'color';
@@ -260,6 +274,8 @@ function quick(specs,fl){
 /* colour / size choices and Quick details share one fixed space, so the button never moves */
 function fitSlot(){
   const buy=document.querySelector('#buy'),qs=document.querySelector('.qs');if(!buy||!qs)return;
+  /* phone: keep it compact, no reserved space */
+  if(matchMedia('(max-width:700px)').matches){buy.insertBefore(qs,buy.querySelector('.pb2'));qs.style.height='auto';return}
   buy.insertBefore(qs,buy.querySelector('.pb2'));
   qs.style.height=Math.max(0,178-Math.round(qs.getBoundingClientRect().top-buy.getBoundingClientRect().top))+'px';
   while(qs.scrollHeight>qs.clientHeight+1){const li=qs.querySelector('li:last-child');if(!li){qs.innerHTML='';break}li.remove();if(!qs.querySelector('li'))qs.innerHTML=''}
@@ -321,7 +337,7 @@ const cartAdd=(id,v,qty,max)=>{const c=cartLoad(),l=c.find(z=>String(z.id)===Str
 function quickView(id,toCheckout){DHQuickView(all.find(y=>String(y.id)===String(id)),{add:cartAdd,toCheckout,needPick:toCheckout})}
 const closeQV=()=>DHQuickView.close();
 /* a one-line title keeps the room of two lines below the price, so Quick details never moves */
-function fixHead(){const h=document.querySelector('.h'),n=h&&h.querySelector('h1');if(!n)return;h.style.minHeight='';const lh=parseFloat(getComputedStyle(n).lineHeight)||n.offsetHeight;h.style.minHeight=h.offsetHeight+Math.max(0,Math.round(2*lh-n.offsetHeight))+'px'}
+function fixHead(){const h=document.querySelector('.h'),n=h&&h.querySelector('h1');if(!n)return;h.style.minHeight='';if(matchMedia('(max-width:700px)').matches)return;const lh=parseFloat(getComputedStyle(n).lineHeight)||n.offsetHeight;h.style.minHeight=h.offsetHeight+Math.max(0,Math.round(2*lh-n.offsetHeight))+'px'}
 new MutationObserver(fixHead).observe(document.querySelector('#root'),{childList:true});addEventListener('resize',fixHead);document.fonts&&document.fonts.ready.then(fixHead);
 $('#rec').addEventListener('click',e=>{
   const qs=e.target.closest('[data-qs]'),qv=e.target.closest('[data-qv]');
@@ -349,4 +365,4 @@ $('#cart').onclick=e=>{e.preventDefault();DHCart.open()};window.addEventListener
     render();if(p)recommend();
   }catch(e){console.error(e);$('#root').innerHTML=`<p>${t('nf')}</p>`}
 })();
-</script><script src="footer.js"></script></body></html>
+</script><script src="footer.js"></script><script src="activity.js"></script><script src="appbar.js"></script></body></html>

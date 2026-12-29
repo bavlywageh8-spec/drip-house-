@@ -76,6 +76,29 @@ form{display:grid;gap:11px}.two{display:grid;grid-template-columns:repeat(2,minm
 html[lang=ar] body{font-family:Cairo,"DM Sans",system-ui,sans-serif}
 html[lang=ar] :is(h1,h2,p,span,button,a,.msg,.chip,.bubble,.hint,.toast){unicode-bidi:plaintext}
 html[lang=ar] :is(h1,h2,.sub,.hint,.msg,.copy p,.fld>span:first-child){text-align:left}
+
+/* phone + popup: card with the mascot on top (login-phone.js adds .card-ui) */
+.av,.avx,.wave{display:none}
+html.card-ui body{display:flex;flex-direction:column;padding:74px 14px 110px;min-height:100vh;min-height:100dvh;background:radial-gradient(600px 420px at 50% 0,#0f4a40,transparent 70%),#040707}
+html.pop,html.pop body{background:transparent!important}html.pop body{padding-bottom:24px!important}
+html.card-ui .shell{display:block;width:100%;max-width:400px;min-height:0;margin:auto;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+html.card-ui .hero{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
+html.card-ui .panel{display:block;position:relative;padding:66px 24px 78px;border:1px solid var(--line);border-radius:30px;background:#0a1211;box-shadow:0 24px 70px #000b}
+html.card-ui .av{display:block;position:absolute;left:50%;top:-58px;width:112px;height:112px;margin-left:-56px;z-index:5}
+html.card-ui .av img{width:112px;height:112px;border-radius:50%;border:4px solid #68f2d2;background:#0b1a18;box-shadow:0 10px 30px #000a}.av img.hop{animation:avhop .35s ease}
+@keyframes avhop{40%{transform:scale(1.09) rotate(-3deg)}}
+.avsay{position:absolute;left:82%;top:-6px;width:max-content;max-width:118px;padding:7px 11px;border-radius:14px 14px 14px 3px;background:#eafffa;color:#06221b;font:700 12px/1.35 "DM Sans",Cairo,sans-serif;opacity:0;transform:scale(.7);transition:.2s;pointer-events:none}.avsay.on{opacity:1;transform:none}
+html.card-ui .avx{display:grid;place-items:center;position:absolute;right:12px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:#ffffff12;color:var(--tx);font-size:22px;cursor:pointer;z-index:4}
+html.card-ui .top{position:absolute;left:12px;top:12px;margin:0}html.card-ui .eyebrow{display:none}
+html.card-ui h2{text-align:center!important;font-size:22px}html.card-ui .sub{text-align:center!important}
+html.card-ui .tabs{background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:0}
+html.card-ui .tabs button{border-radius:0;border-bottom:3px solid transparent}html.card-ui .tabs button[aria-selected=true]{background:none;color:var(--m);border-bottom-color:var(--m)}
+html.card-ui .in input{border:0;border-bottom:1.5px solid #2a4643;border-radius:0;background:none;padding-inline:2px;box-shadow:none}
+html.card-ui .in input:focus{border-bottom-color:var(--m);box-shadow:none}html.card-ui .in.bad input{border-bottom-color:var(--bad)}
+html.card-ui .in input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #0a1211 inset;-webkit-text-fill-color:#f4fbf9}
+html.card-ui .two{grid-template-columns:1fr}
+html.card-ui form{position:relative;z-index:2}
+html.card-ui .wave{display:block;position:absolute;left:0;right:0;bottom:0;width:100%;height:60px;border-radius:0 0 30px 30px;pointer-events:none}.wave .w1{fill:#68f2d233}.wave .w2{fill:#1fae93aa}
 </style><style>a,button,input,select,textarea,label,summary,[role=button]{touch-action:manipulation}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 </head><body>
 <main class="shell" id="shell">
@@ -187,12 +210,12 @@ const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
 
 /* ---------------- safe redirect target ---------------- */
 function nextUrl(){const n=new URLSearchParams(location.search).get('next')||'';
-  return /^[A-Za-z0-9_\-]+\.html(\?[A-Za-z0-9_=&%\-.]*)?(#[A-Za-z0-9_\-]*)?$/.test(n)?n:'index.html'}
+  return /^[A-Za-z0-9_\-]+\.html(\?[A-Za-z0-9_=&%\-.]*)?(#[A-Za-z0-9_\-]*)?$/.test(n)&&!/^(index|customer-login)\.html/.test(n)?n:'profile.html'}
 const NEXT=nextUrl();
 
 /* ---------------- Supabase client with Remember-me storage ---------------- */
 const remembered=()=>localStorage.getItem('dh_tmp_session')!=='1';
-const db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.dhdb=db;
 
 /* ---------------- Robot: three poses from your mascot sheet + eye layers ---------------- */
 const robotEl=$('#robot');
@@ -287,7 +310,7 @@ function friendly(err){const m=String(err&&(err.message||err.code)||'').toLowerC
 async function claimWelcome(){try{const r=await db.rpc('claim_welcome_discount');return r.data}catch(e){return null}}
 let toastTimer=0;function showToast(txt,ms=7000){$('#toastT').textContent=txt;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('#toast').hidden=true},ms)}
 $('#toastX').onclick=()=>{$('#toast').hidden=true};
-function go(ms){setTimeout(()=>{location.href=NEXT},REDUCED?400:ms)}
+function go(ms){setTimeout(()=>{(window.top||window).location.href=NEXT},REDUCED?400:ms)}
 
 /* ---------------- static text ---------------- */
 /* 5% message: visitors see it on their first visit only; accounts see it on their first sign-in only (saved on the account, so other devices know too) */
@@ -393,4 +416,4 @@ db.auth.onAuthStateChange((evt)=>{if(evt==='PASSWORD_RECOVERY'){$('#vIn').hidden
   views.in.hidden=false;if(FIRST_VISIT)setTimeout(()=>{if(!F.success){showToast(t('toast.guest'),7000);try{localStorage.setItem('dh_welcome_seen','1')}catch(e){}}},1300);
 })();
 })();
-</script></body></html>
+</script><script src="avatars.js"></script><script src="login-phone.js"></script><script src="activity.js"></script><script src="appbar.js"></script></body></html>
