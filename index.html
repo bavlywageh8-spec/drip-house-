@@ -1180,6 +1180,9 @@ body{font-variant-emoji:text}
 .site-search{position:relative}
 #searchSuggest{position:absolute;top:calc(100% + 8px);inset-inline:0;min-width:300px;background:#071110;border:1px solid #1b3a37;border-radius:14px;padding:6px;z-index:60;box-shadow:0 18px 40px #000a}
 #searchSuggest[hidden]{display:none}
+/* the magnifier style (.site-search span) must not reach the result rows */
+#searchSuggest span{position:static;top:auto;right:auto;font-size:13px;color:#f4fbf9}#searchSuggest .none{padding:14px;color:#a9b3b2;font-size:13px;text-align:center}
+#searchSuggest{max-height:min(420px,60vh);overflow:auto}
 #searchSuggest a{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:8px;border-radius:10px;color:#f4fbf9;min-height:52px}
 #searchSuggest a:hover,#searchSuggest a:focus{background:#0c2420}
 #searchSuggest .si{width:44px;height:44px;border-radius:8px;background:#0a1110;display:grid;place-items:center;overflow:hidden}#searchSuggest .si img{width:100%;height:100%;object-fit:contain}
@@ -2616,12 +2619,16 @@ openProduct=function(id){location.href='product.html?id='+encodeURIComponent(id)
 /* search bar: suggestions while typing, Enter or a tap opens the product; only real searches are remembered */
 (function(){const el=document.getElementById('siteSearch'),wrap=el.closest('.site-search'),box=document.createElement('div');box.id='searchSuggest';box.hidden=true;wrap.appendChild(box);
 const norm=x=>String(x||'').toLowerCase().trim();
-const matches=q=>{q=norm(q);if(q.length<2)return[];return products.map(p=>{const n=norm(p.name);let sc=0;if(n===q)sc=5;else if(n.startsWith(q))sc=4;else if(n.includes(q))sc=3;else if(norm([p.brand,p.category,catLabel(p.category),p.product_type].join(' ')).includes(q))sc=1;else if(norm(p.description).includes(q))sc=.5;return{p,sc}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc||(Number(b.p.stock)>0)-(Number(a.p.stock)>0)).map(x=>x.p)};
+const matches=q=>{q=norm(q);if(q.length<2)return[];return products.map(p=>{const n=norm(p.name);let sc=0;if(n===q)sc=5;else if(n.startsWith(q))sc=4;else if(n.includes(q))sc=3;else{const all=norm([p.name,p.brand,p.category,catLabel(p.category),p.product_type].join(' ')),flat=all.replace(/\s+/g,'');if(q.split(/\s+/).every(w=>all.includes(w))||flat.includes(q.replace(/\s+/g,'')))sc=2}if(!sc&&norm([p.brand,p.category,catLabel(p.category),p.product_type].join(' ')).includes(q))sc=1;if(!sc&&norm(p.description).includes(q))sc=.5;return{p,sc}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc||(Number(b.p.stock)>0)-(Number(a.p.stock)>0)).map(x=>x.p)};
 const remember=q=>{q=norm(q);if(q.length<3)return;try{if(loggedIn())db.from('user_searches').insert({term:q.slice(0,80)}).then(()=>{},()=>{})}catch(e){}let a=[];try{a=JSON.parse(localStorage.getItem('dh_searches')||'[]')}catch(e){}a=[q,...a.filter(x=>x!==q)].slice(0,8);try{localStorage.setItem('dh_searches',JSON.stringify(a))}catch(e){}};
 const open=p=>{remember(el.value);location.href='product.html?id='+encodeURIComponent(p.id)};
 const fp=p=>Number(p.price)*(1-(Number(p.discount_percent)||0)/100);
-el.addEventListener('input',()=>{const m=matches(el.value).slice(0,6);if(!m.length){box.hidden=true;return}box.innerHTML=m.map(p=>`<a href="product.html?id=${encodeURIComponent(p.id)}" data-sid="${safe(p.id)}"><span class="si">${p.image_url?`<img src="${safe(p.image_url)}" alt="" loading="lazy">`:''}</span><span class="sn">${safe(p.name)}</span><b>L.E ${Number(fp(p).toFixed(2))}</b></a>`).join('');box.hidden=false});
-el.addEventListener('keydown',e=>{if(e.key==='Enter'){const m=matches(el.value);if(m.length){e.preventDefault();open(m[0])}}else if(e.key==='Escape')box.hidden=true});
+el.addEventListener('input',()=>{const m=matches(el.value).slice(0,6);if(!m.length){box.hidden=norm(el.value).length<2;box.innerHTML='<div class="none">'+safe(document.documentElement.lang==='ar'?'لا توجد منتجات بهذا الاسم':'No product found with this name')+'</div>';return}box.innerHTML=m.map(p=>`<a href="product.html?id=${encodeURIComponent(p.id)}" data-sid="${safe(p.id)}"><span class="si">${p.image_url?`<img src="${safe(p.image_url)}" alt="" loading="lazy">`:''}</span><span class="sn">${safe(p.name)}</span><b>L.E ${Number(fp(p).toFixed(2))}</b></a>`).join('');box.hidden=false});
+/* Enter, the phone keyboard's search key, or the magnifier */
+const go=()=>{const m=matches(el.value);if(m.length)open(m[0]);else el.dispatchEvent(new Event('input'))};
+el.enterKeyHint='search';wrap.querySelector(':scope>span').addEventListener('click',e=>{e.preventDefault();if(norm(el.value).length<2)el.focus();else go()});
+wrap.querySelector(':scope>span').style.cursor='pointer';
+el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}else if(e.key==='Escape')box.hidden=true});
 box.addEventListener('click',e=>{const a=e.target.closest('[data-sid]');if(a){e.preventDefault();open({id:a.dataset.sid})}});
 document.addEventListener('click',e=>{if(!wrap.contains(e.target))box.hidden=true});
 const q=sessionStorage.getItem('dh_q');if(q!==null){sessionStorage.removeItem('dh_q');el.value=q;setTimeout(()=>{const m=matches(q);if(m.length)open(m[0]);else{renderProducts();goTo('shop')}},900)}})();
@@ -2675,5 +2682,5 @@ footer#contact .copyright>.review-legal button{min-height:40px;font-size:12px}
 footer#contact .copyright>span:last-child{margin:0!important;justify-self:end}
 footer#contact .footer-legal{border-top:0!important;margin-top:4px!important;padding-top:0!important}
 @media(max-width:700px){footer#contact .copyright{grid-template-columns:1fr;justify-items:center;text-align:center}footer#contact .copyright>span:last-child{justify-self:center;text-align:center}}
-</style><style>#customerReviews .review-band{margin-top:28px}</style><script src="footer.js"></script><script src="activity.js"></script><script src="appbar.js"></script></body>
+</style><style>#customerReviews .review-band{margin-top:28px}</style><script src="footer.js"></script><script src="activity.js"></script><script src="serial.js"></script><script src="appbar.js"></script></body>
 </html>

@@ -113,7 +113,14 @@ textarea{padding:12px 14px;min-height:84px;resize:vertical}input:focus,select:fo
 }
 @media(max-width:520px){.hq .ths .th:nth-child(3){display:none}.h2c{gap:10px}}
 </style><style>a,button,input,select,textarea,label,summary,[role=button]{touch-action:manipulation}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
-</head>
+<style>
+.psub{color:var(--mut);margin:-6px 0 16px}.pcol{display:flex;flex-direction:column}.pcol .box h2{display:flex;align-items:center;gap:10px}.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}.pgrid.three{grid-template-columns:repeat(3,1fr)}
+.pf{display:block;color:var(--mut);font-size:12px;margin-bottom:12px;min-width:0}.pf .f{align-items:center}.pf input{min-width:0;color-scheme:dark;min-height:46px}.pf .pi{position:absolute;inset-inline-end:12px;top:15px;width:17px;height:17px;pointer-events:none;color:var(--mut)}.pf .pib{position:absolute;inset-inline-end:2px;top:2px;width:42px;height:42px;border:0;background:none;color:var(--mut)}.pib svg{width:17px;height:17px}
+.gender{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.gender button{min-height:46px;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;font:600 13.5px "DM Sans",Cairo}.gender button.on{border-color:#4aa8ff;background:#0d2234}
+.gender button{white-space:nowrap;padding:0 4px}@media(max-width:560px){.pc-me .pgrid>.pf:last-child{grid-column:1/-1}}.hint{color:var(--mut);font-size:12px;margin:0}.pfoot{margin:0 0 18px}
+.cardhero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:24px 16px;background:radial-gradient(circle at 50% 30%,#10342e,transparent 65%)}.cardhero svg{width:min(320px,90%)}.cardhero .big{font:700 clamp(20px,3vw,28px) "Space Grotesk",Cairo;max-width:20ch}.cardhero p{color:var(--mut);margin:0}.cardhero .btn{min-width:min(200px,100%)}
+@media(max-width:820px){.pgrid,.pgrid.three{grid-template-columns:1fr 1fr}.pc-contact{order:-1}.pc-contact .pgrid,.pgrid.three{grid-template-columns:1fr}.cardhero{border:0;background:radial-gradient(circle,#10342e,transparent 70%);padding:30px 4px}.cardhero .btn{width:100%}}
+</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 19a2 2 0 0 0 4 0"/></symbol>
@@ -147,7 +154,7 @@ textarea{padding:12px 14px;min-height:84px;resize:vertical}input:focus,select:fo
 <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></symbol>
 <symbol id="i-tru" viewBox="0 0 24 24"><path d="M3 6.5h11v9H3zM14 9.5h3.5l3 3v3H14"/></symbol>
-</defs></svg>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></symbol></defs></svg>
 <header class="top"><a class="brand" href="index.html">DRIP<span>HOUSE</span></a><div><button class="btn ghost" id="lang">AR / EN</button> <button class="btn ghost" data-cart-open><span data-t="cart"></span> (<span data-cart-count>0</span>)</button> <a class="btn ghost" id="backHome" href="index.html" data-t="back"></a></div></header>
 <div class="app" id="app">
 <aside id="side"><div class="avw"><button class="av" id="avBtn" data-act="avatar" aria-label="Change avatar"></button><button class="pen" data-act="avatar" aria-label="Change avatar"><svg class="i"><use href="#i-pen"/></svg></button></div><b id="who"></b><div id="mail"></div><nav id="nav"></nav></aside>
@@ -158,24 +165,25 @@ textarea{padding:12px 14px;min-height:84px;resize:vertical}input:focus,select:fo
 <section data-s="notifications"><div class="nhead"><h1 id="tNotif"></h1><button class="btn ghost sm" id="markAll"></button></div><div class="nl" id="notifs"></div></section>
 <section data-s="orders"><h1 id="tOrders"></h1><div class="osearch"><svg class="i"><use href="#i-search"/></svg><input id="osearch" type="search" autocomplete="off"></div><div class="ochips" id="ochips"></div><div id="orders"></div></section>
 <section data-s="favorites"><h1 id="tFav"></h1><div id="wish"></div></section>
-<section data-s="profile"><h1 id="tProf"></h1>
-<div class="vban" id="vban"><div><b id="vTitle"></b><p id="vState"></p></div><button class="btn" id="verBtn"></button></div>
-<div class="box" id="verBox" hidden><h2 data-t="verify"></h2><p id="verState" style="margin:0 0 12px"></p><div id="verStep" hidden><label><span data-t="vcode"></span><span class="f"><input id="vcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="000000"></span></label><div class="acts"><button class="btn ghost" id="vresend" disabled></button><button class="btn" id="vok" data-t="vconfirm"></button></div></div><button class="btn" id="vsend" data-t="vsend"></button></div>
-<div class="box"><h2 data-t="details"></h2>
-<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div class="avw" style="margin:0"><button class="av" data-act="avatar" id="avBtn2" aria-label="Change avatar"></button><button class="pen" data-act="avatar" aria-label="Change avatar"><svg class="i"><use href="#i-pen"/></svg></button></div><div><b id="avCap"></b><div style="color:var(--mut);font-size:13px" id="avSub"></div></div></div>
-<label><span data-t="name"></span><span class="f"><input id="name" name="name" autocomplete="name"></span></label><label><span data-t="email"></span><span class="f"><input id="email" disabled></span></label><label><span data-t="phone"></span><span class="f"><input id="phone" name="tel" type="tel" autocomplete="tel" inputmode="tel"></span></label><button class="btn" id="save" data-t="save"></button></div></section>
+<section data-s="profile"><h1 id="tProf"></h1><p class="psub" id="psub"></p>
+<div class="pcol">
+<div class="box pc-me"><h2><svg class="i"><use href="#i-user"/></svg><span id="h_me"></span></h2><div class="pgrid"><label class="pf"><span id="l_fname"></span><span class="f"><input id="fname" type="text" autocomplete="given-name"><svg class="i pi" aria-hidden="true"><use href="#i-pen"/></svg></span></label><label class="pf"><span id="l_lname"></span><span class="f"><input id="lname" type="text" autocomplete="family-name"><svg class="i pi" aria-hidden="true"><use href="#i-pen"/></svg></span></label><label class="pf"><span id="l_bday"></span><span class="f"><input id="bday" type="date" autocomplete="bday"></span></label><div class="pf"><span id="l_gender"></span><div class="gender" role="group"><button type="button" data-g="male" id="g_m" aria-pressed="false"></button><button type="button" data-g="female" id="g_f" aria-pressed="false"></button></div></div></div></div>
+<div class="box pc-contact"><h2><svg class="i"><use href="#i-phone"/></svg><span id="h_contact"></span></h2><div class="pgrid"><label class="pf"><span id="l_email"></span><span class="f"><input id="email" readonly><button type="button" class="pib" id="chmail" aria-label="Change email"><svg class="i"><use href="#i-pen"/></svg></button></span></label><label class="pf"><span id="l_phone"></span><span class="f"><input id="phone" type="tel" autocomplete="tel" inputmode="tel"><svg class="i pi" aria-hidden="true"><use href="#i-pen"/></svg></span></label></div><p class="hint" id="contactHint"></p></div>
+<div class="box pc-sec"><h2><svg class="i"><use href="#i-shield"/></svg><span id="h_sec"></span></h2><div class="pgrid three"><label class="pf"><span id="l_p0"></span><span class="f"><input id="p0" type="password" autocomplete="current-password"></span></label><label class="pf"><span id="l_p1"></span><span class="f"><input id="p1" type="password" autocomplete="new-password"></span></label><label class="pf"><span id="l_p2"></span><span class="f"><input id="p2" type="password" autocomplete="new-password"></span></label></div><div class="acts"><button class="btn" id="updPw"></button></div></div>
+</div>
+<div class="acts pfoot"><button class="btn ghost" id="pfCancel"></button><button class="btn" id="save"></button></div></section>
 <section data-s="payment"><h1 id="tPay"></h1><div id="payBox"></div></section>
-<section data-s="addresses"><h1 id="tAddr"></h1><div class="box"><h2 data-t="address"></h2><label><span data-t="gov"></span><span class="f"><select id="gov"></select></span></label><label><span data-t="city"></span><span class="f"><input id="city" autocomplete="address-level2"></span></label><label><span data-t="street"></span><span class="f"><input id="street" autocomplete="street-address"></span></label><button class="btn" id="saveAddr" data-t="save"></button></div></section>
+<section data-s="addresses"><h1 id="tAddr"></h1><div class="box"><h2 data-t="address"></h2><label><span data-t="gov"></span><span class="f"><select id="gov"></select></span></label><label><span data-t="city"></span><span class="f"><input id="city" autocomplete="address-level2"></span></label><label><span data-t="street"></span><span class="f"><input id="street" autocomplete="street-address"></span></label><label><span id="l_floor"></span><span class="f"><input id="floor" maxlength="10"></span></label><button class="btn" id="saveAddr" data-t="save"></button></div></section>
 <section data-s="legal"><h1 id="tLegal"></h1><div id="legalBox"></div></section>
 <section data-s="security"><h1 id="tSec"></h1>
 <div class="box"><h2 data-t="password"></h2><div id="pw"></div><div class="acts"><button class="btn ghost" id="pwCancel" data-t="cancel"></button><button class="btn" id="savePw" data-t="password"></button></div></div>
 <div class="box"><h2 data-t="chemail"></h2><label><span data-t="newemail"></span><span class="f"><input id="newEmail" type="email" autocomplete="email"></span></label><p style="color:var(--mut);margin:0 0 12px" data-t="emailnote"></p><div class="acts"><button class="btn" id="saveEmail" data-t="chemail"></button></div></div>
-<div class="box"><h2 data-t="hist"></h2><p style="color:var(--mut);margin:0 0 12px" data-t="histn"></p><div class="acts"><button class="btn ghost" id="clrHist" data-t="clr"></button></div></div></section>
+</section>
 </main></div>
 <nav class="bbar" id="bbar" aria-label="Main"></nav>
 <div class="mdl" id="mdl" hidden role="dialog" aria-modal="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="shared.js"></script>
+<script src="shared.js"></script><script src="serial.js"></script><script src="areas.js"></script><script src="avatars.js"></script>
 <script>
 const db=window.supabase?.createClient('https://lmjiujxxzgctlstfbupg.supabase.co','sb_publishable_wDrf2l81_YbJRa7YYLIzZA_-yvIuOVw');
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -191,7 +199,7 @@ let lang=localStorage.getItem('dh_lang')==='ar'?'ar':'en',welcome=null,user,orde
 const t=k=>T[k][lang==='ar'?1:0];
 const GOVS='Alexandria,Aswan,Asyut,Beheira,Beni Suef,Cairo,Dakahlia,Damietta,Faiyum,Gharbia,Giza,Ismailia,Kafr El Sheikh,Luxor,Matrouh,Minya,Monufia,New Valley,North Sinai,Port Said,Qalyubia,Qena,Red Sea,Sharqia,Sohag,South Sinai,Suez'.split(',');
 const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const num=o=>'#'+o.id;
+const num=o=>dhSerial(o.id);
 const say=m=>{$('#msg').textContent=m;if(m)clearTimeout(say.t),say.t=setTimeout(()=>{$('#msg').textContent=''},6000)};
 const isMobile=()=>matchMedia('(max-width:820px)').matches;
 const money=n=>'EGP '+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -206,10 +214,12 @@ const sKey=o=>cancelled(o)?'cancelled':({pending:'placed',paid:'confirmed',confi
 const SM={placed:['Placed','تم استلام الطلب','amber','clock'],confirmed:['Confirmed','تم التأكيد','teal','check'],shipped:['On the way','في الطريق','blue','truck'],delivered:['Delivered','تم التوصيل','green','check'],cancelled:['Cancelled','ملغي','red','x']};
 const canCancel=o=>['pending','confirmed','processing'].includes(String(o.status||'').toLowerCase())&&Date.now()-new Date(o.created_at).getTime()<864e5;
 const thumb=p=>p?(p.image_url||p.image||(p.gallery_urls&&p.gallery_urls[0])||''):'';
-const AV=[['a1','Classic','كلاسيك'],['a2','Hello','أهلاً'],['a3','Cool','كول'],['a4','Shy','خجول'],['a5','Cutie','لطيف'],['a6','Thumbs up','تمام'],['a7','Music lover','عاشق الموسيقى'],['a8','Wow','يا سلام'],['a9','Smirk','واثق'],['a10','Chill','هادي']];
+const AV=[['a1','Classic','كلاسيك'],['a2','Hello','أهلاً'],['a3','Cool','كول'],['a4','Shy','خجول'],['a5','Cutie','لطيف'],['a6','Thumbs up','تمام'],['a7','Music lover','عاشق الموسيقى'],['a8','Wow','يا سلام'],['a9','Smirk','واثق'],['a10','Chill','هادي'],
+ ['idle','Hi there','أهلاً'],['peek','Peek','بيبص'],['watch','Watching','مراقب'],['shock','Shocked','مصدوم'],['mask','Masked','ماسك'],['angry','Angry','زعلان'],['thumb','Great','عاش'],['wink','Wink','غمزة'],['upside','Upside down','مقلوب'],['party','Party','احتفال']];
+const avSrc=k=>/^a\d+$/.test(k)?'avatars/'+k+'.png':(window.DH_AV||{})[k]||'';
 const avKey=()=>{const k=user?.user_metadata?.avatar;return AV.some(a=>a[0]===k)?k:''};
 const initials=()=>(user.user_metadata?.full_name||user.email.split('@')[0]).slice(0,2).toUpperCase();
-const avInner=()=>avKey()?`<img src="avatars/${avKey()}.png" alt="">`:esc(initials());
+const avInner=()=>avKey()?`<img src="${avSrc(avKey())}" alt="">`:esc(initials());
 const star=()=>`<svg viewBox="0 0 24 24"><use href="#i-star"/></svg>`;
 
 /* ---------- navigation ---------- */
@@ -237,7 +247,7 @@ function go(v,push){
 /* ---------- avatar ---------- */
 function openAvatar(){
   let pick=avKey()||'';
-  const html=`<div class="mc"><div class="mtp"><b style="font:700 20px 'Space Grotesk'">${L('Choose Avatar','اختر صورتك الرمزية')}</b><button class="sq" data-act="close" aria-label="Close">${ic('x')}</button></div><div class="ag" id="ag">${AV.map(a=>`<button class="at${a[0]===pick?' on':''}" data-pick="${a[0]}" aria-label="${esc(L(a[1],a[2]))}" aria-pressed="${a[0]===pick}"><img src="avatars/${a[0]}.png" alt=""><b>${esc(L(a[1],a[2]))}</b></button>`).join('')}</div><div class="mft"><button class="btn ghost" data-act="close">${L('Cancel','إلغاء')}</button><button class="btn" id="avSave" ${pick?'':'disabled'}>${L('Save avatar','حفظ الصورة')}</button></div></div>`;
+  const html=`<div class="mc"><div class="mtp"><b style="font:700 20px 'Space Grotesk'">${L('Choose Avatar','اختر صورتك الرمزية')}</b><button class="sq" data-act="close" aria-label="Close">${ic('x')}</button></div><div class="ag" id="ag">${AV.map(a=>`<button class="at${a[0]===pick?' on':''}" data-pick="${a[0]}" aria-label="${esc(L(a[1],a[2]))}" aria-pressed="${a[0]===pick}"><img src="${avSrc(a[0])}" alt=""><b>${esc(L(a[1],a[2]))}</b></button>`).join('')}</div><div class="mft"><button class="btn ghost" data-act="close">${L('Cancel','إلغاء')}</button><button class="btn" id="avSave" ${pick?'':'disabled'}>${L('Save avatar','حفظ الصورة')}</button></div></div>`;
   openModal(html);
   $('#ag').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;pick=b.dataset.pick;$$('#ag .at').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});$('#avSave').disabled=false};
   $('#avSave').onclick=async()=>{$('#avSave').disabled=true;const ok=await update({data:{avatar:pick}},'saved');closeModal();if(!ok)say(t('err'))};
@@ -258,13 +268,13 @@ const ORDER_MSG={order_confirmed:['Your order {n} has been confirmed! We\'re pre
 const TITLES={order_confirmed:['Order Confirmed','تم تأكيد الطلب'],order_processing:['Order Is Being Prepared! ⚙️','طلبك بيتجهز! ⚙️'],order_shipped:['Your Order Is On The Way!','طلبك في الطريق!'],order_delivered:['Order Successfully Delivered!','تم توصيل طلبك بنجاح!'],order_cancelled:['Order Cancelled','تم إلغاء الطلب']};
 function notifList(){
   const out=[];
-  unotifs.forEach(n=>out.push({t:new Date(n.created_at),un:!n.read_at,html:(()=>{const m=ORDER_MSG[n.kind];if(!m)return '';return `<div class="nic ${m[3]}">${ic(m[2])}</div><div><b>${esc(L(...TITLES[n.kind]))}</b><p>${esc(L(m[0],m[1]).replace('{n}','#'+n.order_id))}</p><small>${fdt(n.created_at)}</small></div>`})()}));
+  unotifs.forEach(n=>out.push({t:new Date(n.created_at),un:!n.read_at,html:(()=>{const m=ORDER_MSG[n.kind];if(!m)return '';return `<div class="nic ${m[3]}">${ic(m[2])}</div><div><b>${esc(L(...TITLES[n.kind]))}</b><p>${esc(L(m[0],m[1]).replace('{n}',dhSerial(n.order_id)))}</p><small>${fdt(n.created_at)}</small></div>`})()}));
   anns.forEach(a=>{const ti=(lang==='ar'&&a.title_ar)||a.title_en,bo=(lang==='ar'&&a.body_ar)||a.body_en||'';out.push({t:new Date(a.created_at),un:!annRead.has(a.id),html:`<div class="nic ${a.kind==='news'?'blue':'amber'}">${ic(a.kind==='news'?'bell':'tag')}</div><div><b>${esc(ti)}${a.kind==='promo'?`<span class="tagp">${L('New promo','كود جديد')}</span>`:''}</b>${bo?`<p>${esc(bo)}</p>`:''}${a.promo_code?`<div class="code"><span>${esc(a.promo_code)}</span><button data-copy="${esc(a.promo_code)}">${L('Copy','نسخ')}</button></div>`:''}<small>${fdt(a.created_at)}</small></div>`})});
   offers.forEach(o=>out.push({t:new Date(o.created_at||o.starts_at||0),un:!seenIds().includes(String(o.id)),html:`<div class="nic amber">${ic('gift')}</div><div><b>${esc(o.title)}${o.discount_text?`<span class="tagp">${esc(o.discount_text)}</span>`:''}</b>${o.description?`<p>${esc(o.description)}</p>`:''}<p style="margin-top:8px"><a class="btn sm" href="${esc(safeUrl(o.button_url))}">${esc(o.button_text||L('Shop now','تسوق الآن'))}</a></p>${o.ends_at?`<small>${L('Valid until','ساري حتى')} ${fdate(o.ends_at)}</small>`:''}</div>`}));
   return out.sort((a,b)=>b.t-a.t);
 }
 function drawNotifs(){
-  const w=welcome?(()=>{const n=welcome.order?'#'+esc(welcome.order):'';const body=welcome.s==='ready'?t('wReady'):welcome.s==='reserved'?t('wReserved').replace('{n}',n):t('wUsed').replace('{n}',n);return `<div class="nc ${welcome.s==='ready'?'un':''}" id="welcomeAlert" data-state="${welcome.s}"><div class="nic">${ic('gift')}</div><div><b>${t('wTitle')}<span class="tagp">${t('wBadge')}</span></b><p>${body}</p>${welcome.s==='ready'?`<p style="margin-top:8px"><a class="btn sm" href="index.html#shop">${t('wShop')}</a></p>`:''}</div></div>`})():'';
+  const w=welcome?(()=>{const n=welcome.order?esc(dhSerial(welcome.order)):'';const body=welcome.s==='ready'?t('wReady'):welcome.s==='reserved'?t('wReserved').replace('{n}',n):t('wUsed').replace('{n}',n);return `<div class="nc ${welcome.s==='ready'?'un':''}" id="welcomeAlert" data-state="${welcome.s}"><div class="nic">${ic('gift')}</div><div><b>${t('wTitle')}<span class="tagp">${t('wBadge')}</span></b><p>${body}</p>${welcome.s==='ready'?`<p style="margin-top:8px"><a class="btn sm" href="index.html#shop">${t('wShop')}</a></p>`:''}</div></div>`})():'';
   const l=notifList();
   $('#notifs').innerHTML=(w||l.length)?`<div class="nl">${w}${l.map(n=>`<div class="nc${n.un?' un':''}">${n.html}</div>`).join('')}</div>`:`<div class="empty">${ic('bell')}<p>${L('No notifications yet. New promo codes and order updates will appear here.','لا توجد إشعارات بعد. هتلاقي هنا أكواد الخصم الجديدة وتحديثات طلباتك.')}</p></div>`;
 }
@@ -295,7 +305,7 @@ function drawOrders(){
   $('#ochips').innerHTML=`<button class="chip${orange!=='all'?' on':''}" data-act="fmenu" aria-haspopup="true" aria-expanded="${fmenu}">${ic('filter')}${L('Filter','تصفية')} ▾</button>${chips.map(c=>`<button class="chip${ofilter===c[0]?' on':''}" data-act="chip" data-v="${c[0]}">${c[1]}</button>`).join('')}${fmenu?`<div class="fmenu" role="menu">${Object.keys(rl).map(k=>`<button role="menuitem" data-act="range" data-v="${k}" class="${String(orange)===k?'on':''}">${rl[k]}</button>`).join('')}</div>`:''}`;
   const q=oq.trim().toLowerCase().replace('#','');
   const list=orders.filter(o=>{if(orange!=='all'&&Date.now()-new Date(o.created_at)>Number(orange)*864e5)return false;const k=sKey(o);if(ofilter==='active'?!['placed','confirmed','shipped'].includes(k):ofilter!=='all'&&k!==ofilter)return false;
-    return !q||String(o.id)===q||String(o.id).includes(q)||(items[o.id]||[]).some(i=>String(i.name).toLowerCase().includes(q))||L(SM[k][0],SM[k][1]).toLowerCase().includes(q)});
+    return !q||String(o.id)===q||dhSerial(o.id).toLowerCase().includes(q)||(items[o.id]||[]).some(i=>String(i.name).toLowerCase().includes(q))||L(SM[k][0],SM[k][1]).toLowerCase().includes(q)});
   $('#orders').innerHTML=!orders.length?`<div class="empty">${ic('orders')}<p>${L('You have not placed any orders yet.','لسه معملتش أي طلب.')}</p><a class="btn" href="index.html#shop">${L('Start shopping','ابدأ التسوق')}</a></div>`:!list.length?`<div class="empty"><p>${L('No orders match your search.','مفيش طلبات مطابقة للبحث.')}</p></div>`:list.map(orderCard).join('');
 }
 function detailHTML(id){
@@ -306,14 +316,14 @@ function detailHTML(id){
   const cc=canCancel(o),active=!done&&k!=='cancelled';
   return `<div class="mc"><div class="mtp"><button class="sq" data-act="close" aria-label="Back">${ic('back')}</button><button class="sq" data-act="close" aria-label="Close">${ic('x')}</button></div><div class="mbd">
 <div class="od-t"><h2>${L('Order Details','تفاصيل الطلب')}</h2><span class="live ${m[2]}">${active?'<i></i>LIVE · ':''}${L(m[0],m[1])}</span></div>
-<div class="meta"><span>${L('Order Number:','رقم الطلب:')} <b>${num(o)}</b></span><span>${ic('clock')}${fdt(o.created_at)}</span><button class="copy" data-act="copyid" data-id="${o.id}">${ic('copy')}${L('Copy Order ID','نسخ رقم الطلب')}</button></div>
+<div class="meta"><span>${L('Order Number:','رقم الطلب:')} <b>${num(o)}</b></span><span>${ic('clock')}${fdt(o.created_at)}</span><button class="copy" data-act="copyid" data-id="${dhSerial(o.id)}">${ic('copy')}${L('Copy Order ID','نسخ رقم الطلب')}</button></div>
 <div class="meta"><span>${ic('cal')}${L('Payment:','الدفع:')} ${L('Cash on Delivery','الدفع عند الاستلام')}</span>${o.promo_code?`<span>${ic('tag')}${esc(o.promo_code)}</span>`:''}${wel>0?`<span>${ic('gift')}${L('Welcome 5%','خصم الترحيب 5%')}</span>`:''}</div>
 ${k==='cancelled'?'':`<div class="steps"><div class="fill" style="width:${Math.min(at,3)/3*75}%"></div>${steps.map((s,i)=>`<div class="stp ${done||i<at?'d':i===at?'c':''}"><i></i>${s}</div>`).join('')}</div>`}
 <div class="lv"${k==='cancelled'?' style="border-color:#6e2b27;background:linear-gradient(120deg,#2a1210,#0a1212)"':''}><span class="nic ${m[2]==='red'?'red':m[2]==='blue'?'blue':m[2]==='amber'?'amber':''}">${ic(m[3]==='x'?'x':m[3])}</span><div><b>${esc(LV[0])}</b><p>${esc(LV[1])}</p></div></div>
 <div class="its">${its.map(i=>{const p=pmap[String(i.product_id)],parts=String(i.name).split(' — '),nm=parts[0],v=parts[1];return `<div class="it"><div class="th">${thumb(p)?`<img src="${esc(thumb(p))}" alt="" loading="lazy">`:''}</div><div class="nm"><b>${esc(nm)}</b>${v?`<span class="vt">${esc(v)}</span>`:''}</div><span class="qty">x ${Number(i.qty)}</span><span class="pu">${money(i.price)}</span><b class="pt">${money(Number(i.price)*Number(i.qty))}</b></div>`}).join('')}</div>
 <div class="info"><div class="h">${ic('truck')}<div><div>${esc(o.address||'')}</div><div style="color:var(--mut)">${esc(o.phone||'')}${o.customer_name?' · '+esc(o.customer_name):''}</div></div></div></div>
 <div class="info tot"><div><span>${L('Subtotal','المجموع الفرعي')}</span><span>${money(sub)}</span></div><div><span>${L('Shipping Fee','رسوم الشحن')}</span><span>${ship?money(ship):L('Free','مجاني')}</span></div>${wel>0?`<div class="ds"><span>${L('Welcome discount (5%)','خصم الترحيب (5%)')}</span><span>− ${money(wel)}</span></div>`:''}${pro>0?`<div class="ds"><span>${L('Promo','كود الخصم')} ${esc(o.promo_code||'')}</span><span>− ${money(pro)}</span></div>`:''}<div class="gt"><span>${L('Grand Total','الإجمالي')}</span><span>${money(o.total)}</span></div>
-<div class="pay">${ic('card')}<span>${L('Cash on Delivery / WhatsApp confirmed','الدفع عند الاستلام / تأكيد عبر واتساب')}</span></div>
+<div class="pay">${ic('card')}<span>${L('Cash on Delivery','الدفع عند الاستلام')}</span></div>
 ${active?(cc?`<div class="fc">${ic('info')}${L('Free cancellation is available within 24 hours of placing the order.','الإلغاء المجاني متاح خلال 24 ساعة من وقت الطلب.')}</div>`:`<div class="fc warn">${ic('info')}${L('The 24-hour free cancellation window has passed. Please contact our support team.','انتهت مهلة الإلغاء المجاني (24 ساعة). يرجى التواصل مع فريق الدعم.')}</div>`):''}</div>
 </div><div class="mft"><button class="btn" data-act="reorder" data-id="${o.id}">${L('Reorder items','إعادة طلب المنتجات')}</button>${cc?`<button class="btn ghost" data-act="cancelopen" data-id="${o.id}">${L('Cancel order','إلغاء الطلب')}</button>`:''}</div></div>`;
 }
@@ -365,10 +375,17 @@ function drawFav(){
 function drawStatic(){
   $('#tNotif').textContent=TITLE('notifications');$('#tOrders').textContent=TITLE('orders');$('#tFav').textContent=TITLE('favorites');$('#tProf').textContent=TITLE('profile');$('#tPay').textContent=TITLE('payment');$('#tAddr').textContent=TITLE('addresses');$('#tLegal').textContent=TITLE('legal');$('#tSec').textContent=TITLE('security');
   $('#markAll').textContent=L('Mark all as read','تعليم الكل كمقروء');
-  $('#payBox').innerHTML=`<div class="box"><div style="display:flex;gap:14px;align-items:center"><div class="nic">${ic('card')}</div><div><b style="font-size:16px">${L('Cash on Delivery','الدفع عند الاستلام')}</b><p style="margin:4px 0 0;color:var(--mut)">${L('Pay in cash when your order arrives. We also confirm every order with you on WhatsApp.','ادفع كاش عند وصول طلبك. بنأكد كل طلب معاك على واتساب.')}</p></div><span class="tagp" style="margin-inline-start:auto">${L('Active','مفعّل')}</span></div></div><div class="box" style="opacity:.75"><div style="display:flex;gap:14px;align-items:center"><div class="nic blue">${ic('card')}</div><div><b style="font-size:16px">${L('Card payments','الدفع بالبطاقة')}</b><p style="margin:4px 0 0;color:var(--mut)">${L('Coming soon.','قريباً.')}</p></div></div></div><div class="box"><p style="margin:0;color:var(--mut)">${ic('info')} ${L('We never store card numbers. Welcome and promo discounts are applied automatically at checkout.','لا نحتفظ بأرقام البطاقات أبداً. خصم الترحيب وأكواد الخصم تُطبّق تلقائياً عند الدفع.')}</p></div>`;
+  $('#payBox').innerHTML=`<div class="box"><h2>${L('Add new card','إضافة بطاقة')}</h2><div class="cardhero">
+<svg viewBox="0 0 300 170" aria-hidden="true"><g transform="rotate(-4 190 100)"><rect x="112" y="46" width="160" height="102" rx="10" fill="#101514" stroke="#2c6a5c"/><rect x="112" y="64" width="160" height="17" fill="#262d2c"/><circle cx="237" cy="124" r="11" fill="#eb001b"/><circle cx="251" cy="124" r="11" fill="#f79e1b" opacity=".92"/></g><g transform="rotate(7 100 80)"><rect x="28" y="24" width="164" height="104" rx="10" fill="#16423f" stroke="#68f2d2"/><path d="M28 56h40l18 18h46l20 22h40M70 24l14 16h34" fill="none" stroke="#68f2d244"/><rect x="48" y="66" width="24" height="18" rx="4" fill="#cfd8d6"/><text x="142" y="50" fill="#e8f4f1" font-family="Arial" font-size="16" font-weight="800" font-style="italic">VISA</text></g></svg>
+<b class="big">${L('Save your card for faster payments','احفظ بطاقتك لدفع أسرع')}</b><p>${L('Card payments are coming soon.','الدفع بالبطاقة قريباً.')}</p><button class="btn" id="addCard">+ ${L('Add card','إضافة بطاقة')}</button></div></div>
+<div class="box"><div style="display:flex;gap:14px;align-items:center"><div class="nic">${ic('card')}</div><div><b style="font-size:16px">${L('Cash on Delivery','الدفع عند الاستلام')}</b><p style="margin:4px 0 0;color:var(--mut)">${L('Pay in cash when your order arrives.','ادفع كاش عند وصول طلبك.')}</p></div><span class="tagp" style="margin-inline-start:auto">${L('Active','مفعّل')}</span></div></div>`;
   const sec=(ti,html)=>`<details class="box" open><summary style="cursor:pointer;font:700 18px 'Space Grotesk';color:var(--m)">${ti}</summary><div style="margin-top:12px">${html}</div></details>`;
   $('#legalBox').innerHTML=sec(t('shipping'),`<ul class="pol">${[1,2,3,4,5,6].map(i=>`<li>${t('sh'+i)}</li>`).join('')}</ul>`)+sec(t('terms'),`<p>${t('terms_intro')}</p><ul class="pol"><li>${t('terms_1')}</li><li>${t('terms_2')}</li><li>${t('terms_3')}</li></ul>`)+sec(t('privacy'),`<p>${t('privacy_intro')}</p><ul class="pol"><li>${t('privacy_1')}</li><li>${t('privacy_2')}</li><li>${t('privacy_3')}</li></ul>`);
-  $('#avCap').textContent=L('Your avatar','صورتك الرمزية');$('#avSub').textContent=L('Pick one of our mascots','اختر واحداً من شخصياتنا');
+  const lab={fname:['First name','الاسم الأول'],lname:['Last name','اسم العائلة'],bday:['Birthday','تاريخ الميلاد'],gender:['Gender','النوع'],email:['Email','البريد الإلكتروني'],phone:['Phone number','رقم الهاتف'],p0:['Current password','كلمة المرور الحالية'],p1:['New password','كلمة المرور الجديدة'],p2:['Confirm new password','أكد كلمة المرور'],floor:['Floor number','رقم الدور']};
+  for(const k in lab)$('#l_'+k).textContent=L(...lab[k]);
+  $('#psub').textContent=L('View and update your personal and contact information','اعرض وعدّل بياناتك الشخصية وبيانات التواصل');$('#h_me').textContent=L('Personal information','البيانات الشخصية');$('#h_contact').textContent=L('Contact information','بيانات التواصل');$('#h_sec').textContent=L('Security & password','الأمان وكلمة المرور');
+  $('#g_m').textContent='👨 '+L('Male','ذكر');$('#g_f').textContent='👩 '+L('Female','أنثى');$('#contactHint').textContent=L('Your email is used to log in to your account.','بتستخدم الإيميل لتسجيل الدخول.');
+  $('#updPw').textContent=L('Update password','تغيير كلمة المرور');$('#save').textContent=L('Save changes','حفظ التغييرات');$('#pfCancel').textContent=L('Cancel','إلغاء');
 }
 function drawNav(){
   const un=unreadCount();
@@ -393,9 +410,7 @@ function drawBar(){
 function render(){
   document.documentElement.lang=lang;$$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#lang').textContent=lang==='ar'?'EN / AR':'AR / EN';
   const m=user.user_metadata||{},name=m.full_name||user.email.split('@')[0],ver=!!m.verified_at;
-  $('#who').textContent=name;$('#mail').textContent=user.email;$('#avBtn').innerHTML=avInner();$('#avBtn2').innerHTML=avInner();
-  $('#vTitle').textContent=ver?t('vbadge'):t('verify');$('#vState').textContent=ver?t('vyes'):t('vnot');$('#verState').textContent=ver?t('vyes'):t('vnot');$('#vsend').hidden=ver||!$('#verStep').hidden;if(ver)$('#verStep').hidden=true;
-  const vb=$('#verBtn');vb.textContent=ver?t('vbadge'):t('vstart');vb.classList.toggle('ok',ver);vb.disabled=ver;$('#verBox').hidden=ver||!verOpen;
+  $('#who').textContent=name;$('#mail').textContent=user.email;$('#avBtn').innerHTML=avInner();
   drawStatic();drawNav();drawHome();drawBar();drawNotifs();drawOrders();drawFav();
   $('#pw').innerHTML=['cur0','new1','new2'].map((k,i)=>`<label style="margin-bottom:10px"><span class="f"><input id="${k}" type="password" placeholder="${esc(t(k))}" aria-label="${esc(t(k))}" autocomplete="${i?'new':'current'}-password"><button type="button" class="eye" data-eye="${k}" aria-label="Show password">${ic('eye')}</button></span></label>`).join('');
   go(view,false);
@@ -405,6 +420,11 @@ async function update(data,msg){
   if(r.error){say(r.error.message);return false}
   user=r.data.user;render();say(t(msg||'saved'));return true;
 }
+let gender='';
+function paintGender(){$$('.gender button').forEach(x=>{const on=x.dataset.g===gender;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
+function fillProfile(){const m=user.user_metadata||{},parts=String(m.full_name||'').trim().split(/\s+/);
+  $('#fname').value=m.first_name||parts[0]||'';$('#lname').value=m.last_name||parts.slice(1).join(' ');$('#bday').value=m.birthday||'';$('#phone').value=m.phone||'';$('#email').value=user.email;gender=m.gender||'';paintGender()}
+async function changePw(cur,next,again,ids){if(next.length<8)return say(t('short'));if(next!==again)return say(t('match'));const r=await db.auth.signInWithPassword({email:user.email,password:cur});if(r.error)return say(t('wrong'));if(await update({password:next}))ids.forEach(k=>{const i=$('#'+k);if(i)i.value=''})}
 $('#osearch').addEventListener('input',e=>{oq=e.target.value;drawOrders()});
 document.addEventListener('click',async e=>{
   if(!user)return;
@@ -432,14 +452,23 @@ document.addEventListener('click',async e=>{
   else if(b.id==='markAll')markRead();
   else if(d.eye){const i=$('#'+d.eye);i.type=i.type==='password'?'text':'password';b.classList.toggle('on',i.type==='text')}
   else if(d.remove)update({data:{wishlist:wishIds().filter(x=>x!==d.remove)}});
-  else if(b.id==='save')update({data:{full_name:$('#name').value.trim(),phone:$('#phone').value.trim()}});
-  else if(b.id==='saveAddr')update({data:{address:{governorate:$('#gov').value,city:$('#city').value.trim(),street:$('#street').value.trim()}}});
+  else if(b.id==='save'){const f=$('#fname').value.trim(),l=$('#lname').value.trim(),bd=$('#bday').value;
+    if(!f){say(L('Enter your first name.','اكتب اسمك الأول.'));return}
+    if(bd){const x=new Date(bd+'T00:00:00'),n=new Date();let age=n.getFullYear()-x.getFullYear();if(n<new Date(n.getFullYear(),x.getMonth(),x.getDate()))age--;if(!(age>=18&&age<120)){say(L('You must be 18 or older. Please check your birthday.','لازم يكون عمرك 18 سنة أو أكتر. راجع تاريخ الميلاد.'));return}}
+    update({data:{first_name:f,last_name:l,full_name:(f+' '+l).trim(),phone:$('#phone').value.trim(),birthday:bd,gender}})}
+  else if(b.id==='saveAddr'){const a={governorate:$('#gov').value,city:$('#city').value.trim(),street:$('#street').value.trim(),floor:$('#floor').value.trim()},m=user.user_metadata||{},data={address:a};
+    if(Array.isArray(m.addresses)&&m.addresses.length){const list=m.addresses.map(x=>Object.assign({},x)),i=Math.max(0,list.findIndex(x=>x.def));Object.assign(list[i],a);data.addresses=list}update({data})}
+  else if(d.g){gender=d.g;paintGender()}
+  else if(b.id==='pfCancel'){fillProfile();['p0','p1','p2'].forEach(k=>$('#'+k).value='');say('')}
+  else if(b.id==='chmail'){go('security');$('#newEmail').focus()}
+  else if(b.id==='updPw')changePw($('#p0').value,$('#p1').value,$('#p2').value,['p0','p1','p2']);
+  else if(b.id==='addCard')say(L('Card payments are not open yet. We do not ask for or save card numbers. You pay cash on delivery.','الدفع بالبطاقة لسه متاحش. مش بنطلب ولا بنحفظ أرقام البطاقات. الدفع عند الاستلام.'));
   else if(b.id==='clrHist'){await Promise.all([db.from('user_searches').delete().eq('user_id',user.id),db.from('user_views').delete().eq('user_id',user.id)]);try{localStorage.removeItem('dh_searches');localStorage.removeItem('dh_viewed')}catch(x){}say(t('cleared'))}
   else if(b.id==='verBtn'){verOpen=true;$('#verBox').hidden=false;if(!b.disabled)$('#vsend').click()}
   else if(b.id==='vsend'||b.id==='vresend'){const r=await db.auth.signInWithOtp({email:user.email,options:{shouldCreateUser:false}});if(r.error){say(t('vfail'));return}$('#verStep').hidden=false;$('#vsend').hidden=true;say(t('vsent')+' '+user.email);$('#vcode').focus();const rs=$('#vresend');rs.disabled=true;let n=45;clearInterval(window.__vt);const tick=()=>{rs.textContent=n>0?t('vresend')+' ('+n+')':t('vresend');if(n--<=0){clearInterval(window.__vt);rs.disabled=false}};tick();window.__vt=setInterval(tick,1000)}
   else if(b.id==='vok'){const token=$('#vcode').value.replace(/\D/g,'');if(token.length<6){say(t('vbad'));return}const r=await db.auth.verifyOtp({email:user.email,token,type:'email'});if(r.error){say(t('vbad'));return}await update({data:{verified_at:new Date().toISOString()}},'verified')}
   else if(b.id==='pwCancel'){['cur0','new1','new2'].forEach(k=>$('#'+k).value='');say('')}
-  else if(b.id==='savePw'){const a=$('#cur0').value,n=$('#new1').value;if(n.length<8)return say(t('short'));if(n!==$('#new2').value)return say(t('match'));const r=await db.auth.signInWithPassword({email:user.email,password:a});if(r.error)return say(t('wrong'));update({password:n})}
+  else if(b.id==='savePw')changePw($('#cur0').value,$('#new1').value,$('#new2').value,['cur0','new1','new2']);
   else if(b.id==='saveEmail'){const v=$('#newEmail').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(v)||v===user.email)return say(t('bademail'));const r=await db.auth.updateUser({email:v},{emailRedirectTo:location.origin+location.pathname});say(r.error?r.error.message:t('emailsent'))}
 });
 $('#lang').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('dh_lang',lang);if(user)render()};
@@ -450,8 +479,8 @@ addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(user&&VIEWS
     const {data:{session}}=await db.auth.getSession();user=session?.user;
     if(!user||user.is_anonymous||!user.email){location.replace('customer-login.html?next=profile.html');return}
     const m=user.user_metadata||{};
-    $('#name').value=m.full_name||'';$('#email').value=user.email;$('#phone').value=m.phone||'';
-    $('#gov').innerHTML='<option value=""></option>'+GOVS.map(g=>`<option>${g}</option>`).join('');const a=m.address||{};$('#gov').value=a.governorate||'';$('#city').value=a.city||'';$('#street').value=a.street||'';
+    fillProfile();
+    $('#gov').innerHTML='<option value=""></option>'+GOVS.map(g=>`<option>${g}</option>`).join('');const a=m.address||{};dhCity($('#gov'),$('#city'));$('#gov').value=a.governorate||'';$('#city').value=a.city||'';$('#street').value=a.street||'';$('#floor').value=a.floor||'';
     const h=location.hash.slice(1);
     view=VIEWS.includes(h)&&(h!=='home'||isMobile())?h:isMobile()?'home':'profile';
     render();

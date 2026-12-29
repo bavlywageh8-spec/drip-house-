@@ -174,8 +174,11 @@ a,button,input,select,textarea,label,[role=button],summary{touch-action:manipula
 .add.driving .lbl{opacity:0;animation:cartlbl .35s ease .95s forwards}
 @keyframes cartdrive{0%{left:-56px}40%{left:calc(50% - 24px)}58%{left:calc(50% - 24px)}100%{left:calc(100% + 8px)}}
 @keyframes cartlbl{to{opacity:1}}
-@media(max-width:700px){.pd .h{margin-bottom:8px!important}.pd .h h1{margin:4px 0 2px!important}.pd .rt:empty{display:none}.pd .pr2{margin:6px 0 0!important;padding:0!important}.pd .lab{margin:10px 0 6px!important}.pd .qs{margin:8px 0 0!important}.pd .qd{gap:8px!important;margin:0 0 10px!important}.pd .sw,.pd .chp{margin-bottom:8px!important}.pd .pb2{margin-top:6px!important}.pd .g{gap:12px!important}.pd .trust{margin-top:12px!important;padding:12px 4px!important}}
-</style></head><body>
+@media(max-width:700px){.pd .h{margin-bottom:8px!important}.pd .h h1{margin:4px 0 2px!important}.pd .h{min-height:0!important;height:auto!important;margin-bottom:6px!important}.pd .rt:empty{display:none}.pd .pr2{margin:6px 0 0!important;padding:0!important}.pd .lab{margin:10px 0 6px!important}.pd .qs{margin:8px 0 0!important}.pd .qd{gap:8px!important;margin:0 0 10px!important}.pd .sw,.pd .chp{margin-bottom:8px!important}.pd .pb2{margin-top:6px!important}.pd .g{gap:12px!important}.pd .trust{margin-top:12px!important;padding:12px 4px!important}}
+</style><style>
+.pd .rt:empty{display:none}.rt{min-height:0!important}.pd .h h1{margin-bottom:6px}.pd .pr2{margin:6px 0 0!important}.pd .b{padding-top:6px!important}.pd .bt .lab:first-child{margin-top:8px}.qs{margin:10px 0 0}
+.picked{margin-top:10px;color:var(--mut);font-size:13px}.picked b{color:var(--m)}
+</style><style>.pd .h{min-height:0!important;height:auto!important;margin-bottom:6px!important}@media(min-width:821px){.pd{grid-template-rows:auto 1fr!important}}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></symbol>
 <symbol id="u" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
@@ -237,9 +240,9 @@ function mountBuy(el,p,o={}){
   ${og.map((g,gi)=>`<div class="lab">${esc(g.label)}</div><div class="chp" data-g="${gi}">${g.values.map((v,k)=>`<button type="button" data-o="${k}" aria-pressed="false">${esc(v)}</button>`).join('')}</div>`).join('')}
   <div class="pb2"><div class="warn" role="alert"></div>${o.price?`<div class="price">${money(price(p))}</div>`:''}
   <div class="buy"><div class="qty"><button type="button" class="mn" aria-label="-">−</button><b class="qv">1</b><button type="button" class="pl" aria-label="+">+</button></div><button type="button" class="add" ${out?'disabled':''}><span class="lbl"></span></button>${o.heart?`<button type="button" class="heart" aria-label="${t('wish')}" aria-pressed="false">${ic('h')}</button>`:''}</div></div>`;
-  const q=s=>el.querySelector(s),add=q('.add'),warn=q('.warn');
+  const q=s=>el.querySelector(s),add=q('.add'),warn=q('.warn'),vnEl=q('.vn');
   const lbl=add.querySelector('.lbl'),label=()=>{lbl.innerHTML=out?esc(t('out')):`${esc(t('add'))} <svg class="i bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg> ${esc(money(price(p)*qty))}`};label();
-  el.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{vi=Number(b.dataset.vi);const v=vs[vi];el.querySelectorAll('[data-vi]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});q('.vn').textContent=v.name;warn.textContent='';if(v.image_url&&o.onImage)o.onImage(v.image_url)});
+  el.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{vi=Number(b.dataset.vi);const v=vs[vi];el.querySelectorAll('[data-vi]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});if(vnEl)vnEl.textContent=v.name;warn.textContent='';if(v.image_url&&o.onImage)o.onImage(v.image_url)});
   el.querySelectorAll('.chp').forEach(c=>c.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const gi=Number(c.dataset.g),k=Number(b.dataset.o);sel[gi]=og[gi].values[k];c.querySelectorAll('[data-o]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});warn.textContent=''}));
   q('.mn').onclick=()=>{qty=Math.max(1,qty-1);q('.qv').textContent=qty;label()};
   q('.pl').onclick=()=>{qty=Math.min(Math.max(1,Number(p.stock)||1),qty+1);q('.qv').textContent=qty;label()};
@@ -274,11 +277,7 @@ function quick(specs,fl){
 /* colour / size choices and Quick details share one fixed space, so the button never moves */
 function fitSlot(){
   const buy=document.querySelector('#buy'),qs=document.querySelector('.qs');if(!buy||!qs)return;
-  /* phone: keep it compact, no reserved space */
-  if(matchMedia('(max-width:700px)').matches){buy.insertBefore(qs,buy.querySelector('.pb2'));qs.style.height='auto';return}
   buy.insertBefore(qs,buy.querySelector('.pb2'));
-  qs.style.height=Math.max(0,178-Math.round(qs.getBoundingClientRect().top-buy.getBoundingClientRect().top))+'px';
-  while(qs.scrollHeight>qs.clientHeight+1){const li=qs.querySelector('li:last-child');if(!li){qs.innerHTML='';break}li.remove();if(!qs.querySelector('li'))qs.innerHTML=''}
 }
 function trust(){
   const I=['<path d="M8 6h9v10H8M17 9h3l2 3v4h-5M2 8h4M1 11h5M3 14h3"/><circle cx="10" cy="17.5" r="1.8"/><circle cx="18" cy="17.5" r="1.8"/>','<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5.5 12h.1M18.5 12h.1"/>','<circle cx="12" cy="12" r="9"/><text x="11.5" y="15" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" stroke="none">18+</text>','<path d="M12 3l8 3v6c0 4.500-3.500 7.500-8 9-4.500-1.500-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>'];
@@ -309,6 +308,7 @@ function render(){
   const setMain=u=>{const i=imgs.indexOf(u);if(i<0||!slides)return;slides.scrollTo({left:i*slides.clientWidth*(lang==='ar'?-1:1),behavior:reduceMotion()?'auto':'smooth'});mark(i)};
   slides&&slides.addEventListener('scroll',()=>mark(Math.round(Math.abs(slides.scrollLeft)/Math.max(1,slides.clientWidth))),{passive:true});
   const q=mountBuy($('#buy'),p,{onImage:setMain,heart:true});fitSlot();
+  pickFromPictures(vs,imgs);
   const lead=pts.length>1&&pts[0].length>70,panes={desc:lead?`<p>${esc(pts[0])}</p><ul class="feat">${pts.slice(1).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:pts.length>1?`<ul>${pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(pts[0]||t('nodesc'))}</p>`,
    specs:specs.length||extra.length?`<table>${[...extra,...specs].map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>`:`<p>${t('nodesc')}</p>`,
    rev:reviews.length?reviews.map(r=>`<div class="rv"><b>${esc(r.reviewer_name||'')}</b> <span class="stars">${'★'.repeat(Number(r.rating)||0)}</span><br>${esc(r.body||'')}</div>`).join(''):`<p>${t('noreview')}</p>`};
@@ -320,6 +320,18 @@ function render(){
   document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>$('#th').scrollBy({left:Number(b.dataset.sc)*220*(lang==='ar'?-1:1)}));
   const heart=q('.heart'),wl=()=>(user?.user_metadata?.wishlist||[]).map(String),paint=()=>{const on=wl().includes(String(p.id));heart.classList.toggle('on',on);heart.setAttribute('aria-pressed',on)};paint();
   heart.onclick=async()=>{if(!user){location.href='index.html#login';return}const w=wl(),n=w.includes(String(p.id))?w.filter(x=>x!==String(p.id)):[...w,String(p.id)],r=await db.auth.updateUser({data:{wishlist:n}});if(!r.error){user=r.data.user;paint()}};
+}
+/* every colour has its own picture: tap the picture to choose it (no colour circles beside the price) */
+function pickFromPictures(vs,imgs){
+  const pics=vs.map(v=>v.image_url),buy=$('#buy'),sw=buy.querySelector('.sw'),ts=document.querySelector('.ts');
+  if(!sw||!ts||imgs.length<2||pics.some(u=>!u)||new Set(pics).size!==pics.length)return;
+  const lab=sw.previousElementSibling,line=document.createElement('div');line.className='picked';
+  lab.firstChild.textContent=lab.firstChild.textContent;line.append(...lab.childNodes);ts.after(line);lab.remove();sw.style.display='none';
+  const name=line.querySelector('.vn');name.textContent=lang==='ar'?'اضغط على صورة اللون':'tap a colour picture';
+  sw.querySelectorAll('[data-vi]').forEach(b=>b.addEventListener('click',()=>{line.querySelector('.vn').textContent=vs[Number(b.dataset.vi)].name}));
+  const old=buy.querySelector('.add').onclick;
+  buy.querySelector('.add').onclick=e=>{old.call(e.currentTarget,e);if(!sw.querySelector('.on'))line.scrollIntoView({block:'center',behavior:'smooth'})};
+  document.querySelectorAll('[data-img]').forEach(t=>t.addEventListener('click',()=>{const i=pics.indexOf(t.dataset.img),b=sw.querySelector(`[data-vi="${i}"]`);if(b&&!b.classList.contains('on'))b.click()}));
 }
 /* "You may also like": what the customer searched for comes first, then same brand / category */
 async function recommend(){
@@ -365,4 +377,4 @@ $('#cart').onclick=e=>{e.preventDefault();DHCart.open()};window.addEventListener
     render();if(p)recommend();
   }catch(e){console.error(e);$('#root').innerHTML=`<p>${t('nf')}</p>`}
 })();
-</script><script src="footer.js"></script><script src="activity.js"></script><script src="appbar.js"></script></body></html>
+</script><script src="footer.js"></script><script src="activity.js"></script><script src="serial.js"></script><script src="appbar.js"></script></body></html>

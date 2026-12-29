@@ -40,10 +40,11 @@ top.insertAdjacentHTML('afterbegin','<button type="button" class="abell" id="aBe
 document.body.insertAdjacentHTML('beforeend','<div id="aPanel" hidden></div>');
 const bell=q('#aBell'),panel=q('#aPanel'),badge=bell.querySelector('i');
 let events=[],err='',lastId=null;
+const serials=x=>String(x).replace(/#(\d+)/g,(m,i)=>dhSerial(i));
 const seen=()=>{try{return Number(localStorage.getItem('dh_admin_seen')||0)}catch(e){return 0}};
 const when=d=>new Date(d).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
 function draw(mark){
-  panel.innerHTML='<h4>Alerts</h4>'+(err?`<p>${esc(err)}</p>`:events.length?events.map(v=>{const n=NAMES[v.kind]||['•',v.kind];return `<div class="ev ${v.id>mark?'new':''}"><span>${n[0]}</span><div><b>${n[1]}</b><small>${esc(v.email||'')}</small>${v.detail?`<small>${esc(v.detail)}</small>`:''}<small>${when(v.created_at)}</small></div></div>`}).join(''):'<p>Nothing yet.</p>');
+  panel.innerHTML='<h4>Alerts</h4>'+(err?`<p>${esc(err)}</p>`:events.length?events.map(v=>{const n=NAMES[v.kind]||['•',v.kind];return `<div class="ev ${v.id>mark?'new':''}"><span>${n[0]}</span><div><b>${n[1]}</b><small>${esc(v.email||'')}</small>${v.detail?`<small>${esc(serials(v.detail))}</small>`:''}<small>${when(v.created_at)}</small></div></div>`}).join(''):'<p>Nothing yet.</p>');
 }
 async function poll(){
   if(q('#app').classList.contains('hidden'))return;
@@ -102,11 +103,11 @@ window.dhReport=function(month,data){
   return workbook([
     ['Summary',summary],
     ['Daily sales',[['Date','Orders','Sales (L.E)'],...Object.keys(days).sort().map(k=>[k,days[k].length,sum(days[k],total)])]],
-    ['Orders',[['Order','Date','Customer','Email','Phone','Governorate','Status','Payment','Promo code','Promo discount','Welcome discount','Total (L.E)'],...list.map(o=>[n(o.id),day(o.created_at),o.customer_name||'',o.customer_email||'',o.phone||'',o.governorate||'',o.status||'',o.payment_method||'cash',o.promo_code||'',n(o.discount_amount),n(o.welcome_discount),n(o.total)])]],
-    ['Order items',[['Order','Product','Qty','Price (L.E)','Line total (L.E)'],...its.map(i=>[n(i.order_id),i.name||'',n(i.qty),n(i.price),n(i.qty)*n(i.price)])]],
+    ['Orders',[['Order','Date','Customer','Email','Phone','Governorate','Status','Payment','Promo code','Promo discount','Welcome discount','Total (L.E)'],...list.map(o=>[dhSerial(o.id),day(o.created_at),o.customer_name||'',o.customer_email||'',o.phone||'',o.governorate||'',o.status||'',o.payment_method||'cash',o.promo_code||'',n(o.discount_amount),n(o.welcome_discount),n(o.total)])]],
+    ['Order items',[['Order','Product','Qty','Price (L.E)','Line total (L.E)'],...its.map(i=>[dhSerial(i.order_id),i.name||'',n(i.qty),n(i.price),n(i.qty)*n(i.price)])]],
     ['Inventory',[['Product','Category','Price (L.E)','Stock now','Stock value (L.E)','Sold this month'],...products.map(p=>[p.name||'',p.category||'',n(p.price),n(p.stock),n(p.price)*n(p.stock),sold[p.id]||0])]],
     ['Promo codes',[['Code','Type','Value','Times used this month','Discount given (L.E)'],...promos.map(c=>{const u=ok.filter(o=>String(o.promo_code||'').toUpperCase()===String(c.code).toUpperCase());return [c.code,c.type||'',n(c.value),u.length,sum(u,o=>n(o.discount_amount))]})]],
-    ['Activity',[['Date and time','What','Email','Details'],...events.filter(v=>inM(v.created_at)).map(v=>[new Date(v.created_at).toLocaleString('en-GB'),(NAMES[v.kind]||['',v.kind])[1],v.email||'',v.detail||''])]]
+    ['Activity',[['Date and time','What','Email','Details'],...events.filter(v=>inM(v.created_at)).map(v=>[new Date(v.created_at).toLocaleString('en-GB'),(NAMES[v.kind]||['',v.kind])[1],v.email||'',serials(v.detail||'')])]]
   ]);
 };
 window.dhDownloadReport=async function(month){

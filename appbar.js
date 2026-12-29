@@ -65,25 +65,27 @@ const CSS=`
  html body header .hd .hr .txl{display:none!important}
 }
 @media(max-width:820px){
- html body header .nav{display:grid!important;grid-template-columns:40px minmax(0,1fr) 36px 36px 36px!important;column-gap:6px!important;row-gap:0!important}
+ html body header .nav{display:grid!important;grid-template-columns:38px minmax(0,1fr) 36px 36px 36px 36px!important;column-gap:5px!important;row-gap:0!important}
  html body header .nav #menuBtn{grid-area:1/1!important;display:inline-flex!important;width:38px!important;min-width:38px!important;height:38px!important;border-radius:50%!important}
  html body header .nav .brand{grid-area:1/2!important;justify-self:center!important;font-size:21px!important}
  html body header .nav .actions{display:contents}
  html body header .nav #langBtn{display:none!important}
- html body header .nav .dh-bell{grid-area:1/3!important}
- html body header .nav #accountBtn{grid-area:1/4!important}
- html body header .nav #cartBtn{grid-area:1/5!important}
+ html body header .nav .dh-lang{grid-area:1/3!important}
+ html body header .nav .dh-bell{grid-area:1/4!important}
+ html body header .nav #accountBtn{grid-area:1/5!important}
+ html body header .nav #cartBtn{grid-area:1/6!important}
+ html body header .nav .dh-lang,html body header .hd .dh-lang{width:36px!important;min-width:36px!important;height:36px!important;padding:0!important;border-radius:50%!important;border:1px solid #1b3534!important;background:#081313!important}
  html body header .nav .dh-bell,html body header .nav #accountBtn,html body header .nav #cartBtn{width:36px!important;min-width:36px!important;height:36px!important;padding:0!important;border-radius:50%!important;border:1px solid #1b3534!important;background:#081313!important}
- html body header .nav .site-search{display:none!important;grid-area:2/1/3/6!important}
+ html body header .nav .site-search{display:none!important;grid-area:2/1/3/7!important}
  html body.dh-search header .nav .site-search{display:block!important;width:100%!important;padding-top:8px}
  html body.dh-search header .nav .site-search input{width:100%!important;font-size:16px!important}
- html body header .nav .links{grid-area:3/1/4/6!important}
- html body header .hd{display:grid!important;grid-template-columns:40px minmax(0,1fr) 36px 36px 36px;gap:6px}
+ html body header .nav .links{grid-area:3/1/4/7!important}
+ html body header .hd{display:grid!important;grid-template-columns:38px minmax(0,1fr) 36px 36px 36px 36px;gap:5px}
  html body header .hd .mbtn{grid-area:1/1;display:inline-flex!important}
  html body header .hd .brand{grid-area:1/2;justify-self:center}
  html body header .hd .sf.sb,html body header .hd .nv,html body header .hd #lang,html body header .hd #sbtn{display:none!important}
  html body header .hd .hr{display:contents}
- html body header .hd .dh-bell{grid-area:1/3}html body header .hd #acct{grid-area:1/4}html body header .hd #cart{grid-area:1/5}
+ html body header .hd .dh-lang{grid-area:1/3}html body header .hd .dh-bell{grid-area:1/4}html body header .hd #acct{grid-area:1/5}html body header .hd #cart{grid-area:1/6}
  html body header .hd .dh-bell,html body header .hd #acct,html body header .hd #cart{display:inline-flex!important;align-items:center;justify-content:center;width:36px;height:36px;min-width:36px;padding:0;border:1px solid #1b3534;border-radius:50%;background:#081313;position:relative}
  html body header .hd .hr .txl{display:none!important}
  html body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
@@ -93,6 +95,16 @@ const CSS=`
  html body .trust-item svg,html body .trust-item .n18{width:28px!important;height:28px!important;font-size:10.5px}
 }
 #dhbar{display:none}
+@media(max-width:380px){html body header .nav .brand,html body header .hd .brand{font-size:17px!important}}
+.dh-lang{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;border:0;background:none;color:inherit;font:800 12px "DM Sans",sans-serif;cursor:pointer;border-radius:50%}
+#dhnp{position:fixed;z-index:450;top:76px;inset-inline-end:16px;width:min(390px,calc(100vw - 20px));max-height:min(560px,calc(100vh - 100px));display:flex;flex-direction:column;border:1px solid #1b3a37;border-radius:18px;background:#07100ff7;box-shadow:0 20px 50px #000c;color:#f4fbf9;font:13px/1.55 "DM Sans",Cairo,sans-serif;text-align:start}
+@media(max-width:820px){#dhnp{top:104px}}
+#dhnp header.np{all:unset;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #1b2f2d;font-weight:700;font-size:15px}
+#dhnp .npx{border:0;background:none;color:inherit;font-size:22px;width:36px;height:36px;cursor:pointer}
+#dhnp .npl{overflow:auto;padding:10px;overscroll-behavior:contain}
+#dhnp .npi{border:1px solid #1b2f2d;border-radius:12px;padding:11px 12px;margin-bottom:8px}#dhnp .npi.un{border-color:#68f2d277;background:#0c2420}#dhnp .npi p{margin:3px 0;color:#b9cdc9}#dhnp .npi small{color:#8fa5a1}
+#dhnp .code{display:flex;gap:8px;align-items:center;margin:6px 0}#dhnp .code span{border:1px dashed #68f2d2;border-radius:8px;padding:4px 10px;font-weight:700;letter-spacing:.06em}#dhnp .code button{border:0;border-radius:8px;background:#68f2d2;color:#06221b;font-weight:700;padding:6px 12px;cursor:pointer}
+#dhnp .none{text-align:center;color:#8fa5a1;padding:26px 8px}#dhnp .all{display:block;text-align:center;padding:11px;border-top:1px solid #1b2f2d;color:#68f2d2;text-decoration:none}
 @media(max-width:820px){
  #dhbar{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:44;width:min(360px,calc(100vw - 28px));height:62px;padding:5px;border-radius:99px;background:rgba(16,28,27,.62);border:1px solid rgba(190,255,240,.16);box-shadow:0 12px 32px #0009,inset 0 1px 0 #ffffff1f;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);touch-action:none;direction:ltr;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
  body.dh-typing #dhbar{display:none}
@@ -121,11 +133,55 @@ const badges=[];
 const setBadge=(el,n)=>{el.textContent=n>99?'99+':n;el.hidden=!n};
 function addBell(){
   const before=isIndex?$('#accountBtn'):isProduct?$('header #acct'):null;if(!before)return;
-  const b=document.createElement('button');b.type='button';b.className='dh-bell '+(isIndex?'iconbtn':'ib');
+  const cls=isIndex?'iconbtn':'ib';
+  const b=document.createElement('button');b.type='button';b.className='dh-bell '+cls;
   b.setAttribute('aria-label',L('Notifications','الإشعارات'));b.innerHTML=svg(BELL)+'<i class="dh-badge" hidden></i>';
-  b.onclick=async()=>{const c=sb(),s=c?(await c.auth.getSession()).data.session:null;location.href=s?'profile.html#notifications':'customer-login.html'};
+  b.onclick=e=>{e.stopPropagation();openNotes()};
   before.before(b);badges.push(b.querySelector('.dh-badge'));
+  /* EN / AR, just left of the bell */
+  const real=isIndex?$('#langBtn'):$('header #lang');if(!real)return;
+  const g=document.createElement('button');g.type='button';g.className='dh-lang '+cls;g.setAttribute('aria-label',L('Change language','تغيير اللغة'));
+  const name=()=>g.textContent=ar()?'EN':'AR';name();g.onclick=()=>{real.click();name();closeNotes()};b.before(g);
 }
+
+/* ---------- notifications open on the same page ---------- */
+const MSG={order_confirmed:[['Order Confirmed','تم تأكيد الطلب'],['Your order {n} has been confirmed! We are preparing it for you. Thank you for choosing DRIPHOUSE!','تم تأكيد طلبك {n}! نقوم بتجهيزه لك الآن. شكراً لاختيارك DRIPHOUSE!']],
+ order_processing:[['Order is being prepared','طلبك بيتجهز'],['Your order {n} is now being prepared. You will get another notification once it is on its way.','طلبك {n} بيتجهز دلوقتي، وهيوصلك إشعار تاني أول ما يتحرك.']],
+ order_shipped:[['Your order is on the way!','طلبك في الطريق!'],['Good news! Your order {n} is on its way to you.','أخبار سارة! طلبك {n} في الطريق إليك.']],
+ order_delivered:[['Order delivered','تم توصيل طلبك'],['Your order {n} has been delivered. We hope you enjoy your purchase!','تم توصيل طلبك {n} بنجاح. نتمنى أن تستمتع بمشترياتك!']],
+ order_cancelled:[['Order cancelled','تم إلغاء الطلب'],['Your order {n} has been cancelled. For more information, please contact our support team.','تم إلغاء طلبك {n}. لمزيد من المعلومات تواصل مع فريق الدعم.']]};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const when=d=>new Date(d).toLocaleString(ar()?'ar-EG-u-nu-latn':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const serial=id=>window.dhSerial?window.dhSerial(id):'#'+id;
+let panel=null;
+function closeNotes(){if(panel){panel.remove();panel=null}}
+async function session(){const c=sb();if(!c)return null;try{const s=(await c.auth.getSession()).data.session;return s&&!s.user.is_anonymous?s:null}catch(e){return null}}
+async function openNotes(){
+  if(panel){closeNotes();return}
+  if(!await session()){if(window.DHAuth)DHAuth('index.html');else location.href='customer-login.html';return}
+  closeNotes();const c=sb();
+  const p=panel=document.createElement('div');p.id='dhnp';p.setAttribute('role','dialog');p.setAttribute('aria-label',L('Notifications','الإشعارات'));p.dir=ar()?'rtl':'ltr';
+  p.innerHTML=`<header class="np"><span>${L('Notifications','الإشعارات')}</span><button type="button" class="npx" aria-label="${L('Close','إغلاق')}">×</button></header><div class="npl"><div class="none">${L('Loading...','جارٍ التحميل...')}</div></div><a class="all" href="profile.html#notifications">${L('Open in my account','افتح في حسابي')}</a>`;
+  document.body.appendChild(p);{const r=badges[0]&&badges[0].parentNode.getBoundingClientRect();if(r)p.style.top=Math.max(8,Math.round(r.bottom)+8)+'px'}p.querySelector('.npx').onclick=closeNotes;
+  p.addEventListener('click',e=>{e.stopPropagation();const k=e.target.closest('[data-copy]');if(k){try{navigator.clipboard.writeText(k.dataset.copy)}catch(x){}k.textContent=L('Copied','تم النسخ')}});
+  try{
+    const [u,a,r]=await Promise.all([c.from('user_notifications').select('*').order('created_at',{ascending:false}).limit(40),c.from('announcements').select('*').order('created_at',{ascending:false}).limit(20),c.from('announcement_reads').select('announcement_id')]);
+    if(panel!==p)return;
+    const read=new Set((r.data||[]).map(x=>x.announcement_id)),list=[];
+    (u.data||[]).forEach(n=>{const m=MSG[n.kind];if(m)list.push({t:n.created_at,un:!n.read_at,h:`<b>${esc(L(...m[0]))}</b><p>${esc(L(...m[1]).replace('{n}',serial(n.order_id)))}</p>`})});
+    (a.data||[]).forEach(x=>{const ti=(ar()&&x.title_ar)||x.title_en,bo=(ar()&&x.body_ar)||x.body_en||'';list.push({t:x.created_at,un:!read.has(x.id),h:`<b>${esc(ti)}</b>${bo?`<p>${esc(bo)}</p>`:''}${x.promo_code?`<div class="code"><span>${esc(x.promo_code)}</span><button type="button" data-copy="${esc(x.promo_code)}">${L('Copy','نسخ')}</button></div>`:''}`})});
+    list.sort((x,y)=>new Date(y.t)-new Date(x.t));
+    p.querySelector('.npl').innerHTML=list.length?list.map(n=>`<div class="npi${n.un?' un':''}">${n.h}<small>${when(n.t)}</small></div>`).join(''):`<div class="none">${L('No notifications yet.','لا توجد إشعارات بعد.')}</div>`;
+    /* reading them here clears the number */
+    const ids=(u.data||[]).filter(n=>!n.read_at).map(n=>n.id),aids=(a.data||[]).filter(x=>!read.has(x.id)).map(x=>x.id);
+    if(ids.length||aids.length){const m=await c.rpc('mark_notifications_read',{p_user_ids:ids.length?ids:null,p_announcement_ids:aids.length?aids:null});if(m.error)return}
+    badges.forEach(e=>setBadge(e,0));
+  }catch(e){if(panel===p)p.querySelector('.npl').innerHTML=`<div class="none">${L('Could not load. Try again.','تعذّر التحميل. حاول تاني.')}</div>`}
+}
+document.addEventListener('click',e=>{if(panel&&!panel.contains(e.target))closeNotes()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNotes()});
+/* coming back to the page (Back button) refreshes the number */
+addEventListener('pageshow',e=>{if(e.persisted)loadCount()});
 async function loadCount(){
   const c=sb();if(!c||!badges.length)return;
   try{const s=(await c.auth.getSession()).data.session;if(!s)return;
