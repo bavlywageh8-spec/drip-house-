@@ -251,7 +251,7 @@ function resolve(){
   const face=st==='success'?'party':st==='loading'?'watch':st==='register'?'wink':st==='helpful'?'upside':
     (st==='idle'||st==='greet')&&/^(inEmail|upEmail|fgEmail)$/.test(id)?(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a.value)?'thumb':'peek'):
     (st==='idle'||st==='greet')&&id==='upName'?'idle':(st==='idle'||st==='greet')&&/^(inPass|upPass|upConf|rsPass|rsConf)$/.test(id)?'shock':null;
-  const useFace=face&&window.DH_AV&&DH_AV[face];if(useFace){const im=$('#avFace');if(im.dataset.f!==face){im.src=DH_AV[face];im.dataset.f=face}}
+  const useFace=face&&window.DH_AV&&DH_AV[face]&&document.documentElement.classList.contains('card-ui');if(useFace){const im=$('#avFace');if(im.dataset.f!==face){im.src=DH_AV[face];im.dataset.f=face}}
   const pose=useFace?'av':st==='error'?'angry':st==='password'?'cover':'normal';
   for(const k in POSE)POSE[k].classList.toggle('on',k===pose);
   bubble.textContent=txt;bubble.setAttribute('dir','auto');bubble.classList.toggle('on',!!txt);bubble.classList.toggle('bad',st==='error');

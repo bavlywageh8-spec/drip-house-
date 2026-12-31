@@ -325,6 +325,8 @@ async function place(e){
     const m=String((error&&error.message)||'');
     if(m.includes('OUT_OF_STOCK')){const r=await db.from('products').select('*');products=r.data||products;summary();return warn([t('oos')+m.split('OUT_OF_STOCK:')[1]])}
     if(m.includes('PROMO_ALREADY_USED')){promo=null;await requote();summary();return warn([t('promoUsed')])}
+    if(m.includes('CUSTOMER_BLOCKED'))return warn([document.documentElement.lang==='ar'?'لا يمكن لهذا الحساب تقديم طلبات. تواصل مع الدعم.':'This account cannot place orders. Please contact support.']);
+    if(m.includes('NO_DELIVERY_TO_AREA'))return warn([document.documentElement.lang==='ar'?'التوصيل غير متاح لهذه المحافظة حالياً.':'We do not deliver to this governorate right now.']);
     if(m.includes('BAD_PROMO')){promo=null;await requote();summary();return warn([t('promoBad')])}
     if(m.includes('EMAIL_NOT_CONFIRMED'))return warn([t('unconf')]);
     if(m.includes('TOO_MANY_ORDERS'))return warn([t('many')]);

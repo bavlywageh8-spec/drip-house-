@@ -220,7 +220,7 @@ function act(key){
   if(c)setTimeout(()=>c.click(),320);else go('index.html#cart'); /* after the tap ends, so it does not close the cart again */
 }
 function buildBar(){
-  if(page!=='profile'){document.body.classList.add('dh-nobar');return}
+  document.body.classList.add('dh-nobar');return; /* phone bottom bar switched off */
   if($('#dhbar'))return;
   const old=$('#bbar');if(old)old.style.setProperty('display','none','important');
   const bar=document.createElement('nav');bar.id='dhbar';bar.setAttribute('aria-label',L('Quick menu','قائمة سريعة'));
