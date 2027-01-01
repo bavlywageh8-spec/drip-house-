@@ -105,6 +105,7 @@ h1{font:700 clamp(26px,4vw,38px)/1.15 "Space Grotesk",Cairo;margin:6px 0 10px;ov
  .qvc{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:360px){.ra{grid-template-columns:1fr}}
+.rb .ac{width:100%;min-height:44px;margin-top:6px;border-radius:8px;border:1px solid #d6dcda;background:#000;color:#f7f7f7;font:700 12px "DM Sans",Cairo;cursor:pointer;transition:background .2s,color .2s}.rb .ac.ok{background:var(--m);color:#02221b;border-color:var(--m)}.rb .ac:disabled{opacity:.4;cursor:not-allowed}@media(hover:hover){.rb .ac:hover:not(:disabled){background:var(--m);color:#02221b;border-color:var(--m)}}
 @media (hover:none) and (pointer:coarse){input{font-size:16px!important}}
 
 /* layout polish: one spacing rhythm (8 / 16 / 24), shared badge style, swipeable gallery, clean phone layout */
@@ -178,7 +179,9 @@ a,button,input,select,textarea,label,[role=button],summary{touch-action:manipula
 </style><style>
 .pd .rt:empty{display:none}.rt{min-height:0!important}.pd .h h1{margin-bottom:6px}.pd .pr2{margin:6px 0 0!important}.pd .b{padding-top:6px!important}.pd .bt .lab:first-child{margin-top:8px}.qs{margin:10px 0 0}
 .picked{margin-top:10px;color:var(--mut);font-size:13px}.picked b{color:var(--m)}
-</style><style>.pd .h{min-height:0!important;height:auto!important;margin-bottom:6px!important}@media(min-width:821px){.pd{grid-template-rows:auto 1fr!important}}</style></head><body>
+</style><style>.pd .h{min-height:0!important;height:auto!important;margin-bottom:6px!important}@media(min-width:821px){.pd{grid-template-rows:auto 1fr!important}}/* Quick Shop and Quick View: exactly the same size */
+.ra .qs,.ra .qv{margin:0!important;width:100%;height:44px;min-height:44px;box-sizing:border-box}
+</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></symbol>
 <symbol id="u" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
@@ -343,7 +346,7 @@ async function recommend(){
   /* the database ranks by THIS customer's own searches and viewed products (personalized_recommendations.sql); falls back to the local ranking above */
   try{const r=await db.rpc('recommended_products',{p_product_id:String(p.id),p_terms:terms,p_limit:8});if(!r.error&&Array.isArray(r.data)&&r.data.length){const dr=r.data.map(d=>({x:all.find(y=>String(y.id)===String(d.product_id)),why:d.reason||''})).filter(d=>d.x);if(dr.length)rows=dr}}catch(e){}
   $('#hint').hidden=true;
-  $('#rec').innerHTML=rows.map(({x,why})=>{const s=stats[String(x.id)],out=Number(x.stock)<=0;return `<article class="rc"><a class="ri" href="product.html?id=${encodeURIComponent(x.id)}" aria-label="${esc(x.name)}">${x.image_url?`<img src="${esc(x.image_url)}" alt="" loading="lazy">`:''}</a><div class="rb"><b>${esc(x.name)}</b>${x.show_rating===true&&s?`<span class="st"><span class="stars">${'★'.repeat(Math.round(s.t/s.n))}</span> ${(s.t/s.n).toFixed(1)} (${s.n})</span>`:''}<span class="pr">${money(price(x))}</span><div class="ra"><button class="qs" data-qs="${esc(x.id)}" ${out?'disabled':''}><span class="fx-t">${t('qs')}</span><span class="fx-i"><svg viewBox="0 0 24 24"><path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span></button><button class="qv" data-qv="${esc(x.id)}"><span class="fx-t">${t('qv')}</span><span class="fx-i"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span></button></div></div></article>`}).join('');
+  $('#rec').innerHTML=rows.map(({x,why})=>{const s=stats[String(x.id)],out=Number(x.stock)<=0;return `<article class="rc"><a class="ri" href="product.html?id=${encodeURIComponent(x.id)}" aria-label="${esc(x.name)}">${x.image_url?`<img src="${esc(x.image_url)}" alt="" loading="lazy">`:''}</a><div class="rb"><b>${esc(x.name)}</b>${x.show_rating===true&&s?`<span class="st"><span class="stars">${'★'.repeat(Math.round(s.t/s.n))}</span> ${(s.t/s.n).toFixed(1)} (${s.n})</span>`:''}<span class="pr">${money(price(x))}</span><div class="ra"><button class="qs" data-qs="${esc(x.id)}" ${out?'disabled':''}><span class="fx-t">${t('qs')}</span><span class="fx-i"><svg viewBox="0 0 24 24"><path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span></button><button class="qv" data-qv="${esc(x.id)}"><span class="fx-t">${t('qv')}</span><span class="fx-i"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span></button></div><button type="button" class="ac" data-ac="${esc(x.id)}" ${out?'disabled':''}>${lang==='ar'?'أضف للسلة':'Add to cart'}</button></div></article>`}).join('');
 }
 const cartAdd=(id,v,qty,max)=>{const c=cartLoad(),l=c.find(z=>String(z.id)===String(id)&&(z.v||'')===v);l?l.qty=Math.min(max,l.qty+qty):c.push(v?{id,qty,v}:{id,qty});localStorage.setItem('driphouse_cart',JSON.stringify(c));count()};
 function quickView(id,toCheckout){DHQuickView(all.find(y=>String(y.id)===String(id)),{add:cartAdd,toCheckout,needPick:toCheckout})}
@@ -354,6 +357,10 @@ new MutationObserver(fixHead).observe(document.querySelector('#root'),{childList
 $('#rec').addEventListener('click',e=>{
   const qs=e.target.closest('[data-qs]'),qv=e.target.closest('[data-qv]');
   if(qv){quickView(qv.dataset.qv);return}
+  const ac=e.target.closest('[data-ac]');
+  if(ac){const x=all.find(y=>String(y.id)===String(ac.dataset.ac));if(!x||Number(x.stock)<=0)return;
+   if(variantsOf(x).length||optionsOf(x).length){quickView(x.id);return}
+   cartAdd(x.id,'',1,Number(x.stock));const old=ac.textContent;if(!ac.classList.contains('ok')){ac.classList.add('ok');ac.textContent=lang==='ar'?'✓ تمت الإضافة':'✓ Added';setTimeout(()=>{ac.classList.remove('ok');ac.textContent=old},1400)}return}
   if(qs){const x=all.find(y=>String(y.id)===String(qs.dataset.qs));if(!x||Number(x.stock)<=0)return;
    if(variantsOf(x).length||optionsOf(x).length){quickView(x.id,true);return}
    const c=cartLoad();if(!c.some(z=>String(z.id)===String(x.id)&&!z.v)){c.push({id:x.id,qty:1});localStorage.setItem('driphouse_cart',JSON.stringify(c));count()}
@@ -377,4 +384,4 @@ $('#cart').onclick=e=>{e.preventDefault();DHCart.open()};window.addEventListener
     render();if(p)recommend();
   }catch(e){console.error(e);$('#root').innerHTML=`<p>${t('nf')}</p>`}
 })();
-</script><script src="footer.js"></script><script src="activity.js"></script><script src="serial.js"></script><script src="appbar.js"></script></body></html>
+</script><script src="delivery.js"></script><script src="footer.js"></script><script src="activity.js"></script><script src="serial.js"></script><script src="appbar.js"></script><script src="hover.js"></script></body></html>

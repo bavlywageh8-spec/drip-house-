@@ -65,7 +65,7 @@ render=function(){
   baseRender.apply(this,arguments);
   const box=view==='overview'&&$('#content .xbox');
   if(box){const x=box.querySelector('#xlsBtn');x.title=box.querySelector('small')?.textContent||'';x.innerHTML=x.querySelector('svg').outerHTML+'<span class="du-xl">Download Audit (Excel)</span><span class="du-xs">Excel</span>';$('#pageAct').appendChild(x);box.remove()}
-  if(view==='products'){drawReviews()}
+  if(view==='products'){drawReviews();const b=$('#productForm')?.elements.namedItem('brand');if(b)brandPicker(b)}
   if(view==='chats'){loadCustomers()}
  }
  if(changed){const c=$('#content');c.classList.remove('du-enter');void c.offsetWidth;c.classList.add('du-enter');clearTimeout(render.t);render.t=setTimeout(()=>c.classList.remove('du-enter'),900)}
@@ -130,7 +130,7 @@ async function drawReviews(){
 
 /* details window also edits price, stock and discount now */
 const baseDetails=openDetails;
-openDetails=function(id){baseDetails(id);const p=products.find(x=>String(x.id)===String(id));if(!p)return;const f=$('#detailsForm').elements;f.namedItem('price').value=p.price??0;f.namedItem('stock').value=p.stock??0;f.namedItem('discount_percent').value=p.discount_percent??0};
+openDetails=function(id){baseDetails(id);const p=products.find(x=>String(x.id)===String(id));if(!p)return;const f=$('#detailsForm').elements;f.namedItem('price').value=p.price??0;f.namedItem('stock').value=p.stock??0;f.namedItem('discount_percent').value=p.discount_percent??0;const b=f.namedItem('brand');if(b)brandPicker(b)};
 {const n=$('#detailsForm').elements.namedItem('name'),row=document.createElement('div');row.className='du-three';row.innerHTML='<label>Price (EGP)<input class="field" name="price" type="number" min="0" step="0.01" required></label><label>Stock<input class="field" name="stock" type="number" min="0" step="1" required></label><label>Discount (%)<input class="field" name="discount_percent" type="number" min="0" max="90" step="1"></label>';(n.closest('label')||n).after(row)}
 
 async function changeImage(input){
@@ -141,6 +141,36 @@ async function changeImage(input){
   const p=products.find(x=>String(x.id)===String(id));if(p)p.image_url=url;
   if(view==='products')$('#prodBody').innerHTML=prodRows();toast('Image changed ✓')}
  catch(e){toast('Could not change the image: '+e.message,true)}
+}
+
+/* ============ brand list: liquid brands for Liquids, vape brands for everything else ============ */
+const BRANDS={
+ liquid:['Bazooka','Dinner Lady','Dr. Vapes','Frisky','Just Juice','Nasty Juice','Pod Salt','Ruthless','Tokyo','Vampire Vape','VGOD'],
+ vape:['Aspire','Elf Bar','GeekVape','Innokin','Lost Mary','Lost Vape','OXVA','SMOK','Uwell','Vaporesso','Voopoo','VOZOL','Waka']};
+const NEW_BRAND='__new';
+function brandList(cat){
+ const liquid=cat==='Liquids',out=new Map(BRANDS[liquid?'liquid':'vape'].map(b=>[b.toLowerCase(),b]));
+ /* brands already saved on your products join the list */
+ products.forEach(p=>{const b=String(p.brand||'').trim();if(b&&(normCat(p.category)==='Liquids')===liquid&&!out.has(b.toLowerCase()))out.set(b.toLowerCase(),b)});
+ return [...out.values()].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'}));
+}
+function brandPicker(input){
+ const form=input.form,catEl=form.elements.namedItem('category');
+ let sel=input.previousElementSibling;
+ if(!sel||!sel.classList.contains('du-brand')){
+  sel=document.createElement('select');sel.className='du-brand '+(input.className||'');sel.setAttribute('aria-label','Brand');input.before(sel);
+  sel.addEventListener('change',()=>{const add=sel.value===NEW_BRAND;input.hidden=!add;input.value=add?'':sel.value;if(add)input.focus()});
+  catEl&&catEl.addEventListener('change',()=>{input.value='';brandPicker(input)});
+  input.addEventListener('change',()=>{const v=input.value.trim();input.value=brandList(normCat(catEl.value)).find(b=>b.toLowerCase()===v.toLowerCase())||v});
+  input.placeholder='Write the new brand';input.maxLength=60;
+ }
+ const cat=catEl&&catEl.value?normCat(catEl.value):'',current=input.value.trim();
+ const list=cat?brandList(cat):[];
+ const found=list.find(b=>b.toLowerCase()===current.toLowerCase());
+ if(current&&!found)list.unshift(current);
+ sel.disabled=!cat;
+ sel.innerHTML=cat?`<option value="">Choose ${cat==='Liquids'?'liquid':'vape'} brand</option>`+list.map(b=>`<option>${esc(b)}</option>`).join('')+`<option value="${NEW_BRAND}">+ Add new brand</option>`:'<option value="">Choose the category first</option>';
+ sel.value=found||current;input.value=found||current;input.hidden=true;
 }
 
 /* ============ order details ============ */
@@ -275,41 +305,70 @@ async function loadCustomers(){
  if(r.error){custErr=r.error.message;cust_=[]}else{custErr='';cust_=r.data||[]}
  paint('customers');if(view==='chats'){drawThreads();drawHead();drawMessages()}
 }
-const kind=c=>c.blocked?'blocked':c.status||(c.orders>0?'active':'inactive');
-const KIND={blocked:['red','Blocked'],vip:['gold','VIP'],active:['mint','Active'],inactive:['grey','Inactive']};
+const kind=c=>c.role==='admin'?'admin':c.blocked?'blocked':c.status||(c.orders>0?'active':'inactive');
+const KIND={admin:['gold','Admin'],blocked:['red','Blocked'],vip:['gold','VIP'],active:['mint','Active'],inactive:['grey','Inactive']};
+/* the customer's chosen avatar, or the first letters of the name */
+const face=(c,name)=>{const k=String(c&&c.avatar||''),src=/^a([1-9]|10)$/.test(k)?'avatars/'+k+'.png':(Object.prototype.hasOwnProperty.call(window.DH_AV||{},k)?window.DH_AV[k]:'');return `<span class="du-av">${src?`<img src="${src}" alt="">`:esc(initials(name))}</span>`};
 const cname=c=>c.name||String(c.email||'').split('@')[0];
 const addrText=c=>{if(c.note_address)return c.note_address;const a=c.home||{};return [a.street,a.city,a.governorate].filter(Boolean).join(', ')};
 function custRows(){
  let list=(cust_||[]).filter(c=>(!cq||[cname(c),c.email,c.phone,addrText(c)].join(' ').toLowerCase().includes(cq))&&(!cgov||c.governorate===cgov)&&(!cstat||kind(c)===cstat));
  if(csort==='orders')list=[...list].sort((a,b)=>b.orders-a.orders);if(csort==='spent')list=[...list].sort((a,b)=>b.spent-a.spent);if(csort==='name')list=[...list].sort((a,b)=>cname(a).localeCompare(cname(b)));
  const pages=Math.max(1,Math.ceil(list.length/8));cpage=Math.min(Math.max(1,cpage),pages);const show=list.slice((cpage-1)*8,cpage*8);
- return `<div class="table-wrap"><table class="du-table"><thead><tr><th class="l">Customer</th><th>Email &amp; phone</th><th>City / Address</th><th>Orders</th><th>Total spent (EGP)</th><th>Status</th><th>Actions</th></tr></thead><tbody>${show.map(c=>{const k=KIND[kind(c)];return `<tr><td class="l"><div class="du-who"><span class="du-av">${esc(initials(cname(c)))}</span><span><b>${esc(cname(c))}</b><small>since ${nice(c.joined)}</small></span></div></td><td><span>${esc(c.email)}<br><small>${esc(c.phone||'—')}</small></span></td><td><span>${esc(c.governorate||'—')}<br><small>${esc(addrText(c))}</small></span></td><td>${c.orders}</td><td>${money(c.spent)}</td><td><span class="du-tag ${k[0]}">${k[1]}</span></td><td><div class="du-ib"><button type="button" data-cust="${esc(c.id)}" title="View">${I.eye}</button><button type="button" data-cust="${esc(c.id)}" title="Edit">${I.pen}</button><button type="button" class="red" data-custdel="${esc(c.id)}" title="Delete">${I.trash}</button></div></td></tr>`}).join('')||`<tr><td colspan="7" class="empty">${cust_===null?'Loading customers…':'No customers match.'}</td></tr>`}</tbody></table></div>
+ return `<div class="table-wrap"><table class="du-table"><thead><tr><th class="l">Customer</th><th>Email &amp; phone</th><th>City / Address</th><th>Orders</th><th>Total spent (EGP)</th><th>Status</th><th>Actions</th></tr></thead><tbody>${show.map(c=>{const k=KIND[kind(c)];return `<tr><td class="l"><div class="du-who">${face(c,cname(c))}<span><b>${esc(cname(c))}</b><small>since ${nice(c.joined)}</small></span></div></td><td><span>${esc(c.email)}<br><small>${esc(c.phone||'—')}</small></span></td><td><span>${esc(c.governorate||'—')}<br><small>${esc(addrText(c))}</small></span></td><td>${c.orders}</td><td>${money(c.spent)}</td><td><span class="du-tag ${k[0]}">${k[1]}</span></td><td><div class="du-ib"><button type="button" data-cust="${esc(c.id)}" title="View">${I.eye}</button><button type="button" data-cust="${esc(c.id)}" title="Edit">${I.pen}</button>${c.role==='admin'?'':`<button type="button" class="red" data-custdel="${esc(c.id)}" title="Delete">${I.trash}</button>`}</div></td></tr>`}).join('')||`<tr><td colspan="7" class="empty">${cust_===null?'Loading customers…':'No customers match.'}</td></tr>`}</tbody></table></div>
  <div class="du-foot"><span>Showing ${show.length} of ${list.length} customers</span>${pager(cpage,pages,'data-cp')}</div>`;
 }
 function customersView(){
  const l=cust_||[],orderN=l.reduce((s,c)=>s+Number(c.orders||0),0),spent=l.reduce((s,c)=>s+Number(c.spent||0),0);
  const govs=[...new Set(l.map(c=>c.governorate).filter(Boolean))].sort();
- return `<section class="du-panel">${head(I.users,'Customers','People who made an account in your store',l.length+' accounts','')}
+ return `<section class="du-panel">${head(I.users,'Customers','All accounts in your store',l.length+' accounts','<button type="button" class="du-btn" id="addCust">+ Add customer</button>')}
  ${custErr?needSql('The customers list is not installed yet ('+custErr+').'):''}
- <div class="du-stats">${stat('Total customers',l.length)}${stat('Active buyers',l.filter(c=>c.orders>0).length)}${stat('VIP members',l.filter(c=>c.status==='vip').length)}${stat('Avg order value',orderN?'EGP '+money(spent/orderN):'—')}</div>
+ <div class="du-stats">${stat('All accounts',l.length)}${stat('Active buyers',l.filter(c=>c.orders>0).length)}${stat('VIP members',l.filter(c=>c.status==='vip').length)}${stat('Avg order value',orderN?'EGP '+money(spent/orderN):'—')}</div>
  <div class="du-filters"><label class="du-search">${I.search}<input id="cq" type="search" placeholder="Search name, email, phone" value="${esc(cq)}"></label><select id="cgov" class="du-select"><option value="">City: All</option>${govs.map(g=>`<option ${g===cgov?'selected':''}>${esc(g)}</option>`).join('')}</select><select id="cstat" class="du-select"><option value="">Status: All</option>${Object.entries(KIND).map(([v,k])=>`<option value="${v}" ${v===cstat?'selected':''}>${k[1]}</option>`).join('')}</select><select id="csort" class="du-select">${[['new','Sort: Newest'],['orders','Sort: Most orders'],['spent','Sort: Most spent'],['name','Sort: Name']].map(x=>`<option value="${x[0]}" ${x[0]===csort?'selected':''}>${x[1]}</option>`).join('')}</select></div>
  <div id="custBody">${custRows()}</div></section>`;
 }
 function custDrawer(id){
- const c=(cust_||[]).find(x=>x.id===id);if(!c)return;const k=KIND[kind(c)];
+ const c=(cust_||[]).find(x=>x.id===id);if(!c)return;const k=KIND[kind(c)],adm=c.role==='admin';
  const mine=orders.filter(o=>o.user_id===c.id).slice(0,5);
  const spot=(Array.isArray(c.addresses)?c.addresses:[]).find(a=>a&&a.def&&a.lat&&a.lng);
- openSheet(`<form class="dm-card side" id="custForm" data-id="${esc(c.id)}"><div class="dm-top"><h3>${esc(cname(c))} <span class="du-tag ${k[0]}">${k[1]}</span></h3><button type="button" class="dm-x" data-dmx>${I.x}</button></div>
- <label class="af"><span>Full name</span><input name="full_name" maxlength="80" value="${esc(c.name||'')}"></label>
- <label class="af"><span>Email (used to sign in, cannot be changed here)</span><input value="${esc(c.email)}" readonly></label>
- <label class="af"><span>Phone</span><input name="phone" maxlength="20" value="${esc(c.phone||'')}"></label>
- <label class="af"><span>City / Address</span><textarea name="address" maxlength="400" rows="2">${esc(addrText(c))}</textarea></label>
+ const row=(label,field)=>`<label class="cf"><span>${label}</span>${field}</label>`;
+ openSheet(`<form class="dm-card side cd" id="custForm" data-id="${esc(c.id)}"><div class="dm-top"><h3>Edit Customer</h3><button type="button" class="dm-x" data-dmx aria-label="Close">${I.x}</button></div>
+ <div class="cd-who">${face(c,cname(c))}<b>${esc(cname(c))}</b><span class="du-tag ${k[0]}">${k[1]}</span></div>
+ ${row('Full Name',`<input name="full_name" maxlength="80" autocomplete="off" value="${esc(c.name||'')}">`)}
+ ${row('Email',`<input value="${esc(c.email)}" readonly title="Used to sign in. It cannot be changed here.">`)}
+ ${row('Phone',`<input name="phone" type="tel" maxlength="20" autocomplete="off" value="${esc(c.phone||'')}">`)}
+ ${row('City / Address',`<input name="address" maxlength="400" autocomplete="off" value="${esc(addrText(c))}">`)}
+ ${adm?'':row('Status',`<select name="status"><option value="">Automatic</option>${['active','vip','inactive'].map(s=>`<option value="${s}" ${c.status===s?'selected':''}>${KIND[s][1]}</option>`).join('')}</select>`)}
  ${spot?`<a class="du-map" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${Number(spot.lat)},${Number(spot.lng)}">Open the customer’s saved location in Google Maps</a>`:''}
- <label class="af"><span>Status</span><select name="status"><option value="">Automatic</option>${['active','vip','inactive'].map(s=>`<option value="${s}" ${c.status===s?'selected':''}>${KIND[s][1]}</option>`).join('')}</select></label>
- <div class="af"><span>Recent orders</span>${mine.map(o=>`<div class="du-order"><b>${esc(dhSerial(o.id))}</b><span>${nice(o.created_at)}</span><span>${money(o.total)} EGP</span><span class="du-tag grey">${esc(o.status||'pending')}</span></div>`).join('')||'<small>No orders yet.</small>'}</div>
- <div class="du-block">${sw('',c.blocked,'<b>Block ordering</b><small>Stops new orders from this account</small>','name="blocked"')}</div>
- <div class="du-danger"><b>Danger zone</b><button type="button" class="du-btn red" data-custdel="${esc(c.id)}">Delete account</button></div>
- <div class="dm-foot"><button type="button" class="du-btn ghost" data-dmx>Cancel</button><button class="du-btn" type="submit">Save changes</button></div></form>`,'side');
+ <div class="cd-box"><h4>Recent Orders</h4>${mine.map(o=>{const st=String(o.status||'pending');return `<div class="cd-order">${esc(String(dhSerial(o.id)).replace(/^#?/,'#'))} · ${new Date(o.created_at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})} · <b>${esc(st.charAt(0).toUpperCase()+st.slice(1))}</b></div>`}).join('')||'<div class="cd-order">No orders yet.</div>'}</div>
+ ${adm?'':`<label class="cd-block"><span><b>Block ordering</b><small>Restricts user from placing new orders</small></span><span class="du-sw"><input type="checkbox" name="blocked" ${c.blocked?'checked':''}><i></i></span></label>
+ <div class="cd-danger"><b>Danger Zone</b><button type="button" data-custdel="${esc(c.id)}">${I.trash} Delete Account</button></div>`}
+ <div class="dm-foot cd-foot"><button type="button" class="du-btn ghost" data-dmx>Cancel</button><button class="du-btn" type="submit">Save Changes</button></div></form>`,'side');
+}
+/* Add customer: a second, separate connection, so the admin stays signed in */
+function addCustomer(){
+ openSheet(`<form class="dm-card" id="addForm" autocomplete="off"><div class="dm-top"><h3>Add Customer</h3><button type="button" class="dm-x" data-dmx aria-label="Close">${I.x}</button></div>
+ <div class="dm-grid"><label class="af"><span>Full name</span><input name="nm" maxlength="80" autocomplete="off" required></label>
+ <label class="af"><span>Phone</span><input name="ph" type="tel" maxlength="20" autocomplete="off" required></label>
+ <label class="af"><span>Email</span><input name="em" type="email" autocomplete="off" required></label>
+ <label class="af"><span>First password (8 or more)</span><input name="pw" type="text" minlength="8" maxlength="60" autocomplete="off" required></label></div>
+ <p class="cd-note">Give the customer this password. Supabase may email them a link to confirm the account before they can sign in.</p>
+ <div class="dm-foot"><button type="button" class="du-btn ghost" data-dmx>Cancel</button><button class="du-btn" type="submit">Create account</button></div></form>`);
+}
+async function createCustomer(f){
+ const get=n=>String(f.elements.namedItem(n).value||'').trim(),nm=get('nm'),ph=get('ph'),em=get('em').toLowerCase(),pw=get('pw');
+ if(nm.length<3)return toast('Enter the full name.',true);if(ph.replace(/\D/g,'').length<8)return toast('Enter a real phone number.',true);
+ if(!/^\S+@\S+\.\S+$/.test(em))return toast('Enter a real email.',true);if(pw.length<8)return toast('The password needs 8 characters or more.',true);
+ const btn=f.querySelector('[type=submit]');btn.disabled=true;const fail=m=>{btn.disabled=false;toast(m,true)};
+ try{
+  const taken=await db.rpc('phone_taken',{p_phone:ph});
+  if(!taken.error&&taken.data===true)return fail('This phone number is already used by another account.');
+  const other=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dh-add-customer'}});
+  const r=await other.auth.signUp({email:em,password:pw,options:{data:{full_name:nm,phone:ph},emailRedirectTo:new URL('customer-login.html?verified=1',location.href).href}});
+  if(r.error)return fail(/PHONE_TAKEN|Database error/i.test(r.error.message)?'This phone number is already used by another account.':'Could not add: '+r.error.message);
+  const u=r.data&&r.data.user;if(!u||(Array.isArray(u.identities)&&!u.identities.length))return fail('This email already has an account.');
+  closeSheet();toast(r.data.session?'Customer added ✓':'Customer added ✓ They must confirm the email.');await loadCustomers();
+ }catch(x){fail('Could not add: '+x.message)}
 }
 async function deleteCustomer(id){
  const c=(cust_||[]).find(x=>x.id===id);if(!c)return;
@@ -345,17 +404,17 @@ function markSeen(){
 drawThreads=function(){
  const box=$('#threads');if(!box)return;const n=threads.filter(unread).length,num=$('#thCount');num.textContent=n;num.hidden=!n;
  const list=threads.filter(t=>!tq||(who(t)+' '+(lastMsgs[t.id]?.body||'')).toLowerCase().includes(tq));
- box.innerHTML=list.map(t=>{const l=lastMsgs[t.id],s=state(t);return `<div class="du-thread ${String(activeThread)===String(t.id)?'active':''}" data-thread="${esc(t.id)}"><span class="du-av">${esc(initials(who(t)))}</span><div><div><b>${esc(who(t))}</b><small>${l?fmtT(l.created_at):''}</small></div><p>${esc(l?(chatFile(l.body)?'📷 Picture':l.body):'No messages yet')}</p><span class="du-tag ${s[0]}">${s[1]}</span>${unread(t)?'<i class="du-dot" title="New message"></i>':''}</div></div>`}).join('')||'<div class="empty">No conversations.</div>';
+ box.innerHTML=list.map(t=>`<div class="du-thread ${String(activeThread)===String(t.id)?'active':''}" data-thread="${esc(t.id)}">${face(custFor(t),who(t))}<b>${esc(who(t))}</b>${unread(t)?'<i class="du-dot" title="New message"></i>':''}</div>`).join('')||'<div class="empty">No conversations.</div>';
 };
 drawHead=function(){
  const h=$('#convHead');if(!h)return;const t=threads.find(x=>String(x.id)===String(activeThread));if(!t){h.innerHTML='';return}
  const last=t.user_id?orders.find(o=>o.user_id===t.user_id):null,s=state(t),open=(t.status||'open')==='open';
- h.innerHTML=`<span class="du-av">${esc(initials(who(t)))}</span><div class="du-t"><b>${esc(who(t))}</b><small>${esc(custFor(t)?.email||t.visitor_email||'Website visitor')} · ${s[1]}</small></div>${last?`<span class="du-tag grey">Order ${esc(dhSerial(last.id))} (${esc(last.status||'pending')})</span>`:''}<div class="du-ib"><button type="button" data-chat="download" title="Download the conversation">${I.down}</button>${open?`<button type="button" data-chat="resolved" title="Mark as resolved">${I.check}</button><button type="button" class="red" data-chat="closed" title="Close the conversation">${I.x}</button>`:`<button type="button" data-chat="open" title="Open again">↺</button>`}</div>`;
+ h.innerHTML=`${face(custFor(t),who(t))}<div class="du-t"><b>${esc(who(t))}</b><small>${esc(custFor(t)?.email||t.visitor_email||'Website visitor')} · ${s[1]}</small></div>${last?`<span class="du-tag grey">Order ${esc(dhSerial(last.id))} (${esc(last.status||'pending')})</span>`:''}<div class="du-ib"><button type="button" data-chat="download" title="Download the conversation">${I.down}</button>${open?`<button type="button" data-chat="resolved" title="Mark as resolved">${I.check}</button><button type="button" class="red" data-chat="closed" title="Close the conversation">${I.x}</button>`:`<button type="button" data-chat="open" title="Open again">↺</button>`}</div>`;
 };
 drawMessages=function(){
  const box=$('#messages');if(!box)return;const t=threads.find(x=>String(x.id)===String(activeThread));
  const start=t&&(t.created_at||messages[0]?.created_at);
- box.innerHTML=(messages.length&&start?`<div class="du-chip">Chat started • ${nice(start)}</div>`:'')+(messages.map(m=>{const st=m.sender==='staff',f=chatFile(m.body);return `<div class="du-m ${st?'staff':'cust'}"><span class="du-av">${st?'D':esc(initials(t?who(t):'?'))}</span><div><div class="du-bub">${f?`<a href="${esc(f)}" target="_blank" rel="noopener"><img src="${esc(f)}" alt="Picture"></a>`:esc(m.body)}</div><small>${st?'Support · ':''}${fmtT(m.created_at)}</small></div></div>`}).join('')||`<div class="empty">${activeThread?'No messages in this conversation.':'Choose a conversation to view messages.'}</div>`);
+ box.innerHTML=(messages.length&&start?`<div class="du-chip">Chat started • ${nice(start)}</div>`:'')+(messages.map(m=>{const st=m.sender==='staff',f=chatFile(m.body);return `<div class="du-m ${st?'staff':'cust'}">${st?'<span class="du-av">D</span>':face(t&&custFor(t),t?who(t):'?')}<div><div class="du-bub">${f?`<a href="${esc(f)}" target="_blank" rel="noopener"><img src="${esc(f)}" alt="Picture"></a>`:esc(m.body)}</div><small>${st?'Support · ':''}${fmtT(m.created_at)}</small></div></div>`}).join('')||`<div class="empty">${activeThread?'No messages in this conversation.':'Choose a conversation to view messages.'}</div>`);
  box.scrollTop=box.scrollHeight;
  markSeen();
 };
@@ -412,6 +471,7 @@ document.addEventListener('click',async e=>{
  else if(d.zone!==undefined)zoneModal(d.zone);
  else if(d.zonedel!==undefined){const z=zones[+d.zonedel];if(!confirm(`Delete the zone “${z.name}”? Its governorates keep their delivery fee.`))return;const next=zones.filter((_,i)=>i!==+d.zonedel);if(await setting('shipping_zones',JSON.stringify(next))){toast('Zone deleted');await loadShip()}}
  else if(d.odetails!==undefined)orderSheet(d.odetails);
+ else if(b.id==='addCust')addCustomer();
  else if(d.cust)custDrawer(d.cust);
  else if(d.custdel)deleteCustomer(d.custdel);
  else if(d.chat)chatAction(d.chat);
@@ -451,9 +511,11 @@ document.addEventListener('submit',async e=>{
   next.forEach(x=>{if(x!==z)x.govs=x.govs.filter(g=>!govs.includes(g))});
   const fees={...govFees};govs.forEach(g=>fees[g]=fee);
   if(await setting('delivery_fees',JSON.stringify(fees))&&await setting('shipping_zones',JSON.stringify(next.filter(x=>x.govs.length)))){govFees=fees;closeSheet();toast('Saved ✓ '+z.name);await loadShip()}
+ }else if(f.id==='addForm'){
+  e.preventDefault();await createCustomer(f);
  }else if(f.id==='custForm'){
   e.preventDefault();const id=f.dataset.id;
-  const r=await db.from('customer_admin').upsert({user_id:id,full_name:txt('full_name')||null,phone:txt('phone')||null,address:txt('address')||null,status:txt('status')||null,blocked:v('blocked').checked,updated_at:new Date().toISOString()},{onConflict:'user_id'}).select();
+  const r=await db.from('customer_admin').upsert({user_id:id,full_name:txt('full_name')||null,phone:txt('phone')||null,address:txt('address')||null,status:v('status')?txt('status')||null:null,blocked:!!v('blocked')&&v('blocked').checked,updated_at:new Date().toISOString()},{onConflict:'user_id'}).select();
   if(r.error||!r.data?.length)return toast('Could not save: '+(r.error?r.error.message:'no permission'),true);
   closeSheet();toast('Customer saved ✓');await loadCustomers();
  }else if(f.id==='replyForm'){
@@ -529,7 +591,14 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .du-threads,.du-conv{background:#060c0b;border:1px solid #1b3532;border-radius:22px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .du-threads{padding:14px;gap:10px}.du-th-head .count[hidden]{display:none!important}.du-th-head{display:flex;align-items:center;gap:8px;font-size:16px}.du-th-head button{margin-left:auto;background:none;border:1px solid #23403c;border-radius:9px;color:#cfe9e4;width:30px;height:30px}.du-threads .du-search input{width:100%}
 .du-th-list{overflow:auto;flex:1;display:grid;gap:6px;align-content:start}
-.du-thread{display:flex;gap:11px;padding:11px;border-radius:14px;cursor:pointer;border:1px solid transparent}.du-thread:hover{background:#0a1716}.du-thread.active{background:#0e2b26;border-color:#2f6a60}.du-thread>div{flex:1;min-width:0;position:relative}.du-thread>div>div{display:flex;justify-content:space-between;gap:8px}.du-thread b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.du-thread small{color:#8ea8a3;flex:none}.du-thread p{margin:3px 0 6px;color:#9db5b0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.du-dot{position:absolute;right:0;bottom:6px;width:9px;height:9px;border-radius:50%;background:#65f2d0}
+.du-thread{display:flex;align-items:center;gap:11px;padding:11px;border-radius:14px;cursor:pointer;border:1px solid transparent}.du-thread:hover{background:#0a1716}.du-thread.active{background:#0e2b26;border-color:#2f6a60}.du-thread>b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.du-dot{width:10px;height:10px;border-radius:50%;background:#65f2d0;box-shadow:0 0 10px 3px #65f2d099;flex:none}
+.du-av{overflow:hidden}.du-av img{width:100%;height:100%;object-fit:cover;display:block}
+.dm-card.cd{gap:14px}.cd .dm-top{margin:0}.cd-who{display:flex;align-items:center;gap:12px;font-size:17px}.cd-who .du-av{width:56px;height:56px;font-size:18px}.cd-who b{min-width:0;overflow-wrap:anywhere}
+.cf{display:grid;grid-template-columns:108px minmax(0,1fr);align-items:center;gap:10px;font-size:13px}.cf>span{color:#9db5b0}.cf input,.cf select{width:100%;min-width:0;background:#060e0d;border:1px solid #23403c;border-radius:11px;color:#eef7f5;padding:10px 12px;outline:0;color-scheme:dark}.cf input:focus,.cf select:focus{border-color:#65f2d0}.cf input[readonly]{opacity:.65}
+.cd-box{border:1px solid #1b3532;border-radius:14px;padding:12px}.cd-box h4{margin:0 0 6px;font-size:13px}.cd-order{font-size:12.5px;color:#b9cdc9;padding:6px 0;border-top:1px solid #12211f}.cd-order b{color:#65f2d0;font-weight:600}
+.cd-block{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #6b5320;background:#1c1505;border-radius:14px;padding:12px;cursor:pointer}.cd-block b{display:block;color:#ffd27a;font-size:13.5px}.cd-block small{color:#c9b183}.cd-block .du-sw{margin:0}.cd-block .du-sw input:checked+i{background:#e0a32e}
+.cd-danger{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border:1px solid #6b262b;background:#1b0809;border-radius:14px;padding:12px;color:#ff9a9a}.cd-danger button{display:inline-flex;align-items:center;gap:7px;background:none;border:1px solid #a83b42;color:#ff9a9a;border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer}.cd-danger svg{width:16px;height:16px}
+.cd-foot{justify-content:space-between}.cd-note{color:#8ea8a3;font-size:12px;margin:12px 0 0}
 .du-conv-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;padding:14px 18px;border-bottom:1px solid #16302c;min-height:68px}.du-conv-head .du-t{flex:1 1 140px}.du-conv-head small{display:block;color:#8ea8a3;word-break:break-all}
 .du-msgs{flex:1;overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px}.du-chip{align-self:center;font-size:11px;color:#8ea8a3;border:1px solid #1b3532;border-radius:99px;padding:4px 12px}
 .du-m{display:flex;gap:10px;max-width:78%;align-items:flex-end}.du-m.cust{align-self:flex-end;flex-direction:row-reverse}.du-m .du-av{width:30px;height:30px;font-size:11px}.du-m small{display:block;margin-top:4px;color:#7f9b96;font-size:10.5px}.du-m.cust small{text-align:right}
@@ -546,6 +615,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .du-line2{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:13px}.du-line2 span{color:#8ea8a3;flex:none}.du-line2 b{font-weight:600;text-align:right;overflow-wrap:anywhere;min-width:0}.du-line2 a,.du-addr a{color:#7ff5da}.du-line2.total{border-top:1px solid #1b3532;margin-top:6px;padding-top:9px;font-size:15px}
 .du-addr{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 .du-item{display:flex;align-items:center;gap:11px;padding:7px 0;font-size:13px}.du-item .pthumb{width:44px;height:44px;border-radius:10px;flex:none;margin:0}.du-item>span:nth-child(2){flex:1;min-width:0}.du-item b,.du-item small{display:block}.du-item small{color:#8ea8a3}
+select.du-brand{width:100%;background-color:#060e0d;color:#eef7f5;color-scheme:dark}select.du-brand:disabled{opacity:.6}
+input[name=brand][hidden]{display:none!important}select.du-brand+input[name=brand]{margin-top:8px}
 @media(max-width:1180px){.du-qgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){
  .shell{grid-template-columns:minmax(0,1fr)!important}

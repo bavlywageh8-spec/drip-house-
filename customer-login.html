@@ -137,6 +137,7 @@ html.card-ui .wave{display:block;position:absolute;left:0;right:0;bottom:0;width
       <form class="view" id="fUp" novalidate hidden autocomplete="on">
         <div><h2 id="upH"></h2><p class="sub" id="upP"></p></div>
         <label class="fld"><span id="lName"></span><span class="in"><input id="upName" name="name" autocomplete="name" maxlength="80" required></span></label>
+        <label class="fld"><span id="lPhone"></span><span class="in"><input id="upPhone" name="phone" type="tel" inputmode="tel" autocomplete="off" dir="ltr" maxlength="20" required></span></label>
         <label class="fld"><span id="lEmail2"></span><span class="in"><input id="upEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></span></label>
         <div class="two"><label class="fld"><span id="lPass2"></span><span class="in pw"><input id="upPass" name="password" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" data-eye="upPass" aria-pressed="false"><svg class="ic ic-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic ic-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><i class="meter" aria-hidden="true"><b id="meter"></b></i></span></label>
         <label class="fld"><span id="lConf"></span><span class="in pw"><input id="upConf" name="confirm" type="password" autocomplete="new-password" required><button type="button" class="eye" data-eye="upConf" aria-pressed="false"><svg class="ic ic-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="ic ic-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></span></label></div>
@@ -178,13 +179,13 @@ const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const L={en:{
  eyebrow:'YOUR DRIPHOUSE JOURNEY STARTS HERE',heroH:'Elevate Your Drip! ✨',heroP:"Join Egypt's biggest vape community! Unlock exclusive drops, member rewards, and fast shipping on your favorites.",chip:'5% welcome discount on your first order',
  tabIn:'Log in',tabUp:'Sign up',loginH:'Welcome back, Legend! 👋',loginP:'Sign in to unlock exclusive member deals & fresh arrivals!',lEmail:'Email address',lPass:'Password',lRem:'Remember me',forgot:'Forgot password?',bIn:'Sign In & Explore ⚡',newHere:'New here?',toUp:'Create account',
- upH:'Your new favorite place starts here ✨',upP:"Let's get you set up.",retH:'Good to see you again 👋',retP:'Sign in to unlock your world 🔓',lName:'Full name',lPass2:'Password',lConf:'Confirm password',pwHint:'At least 8 characters, with letters and numbers.',bUp:'Create account',haveAcc:'Already a member?',toIn:'Log in',
+ upH:'Your new favorite place starts here ✨',upP:"Let's get you set up.",retH:'Good to see you again 👋',retP:'Sign in to unlock your world 🔓',lName:'Full name',lPhone:'Phone number',lPass2:'Password',lConf:'Confirm password',pwHint:'At least 8 characters, with letters and numbers.',bUp:'Create account',haveAcc:'Already a member?',toIn:'Log in',
  fgH:'Reset your password',fgP:"Enter your email and we'll send you a reset link.",bFg:'Send reset link',back:'Back to log in',
  rsH:'Choose a new password',rsP:'Pick a strong password you have not used before.',lNew:'New password',bRs:'Save new password',
  inH:"You're signed in",inP:'Signed in as {e}.',goOn:'Continue',out:'Sign out',closeA:'Close',robotAlt:'The DRIPHOUSE vape-pod mascot',show:'Show password',hide:'Hide password',
  cart:'Your cart is saved ({n} items). Sign in to continue to checkout.',
  bub:{greet:'Hey! مرحباً 👋',register:"Let's get you started!",loading:'Just a second...',helpful:"Don't worry, I'll help you!",error:"Oops! That's not right. Try again!",password:"I'm not looking!",successIn:"You're in! Welcome back!",successUp:'Welcome aboard! Check your email to verify.',successRs:'All set! Password updated.',mailSent:'Check your inbox!'},
- e:{email:'Enter a valid email address.',pass:'Enter your password.',name:'Enter your full name (at least 3 letters).',weak:'Use at least 8 characters with letters and numbers.',match:'The two passwords do not match.',
+ e:{phone:'Enter your mobile number (11 digits, like 01xxxxxxxxx).',taken:'This phone number already has an account. Log in with that account.',email:'Enter a valid email address.',pass:'Enter your password.',name:'Enter your full name (at least 3 letters).',weak:'Use at least 8 characters with letters and numbers.',match:'The two passwords do not match.',
   creds:'Incorrect email or password. Please try again.',unconf:'Please verify your email first. We can send the link again.',resend:'Resend verification email',dup:'This email is already registered. Try logging in, or reset your password.',
   rate:'Too many attempts. Please wait a minute and try again.',net:'Network problem. Check your connection and try again.',generic:'Something went wrong. Please try again.',weakSrv:'That password is too weak or was found in a data breach. Choose a stronger one.'},
  toast:{guest:'First sign-in: 5% off 🎁',ready:'Your 5% welcome discount is ready. You will find it in your profile.',signup:'Verify your email and your 5% welcome discount will appear in your profile.'},
@@ -192,13 +193,13 @@ const L={en:{
 },ar:{
  eyebrow:'رحلتك مع DRIPHOUSE تبدأ من هنا',heroH:'ارفع مستوى الدريب! ✨',heroP:'انضم لأكبر مجتمع فيب في مصر! اكتشف عروضاً حصرية ومكافآت للأعضاء وشحناً سريعاً لمنتجاتك المفضلة.',chip:'خصم ترحيب 5% على أول طلب',
  tabIn:'تسجيل الدخول',tabUp:'حساب جديد',loginH:'نورتنا يا بطل! 👋',loginP:'سجّل دخولك لتستفيد من عروض الأعضاء الحصرية وأحدث المنتجات!',lEmail:'البريد الإلكتروني',lPass:'كلمة المرور',lRem:'تذكرني',forgot:'نسيت كلمة المرور؟',bIn:'دخول واستكشاف ⚡',newHere:'جديد هنا؟',toUp:'إنشاء حساب',
- upH:'مكانك المفضل الجديد يبدأ من هنا ✨',upP:'دعنا نجهز حسابك.',retH:'يسعدنا رؤيتك مجدداً 👋',retP:'سجل الدخول لتفتح عالمك الخاص 🔓',lName:'الاسم بالكامل',lPass2:'كلمة المرور',lConf:'تأكيد كلمة المرور',pwHint:'8 أحرف على الأقل بحروف وأرقام.',bUp:'إنشاء الحساب',haveAcc:'عضو بالفعل؟',toIn:'تسجيل الدخول',
+ upH:'مكانك المفضل الجديد يبدأ من هنا ✨',upP:'دعنا نجهز حسابك.',retH:'يسعدنا رؤيتك مجدداً 👋',retP:'سجل الدخول لتفتح عالمك الخاص 🔓',lName:'الاسم بالكامل',lPhone:'رقم الموبايل',lPass2:'كلمة المرور',lConf:'تأكيد كلمة المرور',pwHint:'8 أحرف على الأقل بحروف وأرقام.',bUp:'إنشاء الحساب',haveAcc:'عضو بالفعل؟',toIn:'تسجيل الدخول',
  fgH:'استعادة كلمة المرور',fgP:'اكتب بريدك الإلكتروني وهنبعتلك رابط إعادة التعيين.',bFg:'إرسال الرابط',back:'الرجوع لتسجيل الدخول',
  rsH:'اختر كلمة مرور جديدة',rsP:'اختر كلمة مرور قوية لم تستخدمها من قبل.',lNew:'كلمة المرور الجديدة',bRs:'حفظ كلمة المرور',
  inH:'أنت مسجّل دخولك',inP:'مسجّل بالبريد {e}.',goOn:'متابعة',out:'تسجيل الخروج',closeA:'إغلاق',robotAlt:'تميمة DRIPHOUSE',show:'إظهار كلمة المرور',hide:'إخفاء كلمة المرور',
  cart:'سلتك محفوظة ({n} منتجات). سجّل دخولك لإكمال الطلب.',
  bub:{greet:'Hey! مرحباً 👋',register:'يلا نعملك حساب!',loading:'ثانية واحدة...',helpful:'متقلقش، هساعدك!',error:'أوبس! البيانات مش صحيحة، جرب تاني!',password:'أنا مش باصص!',successIn:'نورتنا! سعيد برجوعك!',successUp:'أهلاً بيك! شوف إيميلك لتفعيل الحساب.',successRs:'تمام! اتغيرت كلمة المرور.',mailSent:'شوف الإيميل!'},
- e:{email:'اكتب بريداً إلكترونياً صحيحاً.',pass:'اكتب كلمة المرور.',name:'اكتب اسمك بالكامل (3 أحرف على الأقل).',weak:'استخدم 8 أحرف على الأقل بحروف وأرقام.',match:'كلمتا المرور غير متطابقتين.',
+ e:{phone:'اكتب رقم موبايلك (11 رقم، مثل 01xxxxxxxxx).',taken:'رقم الموبايل ده له حساب بالفعل. سجّل الدخول بالحساب ده.',email:'اكتب بريداً إلكترونياً صحيحاً.',pass:'اكتب كلمة المرور.',name:'اكتب اسمك بالكامل (3 أحرف على الأقل).',weak:'استخدم 8 أحرف على الأقل بحروف وأرقام.',match:'كلمتا المرور غير متطابقتين.',
   creds:'البريد أو كلمة المرور غير صحيحة. حاول مرة أخرى.',unconf:'فعّل بريدك الإلكتروني أولاً. نقدر نبعت الرابط تاني.',resend:'إعادة إرسال رسالة التفعيل',dup:'هذا البريد مسجّل بالفعل. جرّب تسجيل الدخول أو استعد كلمة المرور.',
   rate:'محاولات كثيرة. انتظر دقيقة وحاول تاني.',net:'مشكلة في الاتصال. تأكد من الإنترنت وحاول تاني.',generic:'حصل خطأ ما. حاول مرة أخرى.',weakSrv:'كلمة المرور ضعيفة أو مسرّبة سابقاً. اختر كلمة أقوى.'},
  toast:{guest:'لأول مرة تسجيل دخول: خصم 5% 🎁',ready:'خصم الترحيب 5% جاهز. هتلاقيه في حسابك.',signup:'فعّل بريدك وهيظهر لك خصم الترحيب 5% في حسابك.'},
@@ -325,17 +326,20 @@ function go(ms){setTimeout(()=>{(window.top||window).location.href=NEXT},REDUCED
 const FIRST_VISIT=(()=>{try{return !isReturning()&&!localStorage.getItem('dh_welcome_seen')}catch(e){return false}})();
 async function welcomeOnce(user){
   if(!user||(user.user_metadata||{}).welcome_seen)return;
-  const w=await claimWelcome();if(!w||!w.eligible)return;
+  const w=await claimWelcome();if(!w||!w.eligible)return false;
   showToast(t('toast.ready'),6000);
   try{await Promise.race([db.auth.updateUser({data:{welcome_seen:true}}),new Promise(r=>setTimeout(r,1500))])}catch(e){}
+  return true;
 }
+/* open the account quickly; stay a little longer only when the 5% message is on screen */
+async function enter(user,pose){robot.success(pose);const shown=await Promise.race([welcomeOnce(user),new Promise(r=>setTimeout(r,1600,false))]);go(shown?1500:600)}
 /* returning customer = has signed in on this browser before (even if they logged out since) */
 function isReturning(){try{return !!(localStorage.getItem('dh_seen_login')||localStorage.getItem('dh_email')||localStorage.getItem('dh_remember'))}catch(e){return false}}
 function paint(){
   document.documentElement.lang=lang;document.documentElement.dir='ltr';   // layout is identical in both languages; only the words change
   const set=(id,k)=>{const el=$('#'+id);if(el)el.textContent=t(k)};
   [['eyebrow','eyebrow'],['heroH','heroH'],['heroP','heroP'],['chip','chip'],['tabIn','tabIn'],['tabUp','tabUp'],['loginH',isReturning()?'retH':'loginH'],['loginP',isReturning()?'retP':'loginP'],['lEmail','lEmail'],['lPass','lPass'],['lRem','lRem'],['forgotBtn','forgot'],['bInT','bIn'],['newHere','newHere'],['toUp','toUp'],
-   ['upH','upH'],['upP','upP'],['lName','lName'],['lEmail2','lEmail'],['lPass2','lPass2'],['lConf','lConf'],['pwHint','pwHint'],['bUpT','bUp'],['haveAcc','haveAcc'],['toIn','toIn'],['fgH','fgH'],['fgP','fgP'],['lEmail3','lEmail'],['bFgT','bFg'],['fgBack','back'],
+   ['upH','upH'],['upP','upP'],['lName','lName'],['lPhone','lPhone'],['lEmail2','lEmail'],['lPass2','lPass2'],['lConf','lConf'],['pwHint','pwHint'],['bUpT','bUp'],['haveAcc','haveAcc'],['toIn','toIn'],['fgH','fgH'],['fgP','fgP'],['lEmail3','lEmail'],['bFgT','bFg'],['fgBack','back'],
    ['rsH','rsH'],['rsP','rsP'],['lNew','lNew'],['lConf2','lConf'],['bRsT','bRs'],['goOn','goOn'],['outBtn','out']].forEach(a=>set(...a));
   $('#langBtn').textContent=lang==='ar'?'EN':'العربية';$('#closeBtn').setAttribute('aria-label',t('closeA'));robotEl.setAttribute('aria-label',t('robotAlt'));
   $$('[data-eye]').forEach(b=>b.setAttribute('aria-label',t($('#'+b.dataset.eye).type==='password'?'show':'hide')));
@@ -372,23 +376,29 @@ views.in.onsubmit=async e=>{e.preventDefault();clearMsgs();const em=normEmail($(
   setBusy($('#bIn'),false);robot.loading(false);
   if(r.error){const k=friendly(r.error);msg(el,t('e.'+k),'bad');if(k==='unconf'){const b=document.createElement('button');b.type='button';b.className='lnk';b.textContent=' '+t('e.resend');b.onclick=()=>resend(em,el);el.appendChild(b)}
     if(k==='creds'){fieldErr($('#inPass'))}robot.error(true);return}
-  await welcomeOnce(r.data.user);robot.success('successIn');go(2800)};
+  await enter(r.data.user,'successIn')};
 async function resend(em,el){try{await db.auth.resend({type:'signup',email:em,options:{emailRedirectTo:location.origin+location.pathname+'?verified=1&next='+encodeURIComponent(NEXT)}});msg(el,t('m.resent'),'ok');robot.error(false)}catch(x){msg(el,t('e.generic'),'bad')}}
+
+/* one account per phone number (the database enforces it after update_31dec.sql) */
+async function phoneTaken(p){try{const r=await db.rpc('phone_taken',{p_phone:p});return r.data===true}catch(e){return false}}
 
 /* REGISTER */
 views.up.onsubmit=async e=>{e.preventDefault();clearMsgs();const nm=$('#upName').value.trim().replace(/\s+/g,' '),em=normEmail($('#upEmail').value),pw=$('#upPass').value,cf=$('#upConf').value,el=$('#mUp');
   if(nm.length<3)return fail(el,'name',$('#upName'));
+  const ph=$('#upPhone').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').replace(/^(00)?20(?=1\d{9}$)/,'0');
+  if(!/^01\d{9}$/.test(ph))return fail(el,'phone',$('#upPhone'));
   if(!validEmail(em))return fail(el,'email',$('#upEmail'));
   if(!strong(pw))return fail(el,'weak',$('#upPass'));
   if(pw!==cf)return fail(el,'match',$('#upConf'));
   localStorage.removeItem('dh_tmp_session');sessionStorage.setItem('dh_alive','1');
   setBusy($('#bUp'),true);robot.loading(true);
-  let r;try{r=await db.auth.signUp({email:em,password:pw,options:{data:{full_name:nm},emailRedirectTo:location.origin+location.pathname+'?verified=1&next='+encodeURIComponent(NEXT)}})}catch(x){r={error:{message:'network'}}}
+  if(await phoneTaken(ph)){setBusy($('#bUp'),false);robot.loading(false);return fail(el,'taken',$('#upPhone'))}
+  let r;try{r=await db.auth.signUp({email:em,password:pw,options:{data:{full_name:nm,phone:ph},emailRedirectTo:location.origin+location.pathname+'?verified=1&next='+encodeURIComponent(NEXT)}})}catch(x){r={error:{message:'network'}}}
   setBusy($('#bUp'),false);robot.loading(false);
-  if(r.error){const k=friendly(r.error);msg(el,t('e.'+k),'bad');robot.error(true);return}
+  if(r.error){if(await phoneTaken(ph))return fail(el,'taken',$('#upPhone'));const k=friendly(r.error);msg(el,t('e.'+k),'bad');robot.error(true);return}
   const u=r.data&&r.data.user;
   if(u&&Array.isArray(u.identities)&&u.identities.length===0){msg(el,t('e.dup'),'bad');fieldErr($('#upEmail'));robot.error(true);return}   // Supabase hides duplicates behind an empty identities list
-  if(r.data.session){localStorage.setItem('dh_remember','1');localStorage.setItem('dh_seen_login','1');await welcomeOnce(r.data.session.user);robot.success('successUp');go(2800);return}
+  if(r.data.session){localStorage.setItem('dh_remember','1');localStorage.setItem('dh_seen_login','1');await enter(r.data.session.user,'successUp');return}
   msg(el,fmt(t('m.verify'),{e:em}),'ok');showToast(t('toast.signup'),9000);robot.success('successUp');$('#upPass').value=$('#upConf').value=''};
 
 /* FORGOT */
@@ -413,7 +423,7 @@ $('#outBtn').onclick=async()=>{setBusy($('#outBtn'),true);try{await db.auth.sign
 /* ---------------- boot ---------------- */
 db.auth.onAuthStateChange((evt)=>{if(evt==='PASSWORD_RECOVERY'){$('#vIn').hidden=true;$('#vAuth').hidden=false;show('rs')}});
 (async function boot(){
-  paint();robot.greet();{const e=localStorage.getItem('dh_email');if(e)$('#inEmail').value=e;$('#remember').checked=localStorage.getItem('dh_remember')!=='0'}
+  paint();robot.greet();{$('#remember').checked=localStorage.getItem('dh_remember')!=='0'}
   const qs=new URLSearchParams(location.search),hash=location.hash||'';
   if(/type=recovery/.test(hash)){$('#vAuth').hidden=false;show('rs');return}
   let s=null;try{s=(await db.auth.getSession()).data.session}catch(x){}
@@ -424,4 +434,4 @@ db.auth.onAuthStateChange((evt)=>{if(evt==='PASSWORD_RECOVERY'){$('#vIn').hidden
   views.in.hidden=false;if(FIRST_VISIT)setTimeout(()=>{if(!F.success){showToast(t('toast.guest'),7000);try{localStorage.setItem('dh_welcome_seen','1')}catch(e){}}},1300);
 })();
 })();
-</script><script src="avatars.js"></script><script src="login-phone.js"></script><script src="activity.js"></script><script src="appbar.js"></script></body></html>
+</script><script src="avatars.js"></script><script src="login-phone.js"></script><script src="activity.js"></script><script src="appbar.js"></script><script src="hover.js"></script></body></html>
