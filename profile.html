@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https://nominatim.openstreetmap.org https://lmjiujxxzgctlstfbupg.supabase.co wss://lmjiujxxzgctlstfbupg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https://nominatim.openstreetmap.org https://lmjiujxxzgctlstfbupg.supabase.co wss://lmjiujxxzgctlstfbupg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'"><script src="arlayout.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>DRIPHOUSE — My account</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--m:#68f2d2;--m2:#35d9b4;--line:#1d3937;--mut:#91a6a2;--card:#0a1211;--card2:#0e1918;--red:#ff7b70;--amber:#ffc857;--blue:#7cc8ff;--green:#3fd68f}
@@ -252,7 +252,9 @@ const GROUPS=[['Main / Activity','النشاط الرئيسي',[['notifications'
  ['Session','الجلسة',[['logout','out','Log out','تسجيل الخروج']]]];
 const VIEWS=['home','notifications','orders','favorites','profile','payment','addresses','legal','security'];
 const TITLE=v=>{for(const g of GROUPS)for(const i of g[2])if(i[0]===v)return L(i[2],i[3]);return L('My account','حسابي')};
-const unreadCount=()=>unotifs.filter(n=>!n.read_at).length+anns.filter(a=>!annRead.has(a.id)).length+offers.filter(o=>!seenIds().includes(String(o.id))).length+(welcome&&welcome.s==='ready'?1:0);
+const unreadCount=()=>unotifs.filter(n=>!n.read_at).length+anns.filter(a=>!annRead.has(a.id)).length+offers.filter(o=>!seenIds().includes(String(o.id))).length+(welcomeNew()?1:0);
+/* the welcome gift counts as new only until you have seen it */
+const welcomeNew=()=>!!(welcome&&welcome.s==='ready'&&user&&!localStorage.getItem('dh_wseen_'+user.id));
 const seenIds=()=>{try{return JSON.parse(localStorage.getItem('dh_seen_offers')||'[]').map(String)}catch{return[]}};
 function go(v,push){
   if(!VIEWS.includes(v))v=isMobile()?'home':'orders';
@@ -297,11 +299,12 @@ function notifList(){
   return out.sort((a,b)=>b.t-a.t);
 }
 function drawNotifs(){
-  const w=welcome?(()=>{const n=welcome.order?esc(dhSerial(welcome.order)):'';const body=welcome.s==='ready'?t('wReady'):welcome.s==='reserved'?t('wReserved').replace('{n}',n):t('wUsed').replace('{n}',n);return `<div class="nc ${welcome.s==='ready'?'un':''}" id="welcomeAlert" data-state="${welcome.s}"><div class="nic">${ic('gift')}</div><div><b>${t('wTitle')}<span class="tagp">${t('wBadge')}</span></b><p>${body}</p>${welcome.s==='ready'?`<p style="margin-top:8px"><a class="btn sm" href="index.html#shop">${t('wShop')}</a></p>`:''}</div></div>`})():'';
+  const w=welcome?(()=>{const n=welcome.order?esc(dhSerial(welcome.order)):'';const body=welcome.s==='ready'?t('wReady'):welcome.s==='reserved'?t('wReserved').replace('{n}',n):t('wUsed').replace('{n}',n);return `<div class="nc ${welcomeNew()?'un':''}" id="welcomeAlert" data-state="${welcome.s}"><div class="nic">${ic('gift')}</div><div><b>${t('wTitle')}<span class="tagp">${t('wBadge')}</span></b><p>${body}</p>${welcome.s==='ready'?`<p style="margin-top:8px"><a class="btn sm" href="index.html#shop">${t('wShop')}</a></p>`:''}</div></div>`})():'';
   notifLayout(w);
 }
 async function markRead(){
   const ids=unotifs.filter(n=>!n.read_at).map(n=>n.id),aids=anns.filter(a=>!annRead.has(a.id)).map(a=>a.id);
+  try{if(welcome&&user)localStorage.setItem('dh_wseen_'+user.id,'1')}catch(e){}
   try{localStorage.setItem('dh_seen_offers',JSON.stringify(offers.map(o=>String(o.id))))}catch(e){}
   if(ids.length||aids.length){try{await db.rpc('mark_notifications_read',{p_user_ids:ids.length?ids:null,p_announcement_ids:aids.length?aids:null});unotifs.forEach(n=>{if(!n.read_at)n.read_at=new Date().toISOString()});aids.forEach(i=>annRead.add(i))}catch(e){}}
   drawNav();drawHome();drawBar();
