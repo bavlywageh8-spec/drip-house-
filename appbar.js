@@ -38,6 +38,7 @@ const CSS=`
 .dh-bell svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .dh-badge{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#68f2d2;color:#06221b;font:800 11px/18px "DM Sans",sans-serif;text-align:center;font-style:normal}
 .dh-badge[hidden]{display:none}
+.dh-badge{animation:dhglow 1.4s ease-in-out infinite}@keyframes dhglow{0%,100%{box-shadow:0 0 4px 1px #68f2d2aa}50%{box-shadow:0 0 12px 5px #68f2d2}}
 @media(min-width:821px){
  html body header .nav{display:flex!important;flex-wrap:wrap;align-items:center!important;gap:14px!important;position:relative}
  html body header .nav .brand{order:1}
@@ -165,7 +166,7 @@ async function openNotes(){
   document.body.appendChild(p);{const r=badges[0]&&badges[0].parentNode.getBoundingClientRect();if(r)p.style.top=Math.max(8,Math.round(r.bottom)+8)+'px'}p.querySelector('.npx').onclick=closeNotes;
   p.addEventListener('click',e=>{e.stopPropagation();const k=e.target.closest('[data-copy]');if(k){try{navigator.clipboard.writeText(k.dataset.copy)}catch(x){}k.textContent=L('Copied','تم النسخ')}});
   try{
-    const [u,a,r]=await Promise.all([c.from('user_notifications').select('*').order('created_at',{ascending:false}).limit(40),c.from('announcements').select('*').order('created_at',{ascending:false}).limit(20),c.from('announcement_reads').select('announcement_id')]);
+    const [u,a,r]=await Promise.all([c.from('user_notifications').select('*').order('created_at',{ascending:false}).limit(60),c.from('announcements').select('*').order('created_at',{ascending:false}).limit(30),c.from('announcement_reads').select('announcement_id')]);
     if(panel!==p)return;
     const read=new Set((r.data||[]).map(x=>x.announcement_id)),list=[];
     (u.data||[]).forEach(n=>{const m=MSG[n.kind];if(m)list.push({t:n.created_at,un:!n.read_at,h:`<b>${esc(L(...m[0]))}</b><p>${esc(L(...m[1]).replace('{n}',serial(n.order_id)))}</p>`})});
@@ -176,16 +177,18 @@ async function openNotes(){
     const ids=(u.data||[]).filter(n=>!n.read_at).map(n=>n.id),aids=(a.data||[]).filter(x=>!read.has(x.id)).map(x=>x.id);
     if(ids.length||aids.length){const m=await c.rpc('mark_notifications_read',{p_user_ids:ids.length?ids:null,p_announcement_ids:aids.length?aids:null});if(m.error)return}
     badges.forEach(e=>setBadge(e,0));
+    setTimeout(()=>p.querySelectorAll('.npi.un').forEach(e=>e.classList.remove('un')),2500);
   }catch(e){if(panel===p)p.querySelector('.npl').innerHTML=`<div class="none">${L('Could not load. Try again.','تعذّر التحميل. حاول تاني.')}</div>`}
 }
 document.addEventListener('click',e=>{if(panel&&!panel.contains(e.target))closeNotes()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNotes()});
 /* coming back to the page (Back button) refreshes the number */
 addEventListener('pageshow',e=>{if(e.persisted)loadCount()});
+setInterval(()=>{if(!document.hidden&&!panel)loadCount()},30000);
 async function loadCount(){
   const c=sb();if(!c||!badges.length)return;
   try{const s=(await c.auth.getSession()).data.session;if(!s)return;
-    const [u,a,r]=await Promise.all([c.from('user_notifications').select('read_at').limit(60),c.from('announcements').select('id').limit(30),c.from('announcement_reads').select('announcement_id')]);
+    const [u,a,r]=await Promise.all([c.from('user_notifications').select('read_at').order('created_at',{ascending:false}).limit(60),c.from('announcements').select('id').order('created_at',{ascending:false}).limit(30),c.from('announcement_reads').select('announcement_id')]);
     const read=new Set((r.data||[]).map(x=>x.announcement_id));
     const n=(u.data||[]).filter(x=>!x.read_at).length+(a.data||[]).filter(x=>!read.has(x.id)).length;
     badges.forEach(e=>setBadge(e,n))}catch(e){}

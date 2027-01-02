@@ -114,6 +114,7 @@ textarea{padding:12px 14px;min-height:84px;resize:vertical}input:focus,select:fo
 @media(max-width:520px){.hq .ths .th:nth-child(3){display:none}.h2c{gap:10px}}
 .bbar{display:none!important}
 @media(max-width:820px){body{padding-bottom:0!important}}
+.bdg{animation:dhglow 1.4s ease-in-out infinite}@keyframes dhglow{0%,100%{box-shadow:0 0 4px 1px #68f2d299}50%{box-shadow:0 0 12px 4px #68f2d2}}
 </style><style>a,button,input,select,textarea,label,summary,[role=button]{touch-action:manipulation}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 <style>
 .psub{color:var(--mut);margin:-6px 0 16px}.pcol{display:flex;flex-direction:column}.pcol .box h2{display:flex;align-items:center;gap:10px}.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}.pgrid.three{grid-template-columns:repeat(3,1fr)}
@@ -313,7 +314,18 @@ async function markRead(){
   try{localStorage.setItem('dh_seen_offers',JSON.stringify(offers.map(o=>String(o.id))))}catch(e){}
   if(ids.length||aids.length){try{await db.rpc('mark_notifications_read',{p_user_ids:ids.length?ids:null,p_announcement_ids:aids.length?aids:null});unotifs.forEach(n=>{if(!n.read_at)n.read_at=new Date().toISOString()});aids.forEach(i=>annRead.add(i))}catch(e){}}
   drawNav();drawHome();drawBar();
+  clearTimeout(markRead.t);markRead.t=setTimeout(drawNotifs,2500);
 }
+/* new messages show up (with the glow) without reloading the page */
+setInterval(async()=>{
+  if(!user||document.hidden)return;
+  try{const [u,a]=await Promise.all([db.from('user_notifications').select('*').order('created_at',{ascending:false}).limit(60),db.from('announcements').select('*').order('created_at',{ascending:false}).limit(30)]);
+    if(u.error||a.error)return;
+    const key=()=>unotifs.map(n=>n.id+':'+n.created_at).join()+'|'+anns.map(x=>x.id).join(),before=key();
+    unotifs=u.data||[];anns=a.data||[];if(key()===before)return;
+    drawNav();drawHome();drawBar();drawNotifs();if(view==='notifications')markRead();
+  }catch(e){}
+},30000);
 
 /* ---------- orders ---------- */
 function orderCard(o){
@@ -517,8 +529,8 @@ addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(user&&VIEWS
     const m=user.user_metadata||{};
     fillProfile();
     $('#gov').innerHTML='<option value=""></option>'+GOVS.map(g=>`<option>${g}</option>`).join('');const a=m.address||{};dhCity($('#gov'),$('#city'));addrFill(addrBook().findIndex(x=>x.def));addrList();
-    const h=location.hash.slice(1);
-    view=VIEWS.includes(h)&&(h!=='home'||isMobile())?h:isMobile()?'home':'profile';
+    const h=location.hash.slice(1),wantOrder=h.startsWith('order-')?decodeURIComponent(h.slice(6)):'';
+    view=wantOrder?'orders':VIEWS.includes(h)&&(h!=='home'||isMobile())?h:isMobile()?'home':'profile';
     render();
     const wait=`<div class="empty"><p>${L('Loading...','جارٍ التحميل...')}</p></div>`;
     ['#notifs','#orders','#wish'].forEach(q=>{const el=$(q);if(el)el.innerHTML=wait});
@@ -542,6 +554,7 @@ addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(user&&VIEWS
     else if(st.data&&st.data.eligible)welcome={s:'ready',order:''};
     drawStatic();drawNav();drawHome();drawBar();drawNotifs();drawOrders();drawFav();
     if(o.error)say(t('err'));
+    if(wantOrder){go('orders',false);const d=orders.some(x=>String(x.id)===wantOrder)&&detailHTML(wantOrder);if(d)openModal(d)}
     if(!h&&!isMobile()&&view==='profile'&&unreadCount()&&document.activeElement===document.body)go('notifications',false);
     else if(view==='notifications')markRead();
   }catch(e){say(t('err'));console.error(e)}

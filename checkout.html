@@ -147,11 +147,23 @@ html[data-theme=dark] .thw em{background:var(--acc);color:var(--onacc)}
  .adddisc{background:var(--panel);border-color:var(--line);color:var(--tx)}.mtotal{color:var(--tx)}.mtotal strong{color:var(--tx)}.mtotal small{color:var(--mut)}
  #addr .two{grid-template-columns:1fr 1fr}.three{grid-template-columns:1fr 1fr}.three>label:last-child{grid-column:1/-1}
 }
+.tsw{direction:ltr;position:relative;flex:none;width:76px;height:36px;padding:0;border:2px solid #fff;border-radius:99px;background:linear-gradient(110deg,#3a9fe8,#7fd0f7);box-shadow:0 2px 8px #0003,inset 0 2px 6px #0003;cursor:pointer;transition:background-color .5s,border-color .5s}
+.tsw .sky,.tsw .night{position:absolute;inset:0;border-radius:99px;overflow:hidden;transition:opacity .6s}.tsw .night{background:linear-gradient(110deg,#23252d,#3a3d47);opacity:0}
+.tsw .sky svg,.tsw .night svg{position:absolute;inset:0;width:100%;height:100%}
+.tsw .knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;transition:transform .9s cubic-bezier(.65,0,.25,1.2);z-index:1}
+.tsw .knob i{position:absolute;inset:0;border-radius:50%;transition:opacity .45s .35s,transform .9s}
+.tsw .sun{background:radial-gradient(circle at 35% 32%,#ffe96b,#f7c600 70%);box-shadow:0 0 0 4px #ffffff40,0 2px 5px #0005}
+.tsw .moon{background:radial-gradient(circle at 70% 35%,#8d9097 0 3px,transparent 3.5px),radial-gradient(circle at 36% 62%,#8d9097 0 4px,transparent 4.5px),radial-gradient(circle at 66% 75%,#8d9097 0 2px,transparent 2.5px),radial-gradient(circle at 35% 32%,#f1f2f4,#bfc2c8 75%);box-shadow:0 0 0 4px #ffffff1c,0 2px 5px #0007;opacity:0;transform:rotate(-120deg)}
+.tsw canvas{position:absolute;left:-12px;top:-12px;width:96px;height:56px;pointer-events:none;z-index:2}
+html[data-theme=dark] .tsw{border-color:#5b5f6a}html[data-theme=dark] .tsw .night{opacity:1}html[data-theme=dark] .tsw .knob{transform:translateX(40px)}
+html[data-theme=dark] .tsw .sun{opacity:0;transform:rotate(120deg)}html[data-theme=dark] .tsw .moon{opacity:1;transform:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce){.tsw *{transition:none!important}}
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem('dh_co_theme')==='dark'?'dark':'light'}catch(e){}</script><script src="session-guard.js"></script><style>a,button,input,select,textarea,label,summary,[role=button]{touch-action:manipulation}@media (pointer:coarse){input,select,textarea{font-size:16px!important}}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 <style>.shipwait{display:inline-block;width:46px;height:13px;border-radius:99px;background:currentColor;opacity:.18;vertical-align:-1px}
 .fl.phone input{padding-inline-start:46px!important;padding-inline-end:92px!important}.fl.phone .f>span:not(.cty){inset-inline-start:46px!important}[dir=rtl] .fl.phone input{padding-left:104px!important;padding-right:46px!important;text-align:right}.fl.phone .pic{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;opacity:.7;pointer-events:none}
 .fl.phone .f>.cty{position:absolute!important;inset-inline-start:auto!important;inset-inline-end:12px!important;left:auto;top:50%!important;bottom:auto;width:auto;transform:translateY(-50%)!important;display:flex;align-items:center;gap:7px;pointer-events:none}.fl.phone .cty svg{position:static;width:30px;height:20px;border-radius:2px;box-shadow:0 0 0 1px #0002}.fl.phone .cty i{font-style:normal;font-size:13px;opacity:.75;direction:ltr}</style></head><body>
-<header><div class="wrap"><a class="brand" href="index.html">DRIP<span>HOUSE</span></a><button type="button" class="hb" id="lang"></button><button type="button" class="hb" id="theme" aria-label="Light or dark"></button><button type="button" class="hb bag" data-cart-open aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12a1.5 1.5 0 0 1-1.5 1.4h-9A1.5 1.5 0 0 1 6 20z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><em data-cart-count>0</em></button></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">DRIP<span>HOUSE</span></a><button type="button" class="hb" id="lang"></button><button type="button" class="tsw" id="theme" role="switch" aria-label="Dark mode"><span class="sky" aria-hidden="true"><svg viewBox="0 0 72 32"><g fill="#fff"><circle cx="46" cy="28" r="7"/><circle cx="55" cy="23" r="9"/><circle cx="65" cy="21" r="8"/><circle cx="72" cy="15" r="7"/><rect x="39" y="27" width="37" height="9"/></g><g fill="#fff" opacity=".5"><circle cx="43" cy="22" r="6"/><circle cx="52" cy="15" r="7"/><circle cx="63" cy="11" r="6"/></g></svg></span><span class="night" aria-hidden="true"><svg viewBox="0 0 72 32"><g fill="#fff"><path d="M12 8l1.2 3.3L16.5 12.5l-3.3 1.2L12 17l-1.2-3.3-3.3-1.2 3.3-1.2z"/><circle cx="23" cy="8" r=".9"/><circle cx="28" cy="21" r="1.3"/><circle cx="18" cy="25" r=".9"/><circle cx="8" cy="22" r=".7"/><circle cx="35" cy="12" r=".7"/></g></svg></span><span class="knob" aria-hidden="true"><i class="sun"></i><i class="moon"></i></span><canvas width="192" height="112" aria-hidden="true"></canvas></button><button type="button" class="hb bag" data-cart-open aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12a1.5 1.5 0 0 1-1.5 1.4h-9A1.5 1.5 0 0 1 6 20z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><em data-cart-count>0</em></button></div></header>
 <button type="button" id="mbar" aria-expanded="false" hidden><span><span data-t="summary"></span> <i>▾</i></span><strong id="mt1"></strong></button>
 <main class="wrap" id="app">
 <div id="login" hidden class="card" style="max-width:460px;margin:30px auto"><h2 data-t="needlogin"></h2><p style="margin:0 0 12px"><a class="link" id="fullLogin" href="customer-login.html?next=checkout.html" data-t="fullLogin"></a></p><form id="lf" novalidate><label><span data-t="email"></span><span class="f"><input name="email" type="email" autocomplete="email" required></span></label><label><span data-t="password"></span><span class="f"><input name="password" type="password" autocomplete="current-password" required></span></label><div class="pm bad" id="lmsg" role="alert"></div><button class="btn fill" style="width:100%" data-t="login"></button><p class="note"><a class="link" href="index.html#login" data-t="create"></a></p></form></div>
@@ -302,8 +314,30 @@ $('#wa').onchange=e=>{$('#wabox').hidden=!e.target.checked;if(e.target.checked&&
 $('#dots').onclick=e=>{const b=$('#signout');b.hidden=!b.hidden;$('#dots').setAttribute('aria-expanded',!b.hidden);e.stopPropagation()};
 document.addEventListener('click',()=>$('#signout').hidden=true);
 $('#signout').onclick=async()=>{await db.auth.signOut();location.reload()};
-function themeBtn(){const d=document.documentElement.dataset.theme==='dark';$('#theme').textContent=d?'☀️':'🌙';$('#theme').title=d?'Light':'Dark'}
-$('#theme').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('dh_co_theme',n);themeBtn()};
+function themeBtn(){const d=document.documentElement.dataset.theme==='dark';$('#theme').setAttribute('aria-checked',d);$('#theme').title=d?'Light':'Dark'}
+/* snow-globe style swirl: specks leave the old side, spin around the ball and settle on the new side */
+let swirlRaf=0;
+function swirl(toDark){
+  const cv=$('#theme canvas'),x=cv.getContext('2d'),W=192,H=112,from=toDark?56:136,to=toDark?136:56,col=toDark?'255,255,255':'255,214,10';
+  const ps=Array.from({length:90},()=>({a:Math.random()*6.28,r:6+Math.random()*34,s:(Math.random()<.5?-1:1)*(4+Math.random()*7),z:.8+Math.random()*2.2,lag:Math.random()*.25}));
+  cancelAnimationFrame(swirlRaf);let t0=0;
+  swirlRaf=requestAnimationFrame(function step(now){
+    t0=t0||now;const k=Math.min(1,(now-t0)/1300);x.clearRect(0,0,W,H);
+    for(const p of ps){const q=Math.max(0,Math.min(1,(k-p.lag)/(1-p.lag))),e=q<.5?2*q*q:1-Math.pow(2-2*q,2)/2,bulge=Math.sin(Math.PI*q),a=p.a+p.s*q,r=p.r*(.35+bulge*.85);
+      x.fillStyle='rgba('+col+','+(bulge*.95)+')';x.beginPath();x.arc(from+(to-from)*e+Math.cos(a)*r,56+Math.sin(a)*r*.75,p.z,0,6.28);x.fill()}
+    if(k<1)swirlRaf=requestAnimationFrame(step);else x.clearRect(0,0,W,H);
+  });
+}
+/* the new mode opens as a circle growing from the button */
+$('#theme').onclick=()=>{
+  const n=document.documentElement.dataset.theme==='dark'?'light':'dark',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const apply=()=>{document.documentElement.dataset.theme=n;localStorage.setItem('dh_co_theme',n);themeBtn()};
+  if(calm)return apply();
+  if(!document.startViewTransition){apply();swirl(n==='dark');return}
+  const r=$('#theme').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,far=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy));
+  const vt=document.startViewTransition(apply);
+  vt.ready.then(()=>{swirl(n==='dark');document.documentElement.animate({clipPath:['circle(0px at '+cx+'px '+cy+'px)','circle('+far+'px at '+cx+'px '+cy+'px)']},{duration:800,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'})},()=>{});
+};
 async function place(e){
   e.preventDefault();if(placing)return;clearWarn();
   const f=form(),d=new FormData(f),phone=normPhone(d.get('phone')),g=String(d.get('governorate')),city=String(d.get('city')).trim(),street=String(d.get('street')).trim(),cname=(String(d.get('first_name')||'').trim()+' '+String(d.get('last_name')||'').trim()).trim(),errs=[],bad=[];
@@ -345,7 +379,7 @@ async function place(e){
     if(keep)await storeBook(extra);else try{await db.auth.updateUser({data:extra})}catch{}}
   localStorage.setItem('driphouse_cart','[]');window.dispatchEvent(new CustomEvent('dh-cart'));promo=null;
   const id=String(res.id),n=dhSerial(id);
-  $('#main').hidden=true;$('#mbar').hidden=true;$('#empty').hidden=true;$('#success').hidden=false;$('#okp').textContent=t('okp').replace('{n}',n);window.scrollTo({top:0,behavior:'smooth'});
+  $('#main').hidden=true;$('#mbar').hidden=true;$('#empty').hidden=true;$('#success').hidden=false;$('#okp').textContent=t('okp').replace('{n}',n);$('#success a.fill').href='profile.html#order-'+encodeURIComponent(id);window.scrollTo({top:0,behavior:'smooth'});
 }
 async function init(){
   statics();
