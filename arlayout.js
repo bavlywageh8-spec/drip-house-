@@ -1,11 +1,12 @@
 /* DRIPHOUSE Arabic page: the same design as the English page. Only the words change. */
 (function(){
 const root=document.documentElement;
-const WORDS={'Pod Systems':'أجهزة البود','POD SYSTEMS':'أجهزة البود','Liquids':'السوائل','E-Liquid':'السوائل','E-Liquids':'السوائل','Disposables':'أجهزة الاستخدام الواحد','Coils & Accessories':'الكويلات والإكسسوارات',
+const WORDS={'Browse all categories':'تصفح كل الأقسام','CURATED DEVICES':'أجهزة مختارة','SMOOTHER EVERY DAY':'سلاسة كل يوم','Pod Systems':'أجهزة البود','POD SYSTEMS':'أجهزة البود','Liquids':'السوائل','E-Liquid':'السوائل','E-Liquids':'السوائل','Disposables':'أجهزة الاستخدام الواحد','Coils & Accessories':'الكويلات والإكسسوارات',
  'Pod resistance / cartridge':'مقاومة البود / الخرطوشة','Pod Resistance / Cartridge':'مقاومة البود / الخرطوشة','Resistance':'المقاومة','Cartridge':'الخرطوشة','Color':'اللون','Colour':'اللون','Flavor':'النكهة','Flavour':'النكهة','Nicotine':'النيكوتين','Size':'الحجم'};
 document.head.insertAdjacentHTML('beforeend',`<style>
 html[lang=ar] body{text-align:left}
 html[lang=ar] :is(p,li,h1,h2,h3,h4,h5,small){unicode-bidi:plaintext}
+:where(html[lang=ar] :is(p,li,h1,h2,h3,h4,h5,small)){text-align:-webkit-match-parent;text-align:match-parent}
 html[lang=ar] #home.hero-wrap .hero-copy,html[lang=ar] #story .st-copy{direction:ltr!important;text-align:left!important}
 </style>`);
 const ar=()=>root.lang==='ar',changed=new Map();
