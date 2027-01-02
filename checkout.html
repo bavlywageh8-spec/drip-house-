@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https://lmjiujxxzgctlstfbupg.supabase.co wss://lmjiujxxzgctlstfbupg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'"><script src="arlayout.js"></script>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https://lmjiujxxzgctlstfbupg.supabase.co wss://lmjiujxxzgctlstfbupg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'"><script src="speed.js"></script><link rel="preconnect" href="https://lmjiujxxzgctlstfbupg.supabase.co" crossorigin><script src="arlayout.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>DRIPHOUSE — Checkout</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--m:#68f2d2;--line:#1b2f2d;--mut:#8fa5a1;--panel:#0a1110}
@@ -332,11 +332,13 @@ async function place(e){
     if(m.includes('PROMO_ALREADY_USED')){promo=null;await requote();summary();return warn([t('promoUsed')])}
     if(m.includes('CUSTOMER_BLOCKED'))return warn([document.documentElement.lang==='ar'?'لا يمكن لهذا الحساب تقديم طلبات. تواصل مع الدعم.':'This account cannot place orders. Please contact support.']);
     if(m.includes('NO_DELIVERY_TO_AREA'))return warn([document.documentElement.lang==='ar'?'التوصيل غير متاح لهذه المحافظة حالياً.':'We do not deliver to this governorate right now.']);
+    if(m.includes('BAD_VARIANT')){const nm=m.split('BAD_VARIANT:')[1]||'';return warn([document.documentElement.lang==='ar'?'اختر اللون أو الإصدار من جديد: احذف "'+nm+'" من السلة ثم أضفه مرة أخرى.':'Choose the colour or edition again: remove "'+nm+'" from your cart, then add it again.'])}
+    if(m.includes('PRODUCT_NOT_FOUND'))return warn([document.documentElement.lang==='ar'?'منتج في سلتك لم يعد متاحاً. احذفه ثم حاول مرة أخرى.':'A product in your cart is no longer sold. Remove it and try again.']);
     if(m.includes('BAD_PROMO')){promo=null;await requote();summary();return warn([t('promoBad')])}
     if(m.includes('EMAIL_NOT_CONFIRMED'))return warn([t('unconf')]);
     if(m.includes('TOO_MANY_ORDERS'))return warn([t('many')]);
     const map={BAD_PHONE:'ephone',BAD_NAME:'ename',BAD_GOV:'egov',BAD_CITY:'ecity',BAD_ADDRESS:'estreet'},k=Object.keys(map).find(x=>m.includes(x));
-    console.error('create_order failed:',error);return warn([k?t(map[k]):t('fail')]);
+    console.error('create_order failed:',error);return warn(k?[t(map[k])]:[t('fail'),'Error: '+(m||'no reply from the server').slice(0,200)]);
   }
   if(keep){const same=book.findIndex(x=>x.street===snapshot.street&&x.city===snapshot.city);if(same<0)book.push(snapshot);else book[same]=Object.assign({},book[same],snapshot);if(!book.some(x=>x.def))setDefault(0)}
   if(keep||waOn||user.user_metadata?.whatsapp){const extra=keep?{full_name:snapshot.name,phone}:{};extra.whatsapp={optin:waOn,phone:waOn?waPhone:'',at:new Date().toISOString()};

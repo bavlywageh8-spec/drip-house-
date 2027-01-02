@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https://nominatim.openstreetmap.org https://lmjiujxxzgctlstfbupg.supabase.co wss://lmjiujxxzgctlstfbupg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'"><script src="arlayout.js"></script>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https://nominatim.openstreetmap.org https://lmjiujxxzgctlstfbupg.supabase.co wss://lmjiujxxzgctlstfbupg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'"><script src="speed.js"></script><link rel="preconnect" href="https://lmjiujxxzgctlstfbupg.supabase.co" crossorigin><script src="arlayout.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>DRIPHOUSE — My account</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--m:#68f2d2;--m2:#35d9b4;--line:#1d3937;--mut:#91a6a2;--card:#0a1211;--card2:#0e1918;--red:#ff7b70;--amber:#ffc857;--blue:#7cc8ff;--green:#3fd68f}
@@ -239,7 +239,7 @@ const canCancel=o=>['pending','confirmed','processing'].includes(String(o.status
 const thumb=p=>p?(p.image_url||p.image||(p.gallery_urls&&p.gallery_urls[0])||''):'';
 const AV=[['a1','Classic','كلاسيك'],['a2','Hello','أهلاً'],['a3','Cool','كول'],['a4','Shy','خجول'],['a5','Cutie','لطيف'],['a6','Thumbs up','تمام'],['a7','Music lover','عاشق الموسيقى'],['a8','Wow','يا سلام'],['a9','Smirk','واثق'],['a10','Chill','هادي'],
  ['idle','Hi there','أهلاً'],['peek','Peek','بيبص'],['watch','Watching','مراقب'],['shock','Shocked','مصدوم'],['mask','Masked','ماسك'],['angry','Angry','زعلان'],['thumb','Great','عاش'],['wink','Wink','غمزة'],['upside','Upside down','مقلوب'],['party','Party','احتفال']];
-const avSrc=k=>/^a\d+$/.test(k)?'avatars/'+k+'.png':(window.DH_AV||{})[k]||'';
+const avSrc=k=>/^a\d+$/.test(k)?'avatars/'+k+'.webp':(window.DH_AV||{})[k]||'';
 const avKey=()=>{const k=user?.user_metadata?.avatar;return AV.some(a=>a[0]===k)?k:''};
 const initials=()=>(user.user_metadata?.full_name||user.email.split('@')[0]).slice(0,2).toUpperCase();
 const avInner=()=>avKey()?`<img src="${avSrc(avKey())}" alt="">`:esc(initials());

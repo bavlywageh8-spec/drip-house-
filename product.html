@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https://lmjiujxxzgctlstfbupg.supabase.co wss://lmjiujxxzgctlstfbupg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'"><script src="arlayout.js"></script>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https://lmjiujxxzgctlstfbupg.supabase.co wss://lmjiujxxzgctlstfbupg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'"><script src="speed.js"></script><link rel="preconnect" href="https://lmjiujxxzgctlstfbupg.supabase.co" crossorigin><script src="arlayout.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>DRIPHOUSE — Product</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--m:#68f2d2;--line:#1b2f2d;--mut:#8fa5a1;--panel:#0a1110;--bg:#040707}
@@ -254,7 +254,8 @@ function mountBuy(el,p,o={}){
     if(vs.length&&vi===null){warn.textContent=t('pickc');return}
     const miss=og.findIndex((g,i)=>!sel[i]);if(miss>=0){warn.textContent=t('picko')+' '+og[miss].label;return}
     const vn=[vi!==null?vs[vi].name:'',...sel].filter(Boolean).join(' / '),c=cartLoad(),x=c.find(l=>String(l.id)===String(p.id)&&(l.v||'')===vn),max=Math.max(1,Number(p.stock)||1);
-    x?x.qty=Math.min(max,x.qty+qty):c.push(vn?{id:p.id,qty,v:vn}:{id:p.id,qty});
+    const room=DHRoom(c,p);if(!room){warn.textContent=DHStockMsg(p);return}const n=Math.min(qty,room);
+    x?x.qty+=n:c.push(vn?{id:p.id,qty:n,v:vn}:{id:p.id,qty:n});
     localStorage.setItem('driphouse_cart',JSON.stringify(c));count();playAdd(add,lbl,label);o.onAdded&&setTimeout(o.onAdded,1100)};
   return q;
 }
@@ -348,7 +349,7 @@ async function recommend(){
   $('#hint').hidden=true;
   $('#rec').innerHTML=rows.map(({x,why})=>{const s=stats[String(x.id)],out=Number(x.stock)<=0;return `<article class="rc"><a class="ri" href="product.html?id=${encodeURIComponent(x.id)}" aria-label="${esc(x.name)}">${x.image_url?`<img src="${esc(x.image_url)}" alt="" loading="lazy">`:''}</a><div class="rb"><b>${esc(x.name)}</b>${x.show_rating===true&&s?`<span class="st"><span class="stars">${'★'.repeat(Math.round(s.t/s.n))}</span> ${(s.t/s.n).toFixed(1)} (${s.n})</span>`:''}<span class="pr">${money(price(x))}</span><div class="ra"><button class="qs" data-qs="${esc(x.id)}" ${out?'disabled':''}><span class="fx-t">${t('qs')}</span><span class="fx-i"><svg viewBox="0 0 24 24"><path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span></button><button class="qv" data-qv="${esc(x.id)}"><span class="fx-t">${t('qv')}</span><span class="fx-i"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span></button></div><button type="button" class="ac" data-ac="${esc(x.id)}" ${out?'disabled':''}>${lang==='ar'?'أضف للسلة':'Add to cart'}</button></div></article>`}).join('');
 }
-const cartAdd=(id,v,qty,max)=>{const c=cartLoad(),l=c.find(z=>String(z.id)===String(id)&&(z.v||'')===v);l?l.qty=Math.min(max,l.qty+qty):c.push(v?{id,qty,v}:{id,qty});localStorage.setItem('driphouse_cart',JSON.stringify(c));count()};
+const cartAdd=(id,v,qty,max)=>{const c=cartLoad(),l=c.find(z=>String(z.id)===String(id)&&(z.v||'')===v);l?l.qty+=qty:c.push(v?{id,qty,v}:{id,qty});localStorage.setItem('driphouse_cart',JSON.stringify(c));count()};
 function quickView(id,toCheckout){DHQuickView(all.find(y=>String(y.id)===String(id)),{add:cartAdd,toCheckout,needPick:toCheckout})}
 const closeQV=()=>DHQuickView.close();
 /* a one-line title keeps the room of two lines below the price, so Quick details never moves */

@@ -6,6 +6,9 @@ const T={cart:['Your cart','سلتك'],empty:['Your cart is empty.','سلتك ف
 const lang=()=>localStorage.getItem('dh_lang')==='ar'?'ar':'en',t=k=>T[k][lang()==='ar'?1:0];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const money=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2})+' '+t('cur');
+/* how many more of this product the stock allows (all colours together) */
+window.DHRoom=(c,p)=>Math.max(0,(Number(p.stock)||0)-c.filter(l=>String(l.id)===String(p.id)).reduce((s,l)=>s+(Number(l.qty)||0),0));
+window.DHStockMsg=p=>{const n=Number(p.stock)||0;return localStorage.getItem('dh_lang')==='ar'?'المتاح '+n+' فقط، وكلهم في سلتك':'Only '+n+' in stock. Your cart already has them all.'};
 const load=()=>{try{const c=JSON.parse(localStorage.getItem('driphouse_cart')||'[]');return Array.isArray(c)?c:[]}catch{return[]}};
 const save=c=>{localStorage.setItem('driphouse_cart',JSON.stringify(c));window.dispatchEvent(new CustomEvent('dh-cart'))};
 const key=l=>String(l.id)+'|'+(l.v||'');
@@ -49,7 +52,7 @@ back.onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')c
 box.addEventListener('click',e=>{
   if(e.target.closest('[data-close]')){close();return}
   const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
-  if(q){const c=load(),l=c.find(x=>key(x)===q.dataset.q);if(l){const p=(P||[]).find(x=>String(x.id)===String(l.id)),max=Math.max(1,Number(p?.stock)||99);l.qty=Math.min(max,l.qty+Number(q.dataset.s));save(l.qty<=0?c.filter(x=>x!==l):c);render()}}
+  if(q){const c=load(),l=c.find(x=>key(x)===q.dataset.q);if(l){const p=(P||[]).find(x=>String(x.id)===String(l.id)),s=Number(q.dataset.s);if(s>0&&p&&window.DHRoom&&!DHRoom(c,p)){alert(DHStockMsg(p));return}l.qty+=s;save(l.qty<=0?c.filter(x=>x!==l):c);render()}}
   if(r){save(load().filter(x=>key(x)!==r.dataset.rm));render()}
 });
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cart-open]');if(b){e.preventDefault();open()}});

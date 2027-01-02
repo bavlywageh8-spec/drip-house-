@@ -308,7 +308,7 @@ async function loadCustomers(){
 const kind=c=>c.role==='admin'?'admin':c.blocked?'blocked':c.status||(c.orders>0?'active':'inactive');
 const KIND={admin:['gold','Admin'],blocked:['red','Blocked'],vip:['gold','VIP'],active:['mint','Active'],inactive:['grey','Inactive']};
 /* the customer's chosen avatar, or the first letters of the name */
-const face=(c,name)=>{const k=String(c&&c.avatar||''),src=/^a([1-9]|10)$/.test(k)?'avatars/'+k+'.png':(Object.prototype.hasOwnProperty.call(window.DH_AV||{},k)?window.DH_AV[k]:'');return `<span class="du-av">${src?`<img src="${src}" alt="">`:esc(initials(name))}</span>`};
+const face=(c,name)=>{const k=String(c&&c.avatar||''),src=/^a([1-9]|10)$/.test(k)?'avatars/'+k+'.webp':(Object.prototype.hasOwnProperty.call(window.DH_AV||{},k)?window.DH_AV[k]:'');return `<span class="du-av">${src?`<img src="${src}" alt="">`:esc(initials(name))}</span>`};
 const cname=c=>c.name||String(c.email||'').split('@')[0];
 const addrText=c=>{if(c.note_address)return c.note_address;const a=c.home||{};return [a.street,a.city,a.governorate].filter(Boolean).join(', ')};
 function custRows(){

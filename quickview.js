@@ -28,6 +28,9 @@ const CSS=`#dhqv{position:fixed;inset:0;z-index:200;background:#000c;display:gri
 @media(max-width:700px){#dhqv .c{grid-template-columns:minmax(0,1fr);gap:12px}#dhqv .dq-add{white-space:nowrap}#dhqv .im{width:min(100%,36vh);width:min(100%,36dvh);height:auto;aspect-ratio:1;margin:0 auto}#dhqv .r{height:auto;min-height:320px;overflow:visible}#dhqv h3{font-size:19px}}@media(max-width:360px){#dhqv .dq-add{font-size:11.5px;gap:4px}#dhqv .dq-add svg{display:none}#dhqv .qty button{width:32px}}`;
 let box;
 const close=()=>{if(box)box.hidden=true};
+/* how many more of this product the stock allows (all colours together) */
+window.DHRoom=(c,p)=>Math.max(0,(Number(p.stock)||0)-c.filter(l=>String(l.id)===String(p.id)).reduce((s,l)=>s+(Number(l.qty)||0),0));
+window.DHStockMsg=p=>{const n=Number(p.stock)||0;return localStorage.getItem('dh_lang')==='ar'?'المتاح '+n+' فقط، وكلهم في سلتك':'Only '+n+' in stock. Your cart already has them all.'};
 window.DHQuickView=function(p,o={}){
   if(!p)return;const ar=localStorage.getItem('dh_lang')==='ar',t=k=>T[k][ar?1:0];
   const vs=(Array.isArray(J(p.variants,[]))?J(p.variants,[]):[]).filter(x=>x&&x.name);
@@ -59,7 +62,9 @@ window.DHQuickView=function(p,o={}){
   box.querySelectorAll('.chp [data-k]').forEach(b=>b.onclick=()=>{const gi=+b.parentNode.dataset.g;sel[gi]=og[gi].values[+b.dataset.k];pick(b)});
   box.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{qty=Math.min(max,Math.max(1,qty+Number(b.dataset.d)));q('.qty b').textContent=qty;label()});
   add.onclick=()=>{const m=missing();if(m){warn.textContent='⚠ '+m;return}
-    o.add(p.id,[vi!==null?vs[vi].name:'',...sel].filter(Boolean).join(' / '),qty,max);
+    let c=[];try{c=JSON.parse(localStorage.getItem('driphouse_cart')||'[]')}catch(e){}
+    const room=DHRoom(c,p);if(!room){warn.textContent='⚠ '+DHStockMsg(p);return}
+    o.add(p.id,[vi!==null?vs[vi].name:'',...sel].filter(Boolean).join(' / '),Math.min(qty,room),max);
     add.disabled=true;add.textContent=t('added');setTimeout(()=>{if(o.toCheckout)location.href='checkout.html';else close()},800)};
   label();
   /* stars only from real approved reviews; wishlist saved on the account like the product page */
