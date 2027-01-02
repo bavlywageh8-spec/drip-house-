@@ -116,9 +116,9 @@ function deviceDraw(){
   $('#delBox').innerHTML=`<a class="dev" href="index.html#contact" style="margin:0"><span class="nic red">${ic('trash')}</span><span class="tx"><b>${L('Account deletion','حذف الحساب')}</b><small>${L('Ask our support team to delete your account','اطلب من الدعم حذف حسابك')}</small></span>${ic('chev')}</a>`;
 }
 /* ---------- notifications ---------- */
-function notifLayout(welcomeHtml){
+function notifLayout(){
   const l=notifList(),show=k=>notifTab==='all'||notifTab===k;
-  const promos=(show('promo')?welcomeHtml:'')+(show('promo')?l.filter(n=>n.k==='promo').map(n=>`<div class="nc promo${n.un?' un':''}">${n.html}</div>`).join(''):'');
+  const promos=(show('promo')?l.filter(n=>n.k==='promo').map(n=>`<div class="nc promo${n.un?' un':''}">${n.html}</div>`).join(''):'');
   const rows=show('order')?l.filter(n=>n.k==='order').map(n=>`<div class="nc row${n.un?' un':''}">${n.html}</div>`).join(''):'';
   $$('#ntabs button').forEach(b=>b.classList.toggle('on',b.dataset.nt===notifTab));
   $('#notifs').innerHTML=(promos||rows)?promos+(rows?`<div class="recent"><span>${L('Recent Activity','آخر النشاط')}</span></div>${rows}`:''):`<div class="empty">${ic('bell')}<p>${L('No notifications yet. New promo codes and order updates will appear here.','لا توجد إشعارات بعد. هتلاقي هنا أكواد الخصم الجديدة وتحديثات طلباتك.')}</p></div>`;

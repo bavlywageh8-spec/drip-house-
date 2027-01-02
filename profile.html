@@ -296,12 +296,17 @@ function notifList(){
   unotifs.forEach(n=>out.push({k:'order',t:new Date(n.created_at),un:!n.read_at,html:(()=>{const m=ORDER_MSG[n.kind];if(!m)return '';return `<div class="nic ${m[3]}">${ic(m[2])}</div><div><b>${esc(L(...TITLES[n.kind]))}</b><p>${esc(L(m[0],m[1]).replace('{n}',dhSerial(n.order_id)))}</p><small>${fdt(n.created_at)}</small></div>`})()}));
   anns.forEach(a=>{const ti=(lang==='ar'&&a.title_ar)||a.title_en,bo=(lang==='ar'&&a.body_ar)||a.body_en||'';out.push({k:'promo',t:new Date(a.created_at),un:!annRead.has(a.id),html:`<div class="nic ${a.kind==='news'?'blue':'amber'}">${ic(a.kind==='news'?'bell':'tag')}</div><div><b>${esc(ti)}${a.kind==='promo'?`<span class="tagp">${L('New promo','كود جديد')}</span>`:''}</b>${bo?`<p>${esc(bo)}</p>`:''}${a.promo_code?`<div class="code"><span>${esc(a.promo_code)}</span><button data-copy="${esc(a.promo_code)}">${L('Copy','نسخ')}</button></div>`:''}<small>${fdt(a.created_at)}</small></div>`})});
   offers.forEach(o=>out.push({k:'promo',t:new Date(o.created_at||o.starts_at||0),un:!seenIds().includes(String(o.id)),html:`<div class="nic amber">${ic('gift')}</div><div><b>${esc(o.title)}${o.discount_text?`<span class="tagp">${esc(o.discount_text)}</span>`:''}</b>${o.description?`<p>${esc(o.description)}</p>`:''}<p style="margin-top:8px"><a class="btn sm" href="${esc(safeUrl(o.button_url))}">${esc(o.button_text||L('Shop now','تسوق الآن'))}</a></p>${o.ends_at?`<small>${L('Valid until','ساري حتى')} ${fdate(o.ends_at)}</small>`:''}</div>`}));
+  const w=welcomeItem();if(w)out.push(w);
   return out.sort((a,b)=>b.t-a.t);
 }
-function drawNotifs(){
-  const w=welcome?(()=>{const n=welcome.order?esc(dhSerial(welcome.order)):'';const body=welcome.s==='ready'?t('wReady'):welcome.s==='reserved'?t('wReserved').replace('{n}',n):t('wUsed').replace('{n}',n);return `<div class="nc ${welcomeNew()?'un':''}" id="welcomeAlert" data-state="${welcome.s}"><div class="nic">${ic('gift')}</div><div><b>${t('wTitle')}<span class="tagp">${t('wBadge')}</span></b><p>${body}</p>${welcome.s==='ready'?`<p style="margin-top:8px"><a class="btn sm" href="index.html#shop">${t('wShop')}</a></p>`:''}</div></div>`})():'';
-  notifLayout(w);
+/* the 5% welcome gift is an ordinary message: it sits by its date, and after the first order it moves down to Recent Activity */
+function welcomeItem(){
+  if(!welcome)return null;
+  const ready=welcome.s==='ready',o=ready?null:orders.find(x=>String(x.id)===String(welcome.order)),n=welcome.order?esc(dhSerial(welcome.order)):'';
+  const body=ready?t('wReady'):welcome.s==='reserved'?t('wReserved').replace('{n}',n):t('wUsed').replace('{n}',n),when=new Date((o&&o.created_at)||user.created_at||0);
+  return {k:ready?'promo':'order',t:when,un:welcomeNew(),html:`<div class="nic">${ic('gift')}</div><div id="welcomeAlert" data-state="${welcome.s}"><b>${t('wTitle')}<span class="tagp">${t('wBadge')}</span></b><p>${body}</p>${ready?`<p style="margin-top:8px"><a class="btn sm" href="index.html#shop">${t('wShop')}</a></p>`:''}<small>${fdt(when)}</small></div>`};
 }
+function drawNotifs(){notifLayout()}
 async function markRead(){
   const ids=unotifs.filter(n=>!n.read_at).map(n=>n.id),aids=anns.filter(a=>!annRead.has(a.id)).map(a=>a.id);
   try{if(welcome&&user)localStorage.setItem('dh_wseen_'+user.id,'1')}catch(e){}
