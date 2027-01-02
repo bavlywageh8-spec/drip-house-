@@ -266,7 +266,7 @@ function go(v,push){
   $$('#nav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
   drawBar();
   try{history.replaceState(null,'','#'+v)}catch(e){}
-  if(v==='notifications')markRead();
+  if(v==='notifications'){drawNotifs();markRead()}else freshNotes.clear();
   if(push!==false)scrollTo(0,0);
 }
 
@@ -314,7 +314,6 @@ async function markRead(){
   try{localStorage.setItem('dh_seen_offers',JSON.stringify(offers.map(o=>String(o.id))))}catch(e){}
   if(ids.length||aids.length){try{await db.rpc('mark_notifications_read',{p_user_ids:ids.length?ids:null,p_announcement_ids:aids.length?aids:null});unotifs.forEach(n=>{if(!n.read_at)n.read_at=new Date().toISOString()});aids.forEach(i=>annRead.add(i))}catch(e){}}
   drawNav();drawHome();drawBar();
-  clearTimeout(markRead.t);markRead.t=setTimeout(drawNotifs,2500);
 }
 /* new messages show up (with the glow) without reloading the page */
 setInterval(async()=>{
@@ -498,7 +497,7 @@ document.addEventListener('click',async e=>{
   else if(d.act==='keep'){const h=detailHTML(d.id);h?openModal(h):closeModal()}
   else if(d.act==='cancelgo')cancelOrder(d.id);
   else if(d.copy){try{await navigator.clipboard.writeText(d.copy)}catch(x){}b.textContent=L('Copied','تم النسخ');setTimeout(()=>b.textContent=L('Copy','نسخ'),1500)}
-  else if(b.id==='markAll')markRead();
+  else if(b.id==='markAll'){await markRead();freshNotes.clear();drawNotifs()}
   else if(d.eye){const i=$('#'+d.eye);i.type=i.type==='password'?'text':'password';b.classList.toggle('on',i.type==='text')}
   else if(d.favadd)favAdd(d.favadd);
   else if(d.remove)update({data:{wishlist:wishIds().filter(x=>x!==d.remove)}});

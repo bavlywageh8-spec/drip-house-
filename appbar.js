@@ -177,7 +177,6 @@ async function openNotes(){
     const ids=(u.data||[]).filter(n=>!n.read_at).map(n=>n.id),aids=(a.data||[]).filter(x=>!read.has(x.id)).map(x=>x.id);
     if(ids.length||aids.length){const m=await c.rpc('mark_notifications_read',{p_user_ids:ids.length?ids:null,p_announcement_ids:aids.length?aids:null});if(m.error)return}
     badges.forEach(e=>setBadge(e,0));
-    setTimeout(()=>p.querySelectorAll('.npi.un').forEach(e=>e.classList.remove('un')),2500);
   }catch(e){if(panel===p)p.querySelector('.npl').innerHTML=`<div class="none">${L('Could not load. Try again.','تعذّر التحميل. حاول تاني.')}</div>`}
 }
 document.addEventListener('click',e=>{if(panel&&!panel.contains(e.target))closeNotes()});
